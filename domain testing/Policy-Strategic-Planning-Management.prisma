@@ -1,0 +1,789 @@
+datasource db {
+  provider = "postgresql" // or your database provider
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  email        String    @unique
+  name         String
+  role         String
+  departmentId Int?
+  lastLogin    DateTime?
+  phone        String?
+  address      String?
+  managerId    Int?
+
+  // Self-referencing relation for manager/reports
+  manager       User?       @relation("UserManager", fields: [managerId], references: [id])
+  directReports User[]      @relation("UserManager")
+  department    Department? @relation("UserDepartment", fields: [departmentId], references: [id])
+
+  // Policy relations
+  ownedPolicies    Policy[] @relation("PolicyOwner")
+  createdPolicies  Policy[] @relation("PolicyCreatedBy")
+  updatedPolicies  Policy[] @relation("PolicyUpdatedBy")
+  approvedPolicies Policy[] @relation("PolicyApprovers")
+
+  // Initiative relations
+  ownedInitiatives   Initiative[] @relation("InitiativeOwner")
+  updatedInitiatives Initiative[] @relation("InitiativeUpdatedBy")
+
+  // Document relations
+  createdDocuments Document[] @relation("DocumentCreatedBy")
+  updatedDocuments Document[] @relation("DocumentUpdatedBy")
+
+  // Department relations
+  createdDepartments Department[] @relation("DepartmentCreator")
+  managedDepartments Department[] @relation("DepartmentManager")
+
+  // Comment relations
+  authoredComments Comment[] @relation("CommentAuthor")
+  updatedComments  Comment[] @relation("CommentUpdatedBy")
+
+  // Feedback relations
+  submittedFeedbacks Feedback[] @relation("FeedbackSubmittedBy")
+  updatedFeedbacks   Feedback[] @relation("FeedbackUpdatedBy")
+
+  // Training relations
+  trainings               TrainingProgram[] @relation("Trainer")
+  trainingParticipations  TrainingProgram[] @relation("TrainingParticipants")
+  updatedTrainingPrograms TrainingProgram[] @relation("TrainingProgramUpdatedBy")
+
+  // Review relations
+  reviewsAsReviewer ReviewCycle[] @relation("ReviewCycleReviewer")
+  reviewsUpdated    ReviewCycle[] @relation("ReviewCycleUpdatedBy")
+
+  // Compliance relations
+  complianceAudits  Compliance[] @relation("ComplianceAuditor")
+  complianceUpdates Compliance[] @relation("ComplianceUpdatedBy")
+
+  // Corrective Action relations
+  assignedCorrectiveActions CorrectiveAction[] @relation("CorrectiveActionAssignedTo")
+  updatedCorrectiveActions  CorrectiveAction[] @relation("CorrectiveActionUpdatedBy")
+
+  // Approval relations
+  updatedApprovals Approval[] @relation("ApprovalUpdatedBy")
+
+  // Strategic Plan relations
+  ownedStrategicPlans   StrategicPlan[] @relation("StrategicPlanOwner")
+  updatedStrategicPlans StrategicPlan[] @relation("StrategicPlanUpdatedBy")
+
+  // Goal relations
+  ownedGoals   Goal[] @relation("GoalOwner")
+  updatedGoals Goal[] @relation("GoalUpdatedBy")
+
+  // Objective relations
+  ownedObjectives   Objective[] @relation("ObjectiveOwner")
+  updatedObjectives Objective[] @relation("ObjectiveUpdatedBy")
+
+  // Resource relations
+  ownedResources   Resource[] @relation("ResourceOwner")
+  updatedResources Resource[] @relation("ResourceUpdatedBy")
+
+  // Budget relations
+  ownedBudgets   Budget[] @relation("BudgetOwner")
+  updatedBudgets Budget[] @relation("BudgetUpdatedBy")
+
+  // Risk Assessment relations
+  ownedRiskAssessments   RiskAssessment[] @relation("RiskAssessmentOwner")
+  updatedRiskAssessments RiskAssessment[] @relation("RiskAssessmentUpdatedBy")
+
+  // Approval Chain relations
+  updatedApprovalChains ApprovalChain[] @relation("ApprovalChainUpdatedBy")
+
+  // Approval Step relations
+  updatedApprovalSteps ApprovalStep[] @relation("ApprovalStepUpdatedBy")
+
+  // Vendor relations
+  createdVendors Vendor[] @relation("VendorCreatedBy")
+  updatedVendors Vendor[] @relation("VendorUpdatedBy")
+
+  // Communication relations
+  sentCommunications Communication[] @relation("CommunicationSender")
+
+  // Environment Attribute relations
+  createdEnvironmentAttributes EnvironmentAttribute[] @relation("EnvironmentAttributeCreatedBy")
+  updatedEnvironmentAttributes EnvironmentAttribute[] @relation("EnvironmentAttributeUpdatedBy")
+
+  // Metric relations
+  ownedMetrics   Metric[] @relation("MetricOwner")
+  updatedMetrics Metric[] @relation("MetricUpdatedBy")
+
+  // Role relations
+  createdRoles Role[] @relation("RoleCreatedBy")
+  updatedRoles Role[] @relation("RoleUpdatedBy")
+
+  // Permission relations
+  createdPermissions Permission[] @relation("PermissionCreatedBy")
+  updatedPermissions Permission[] @relation("PermissionUpdatedBy")
+
+  // Role Permission relations
+  updatedRolePermissions RolePermission[] @relation("RolePermissionUpdatedBy")
+}
+
+model Department {
+  id                 Int      @id @default(autoincrement())
+  name               String
+  description        String?
+  managerId          Int?
+  parentDepartmentId Int?
+  location           String?
+  phone              String?
+  email              String?
+  tags               String[]
+  budget             Float?
+  headcount          Int?
+  hierarchyLevel     Int?
+  costCenter         String?
+  approvalChainId    Int?
+  departmentCode     String?
+  departmentType     String?
+  region             String?
+  lastUpdatedById    Int?
+
+  manager          User?        @relation("DepartmentManager", fields: [managerId], references: [id])
+  parentDepartment Department?  @relation("DepartmentHierarchy", fields: [parentDepartmentId], references: [id])
+  subDepartments   Department[] @relation("DepartmentHierarchy")
+  users            User[]       @relation("UserDepartment")
+  createdBy        User?        @relation("DepartmentCreator", fields: [lastUpdatedById], references: [id])
+
+  policies       Policy[]
+  initiatives    Initiative[]    @relation("InitiativeDepartment")
+  approvals      Approval[]      @relation("ApprovalDepartment")
+  documents      Document[]      @relation("DocumentDepartment")
+  strategicPlans StrategicPlan[] @relation("StrategicPlanDepartment")
+  approvalChains ApprovalChain[] @relation("ApprovalChainDepartment")
+}
+
+model Policy {
+  id              Int       @id @default(autoincrement())
+  title           String
+  description     String?
+  version         String?
+  effectiveDate   DateTime?
+  expiryDate      DateTime?
+  category        String?
+  tags            String[]
+  priority        String?
+  lastReviewedAt  DateTime?
+  policyType      String?
+  riskLevel       String?
+  ownerId         Int
+  departmentId    Int
+  createdById     Int
+  lastUpdatedById Int
+
+  owner         User       @relation("PolicyOwner", fields: [ownerId], references: [id])
+  department    Department @relation(fields: [departmentId], references: [id])
+  createdBy     User       @relation("PolicyCreatedBy", fields: [createdById], references: [id])
+  lastUpdatedBy User       @relation("PolicyUpdatedBy", fields: [lastUpdatedById], references: [id])
+  approvers     User[]     @relation("PolicyApprovers")
+
+  documents             Document[]
+  reviewCycles          ReviewCycle[]
+  complianceChecks      Compliance[]
+  approvalWorkflows     Approval[]
+  communications        Communication[]        @relation("CommunicationPolicy")
+  environmentAttributes EnvironmentAttribute[] @relation("EnvironmentAttributePolicies")
+}
+
+model Document {
+  id                   Int       @id @default(autoincrement())
+  title                String
+  url                  String
+  type                 String
+  version              String?
+  tags                 String[]
+  description          String?
+  fileSize             Int?
+  fileType             String?
+  lastAccessedAt       DateTime?
+  approvalStatus       String?
+  category             String?
+  documentNumber       String?
+  confidentialityLevel String?
+  documentDate         DateTime?
+  expiryDate           DateTime?
+  policyId             Int?
+  strategicPlanId      Int?
+  createdById          Int
+  lastUpdatedById      Int
+  departmentId         Int?
+
+  policy        Policy?        @relation(fields: [policyId], references: [id])
+  strategicPlan StrategicPlan? @relation("StrategicPlanDocuments", fields: [strategicPlanId], references: [id])
+  createdBy     User           @relation("DocumentCreatedBy", fields: [createdById], references: [id])
+  lastUpdatedBy User           @relation("DocumentUpdatedBy", fields: [lastUpdatedById], references: [id])
+  department    Department?    @relation("DocumentDepartment", fields: [departmentId], references: [id])
+
+  comments Comment[] @relation("DocumentComments")
+}
+
+model ReviewCycle {
+  id               Int       @id @default(autoincrement())
+  policyId         Int
+  reviewDate       DateTime
+  reviewerId       Int
+  comments         String?
+  escalationLevel  Int?
+  tags             String[]
+  outcome          String?
+  nextReviewDate   DateTime?
+  attachments      String[]
+  priority         String?
+  reviewType       String?
+  complianceStatus String?
+  riskLevel        String?
+  approvalStatus   String?
+  reviewFrequency  String?
+  lastUpdatedById  Int
+  departmentId     Int
+
+  policy        Policy @relation(fields: [policyId], references: [id])
+  reviewer      User   @relation("ReviewCycleReviewer", fields: [reviewerId], references: [id])
+  lastUpdatedBy User   @relation("ReviewCycleUpdatedBy", fields: [lastUpdatedById], references: [id])
+}
+
+model Compliance {
+  id                 Int       @id @default(autoincrement())
+  policyId           Int
+  auditDate          DateTime
+  findings           String
+  auditorId          Int
+  riskLevel          String
+  comments           String?
+  tags               String[]
+  severity           String?
+  complianceType     String?
+  attachments        String[]
+  approvalStatus     String?
+  dueDate            DateTime?
+  resolutionDate     DateTime?
+  complianceCategory String?
+  lastUpdatedById    Int
+  departmentId       Int
+  auditReference     String?
+
+  policy            Policy             @relation(fields: [policyId], references: [id])
+  auditor           User               @relation("ComplianceAuditor", fields: [auditorId], references: [id])
+  lastUpdatedBy     User               @relation("ComplianceUpdatedBy", fields: [lastUpdatedById], references: [id])
+  correctiveActions CorrectiveAction[]
+}
+
+model CorrectiveAction {
+  id              Int       @id @default(autoincrement())
+  complianceId    Int
+  description     String
+  assignedToId    Int
+  dueDate         DateTime?
+  completionDate  DateTime?
+  priority        String?
+  comments        String?
+  tags            String[]
+  riskLevel       String?
+  escalationLevel Int?
+  attachments     String[]
+  approvalStatus  String?
+  resolutionNotes String?
+  lastUpdatedById Int
+  departmentId    Int
+  rootCause       String?
+  actionType      String?
+  impact          String?
+
+  compliance    Compliance @relation(fields: [complianceId], references: [id])
+  assignedTo    User       @relation("CorrectiveActionAssignedTo", fields: [assignedToId], references: [id])
+  lastUpdatedBy User       @relation("CorrectiveActionUpdatedBy", fields: [lastUpdatedById], references: [id])
+}
+
+model Approval {
+  id                Int       @id @default(autoincrement())
+  policyId          Int?
+  comments          String?
+  approvedAt        DateTime?
+  approvalType      String?
+  escalationLevel   Int?
+  priority          String?
+  relatedEntityId   Int?
+  relatedEntityType String?
+  tags              String[]
+  dueDate           DateTime?
+  reminderSent      Boolean?
+  approvalChainId   Int?
+  approvalOrder     Int?
+  approvalComments  String?
+  lastUpdatedById   Int
+  departmentId      Int
+
+  policy        Policy?    @relation(fields: [policyId], references: [id])
+  lastUpdatedBy User       @relation("ApprovalUpdatedBy", fields: [lastUpdatedById], references: [id])
+  department    Department @relation("ApprovalDepartment", fields: [departmentId], references: [id])
+}
+
+model StrategicPlan {
+  id               Int       @id @default(autoincrement())
+  title            String
+  description      String?
+  startDate        DateTime?
+  endDate          DateTime?
+  ownerId          Int
+  priority         String?
+  tags             String[]
+  approvalStatus   String?
+  comments         String?
+  version          String?
+  departmentId     Int
+  category         String?
+  riskLevel        String?
+  lastUpdatedById  Int
+  approvalChainId  Int?
+  budgetId         Int?      @unique
+  riskAssessmentId Int?      @unique
+
+  goals          Goal[]
+  documents      Document[]      @relation("StrategicPlanDocuments")
+  communications Communication[] @relation("CommunicationPlan")
+  budget         Budget?         @relation("StrategicPlanBudget", fields: [budgetId], references: [id])
+  riskAssessment RiskAssessment? @relation("StrategicPlanRisk", fields: [riskAssessmentId], references: [id])
+  owner          User            @relation("StrategicPlanOwner", fields: [ownerId], references: [id])
+  department     Department      @relation("StrategicPlanDepartment", fields: [departmentId], references: [id])
+  lastUpdatedBy  User            @relation("StrategicPlanUpdatedBy", fields: [lastUpdatedById], references: [id])
+  approvalChain  ApprovalChain?  @relation("StrategicPlanApprovalChain", fields: [approvalChainId], references: [id])
+}
+
+model Goal {
+  id              Int       @id @default(autoincrement())
+  title           String
+  description     String?
+  strategicPlanId Int
+  ownerId         Int
+  priority        String?
+  startDate       DateTime?
+  endDate         DateTime?
+  tags            String[]
+  riskLevel       String?
+  progress        Float?
+  category        String?
+  departmentId    Int
+  lastUpdatedById Int
+  approvalStatus  String?
+
+  strategicPlan StrategicPlan @relation(fields: [strategicPlanId], references: [id])
+  owner         User          @relation("GoalOwner", fields: [ownerId], references: [id])
+  lastUpdatedBy User          @relation("GoalUpdatedBy", fields: [lastUpdatedById], references: [id])
+
+  objectives     Objective[]
+  metrics        Metric[]    @relation("GoalMetrics")
+  dependencies   Goal[]      @relation("GoalDependencies")
+  dependentGoals Goal[]      @relation("GoalDependencies")
+}
+
+model Objective {
+  id              Int       @id @default(autoincrement())
+  title           String
+  description     String?
+  goalId          Int
+  ownerId         Int
+  priority        String?
+  startDate       DateTime?
+  endDate         DateTime?
+  tags            String[]
+  riskLevel       String?
+  progress        Float?
+  category        String?
+  departmentId    Int
+  lastUpdatedById Int
+  approvalStatus  String?
+
+  goal          Goal @relation(fields: [goalId], references: [id])
+  owner         User @relation("ObjectiveOwner", fields: [ownerId], references: [id])
+  lastUpdatedBy User @relation("ObjectiveUpdatedBy", fields: [lastUpdatedById], references: [id])
+
+  initiatives         Initiative[]
+  dependencies        Objective[]  @relation("ObjectiveDependencies")
+  dependentObjectives Objective[]  @relation("ObjectiveDependencies")
+}
+
+model Initiative {
+  id              Int       @id @default(autoincrement())
+  title           String
+  description     String?
+  objectiveId     Int
+  ownerId         Int
+  startDate       DateTime?
+  endDate         DateTime?
+  budget          Float?
+  cost            Float?
+  progress        Float?
+  riskLevel       String?
+  priority        String?
+  departmentId    Int
+  lastUpdatedById Int
+  approvalStatus  String?
+
+  objective     Objective  @relation(fields: [objectiveId], references: [id])
+  owner         User       @relation("InitiativeOwner", fields: [ownerId], references: [id])
+  lastUpdatedBy User       @relation("InitiativeUpdatedBy", fields: [lastUpdatedById], references: [id])
+  department    Department @relation("InitiativeDepartment", fields: [departmentId], references: [id])
+
+  resources Resource[] @relation("InitiativeResources")
+}
+
+model Resource {
+  id                  Int       @id @default(autoincrement())
+  name                String
+  type                String
+  description         String?
+  ownerId             Int
+  location            String?
+  costCenter          String?
+  tags                String[]
+  availability        String?
+  lastMaintenanceDate DateTime?
+  nextMaintenanceDate DateTime?
+  serialNumber        String?
+  warrantyExpiry      DateTime?
+  assetTag            String?
+  purchaseDate        DateTime?
+  lastUpdatedById     Int
+  relatedEntityId     Int?
+  relatedEntityType   String?
+
+  owner            User              @relation("ResourceOwner", fields: [ownerId], references: [id])
+  lastUpdatedBy    User              @relation("ResourceUpdatedBy", fields: [lastUpdatedById], references: [id])
+  initiative       Initiative?       @relation("InitiativeResources", fields: [relatedEntityId], references: [id])
+  trainingPrograms TrainingProgram[] @relation("TrainingProgramResources")
+}
+
+model Budget {
+  id              Int       @id @default(autoincrement())
+  title           String
+  description     String?
+  amount          Float
+  allocatedToId   Int?
+  startDate       DateTime?
+  endDate         DateTime?
+  tags            String[]
+  category        String?
+  approvalStatus  String?
+  spentAmount     Float?
+  remainingAmount Float?
+  currency        String?
+  fiscalYear      String?
+  budgetType      String?
+  lastUpdatedById Int
+  departmentId    Int
+  fundingSource   String?
+
+  owner         User?          @relation("BudgetOwner", fields: [allocatedToId], references: [id])
+  lastUpdatedBy User           @relation("BudgetUpdatedBy", fields: [lastUpdatedById], references: [id])
+  strategicPlan StrategicPlan? @relation("StrategicPlanBudget")
+}
+
+model RiskAssessment {
+  id                Int       @id @default(autoincrement())
+  title             String
+  description       String?
+  riskLevel         String
+  mitigationPlan    String?
+  ownerId           Int
+  relatedEntityId   Int?
+  relatedEntityType String?
+  tags              String[]
+  comments          String?
+  impactScore       Float?
+  likelihoodScore   Float?
+  riskCategory      String?
+  reviewDate        DateTime?
+  approvalStatus    String?
+  riskOwnerId       Int?
+  lastUpdatedById   Int
+  departmentId      Int
+  riskType          String?
+
+  owner         User           @relation("RiskAssessmentOwner", fields: [ownerId], references: [id])
+  lastUpdatedBy User           @relation("RiskAssessmentUpdatedBy", fields: [lastUpdatedById], references: [id])
+  strategicPlan StrategicPlan? @relation("StrategicPlanRisk")
+}
+
+model ApprovalChain {
+  id                   Int      @id @default(autoincrement())
+  name                 String
+  description          String?
+  priority             String?
+  tags                 String[]
+  escalationPolicy     String?
+  notificationSettings String?
+  approvalType         String?
+  relatedEntityType    String?
+  relatedEntityId      Int?
+  comments             String?
+  version              String?
+  lastUpdatedById      Int
+  departmentId         Int
+  escalationTime       Int?
+  reminderSettings     String?
+  approvalThreshold    Int?
+  approvalOrder        Int?
+
+  steps          ApprovalStep[]
+  lastUpdatedBy  User            @relation("ApprovalChainUpdatedBy", fields: [lastUpdatedById], references: [id])
+  department     Department      @relation("ApprovalChainDepartment", fields: [departmentId], references: [id])
+  strategicPlans StrategicPlan[] @relation("StrategicPlanApprovalChain")
+}
+
+model ApprovalStep {
+  id                     Int      @id @default(autoincrement())
+  approvalChainId        Int
+  approverRoleId         Int
+  sequence               Int
+  condition              String?
+  comments               String?
+  escalationTime         Int?
+  notificationTemplateId Int?
+  tags                   String[]
+  priority               String?
+  approvalType           String?
+  relatedEntityType      String?
+  relatedEntityId        Int?
+  version                String?
+  reminderSettings       String?
+  approvalThreshold      Int?
+  escalationPolicy       String?
+  lastUpdatedById        Int
+
+  approvalChain ApprovalChain @relation(fields: [approvalChainId], references: [id])
+  lastUpdatedBy User          @relation("ApprovalStepUpdatedBy", fields: [lastUpdatedById], references: [id])
+}
+
+model Comment {
+  id                Int      @id @default(autoincrement())
+  content           String
+  authorId          Int
+  parentCommentId   Int?
+  relatedEntityId   Int?
+  relatedEntityType String?
+  tags              String[]
+  likesCount        Int?
+  edited            Boolean?
+  priority          String?
+  attachments       String[]
+  category          String?
+  approvalStatus    String?
+  commentType       String?
+  lastUpdatedById   Int
+  departmentId      Int
+  sentimentScore    Float?
+  visibility        String?
+  documentId        Int?
+
+  author        User      @relation("CommentAuthor", fields: [authorId], references: [id])
+  parentComment Comment?  @relation("CommentReplies", fields: [parentCommentId], references: [id])
+  replies       Comment[] @relation("CommentReplies")
+  lastUpdatedBy User      @relation("CommentUpdatedBy", fields: [lastUpdatedById], references: [id])
+  document      Document? @relation("DocumentComments", fields: [documentId], references: [id])
+}
+
+model Feedback {
+  id                Int      @id @default(autoincrement())
+  feedbackType      String
+  content           String
+  submittedById     Int
+  relatedEntityId   Int?
+  relatedEntityType String?
+  rating            Int?
+  tags              String[]
+  comments          String?
+  priority          String?
+  attachments       String[]
+  category          String?
+  approvalStatus    String?
+  response          String?
+  feedbackSource    String?
+  lastUpdatedById   Int
+  departmentId      Int
+  resolutionStatus  String?
+  responseTime      Int?
+
+  lastUpdatedBy User @relation("FeedbackUpdatedBy", fields: [lastUpdatedById], references: [id])
+  submittedBy   User @relation("FeedbackSubmittedBy", fields: [submittedById], references: [id])
+}
+
+model TrainingProgram {
+  id                    Int       @id @default(autoincrement())
+  title                 String
+  description           String?
+  startDate             DateTime?
+  endDate               DateTime?
+  contentUrl            String?
+  location              String?
+  trainerId             Int
+  tags                  String[]
+  feedbackScore         Float?
+  completionRate        Float?
+  category              String?
+  budget                Float?
+  trainingType          String?
+  certificationRequired Boolean
+  lastUpdatedById       Int
+  departmentId          Int
+
+  participants  User[]     @relation("TrainingParticipants")
+  trainer       User       @relation("Trainer", fields: [trainerId], references: [id])
+  resources     Resource[] @relation("TrainingProgramResources")
+  lastUpdatedBy User       @relation("TrainingProgramUpdatedBy", fields: [lastUpdatedById], references: [id])
+}
+
+model Vendor {
+  id                Int       @id @default(autoincrement())
+  name              String
+  contactPerson     String?
+  phone             String?
+  email             String?
+  address           String?
+  rating            Float?
+  contractStartDate DateTime?
+  contractEndDate   DateTime?
+  tags              String[]
+  comments          String?
+  category          String?
+  paymentTerms      String?
+  deliveryTerms     String?
+  riskLevel         String?
+  vendorType        String?
+  lastUpdatedById   Int
+  departmentId      Int
+  preferredVendor   Boolean?
+  approvalStatus    String?
+  createdById       Int
+  updatedById       Int
+
+  createdBy User @relation("VendorCreatedBy", fields: [createdById], references: [id])
+  updatedBy User @relation("VendorUpdatedBy", fields: [updatedById], references: [id])
+}
+
+model Communication {
+  id                Int        @id @default(autoincrement())
+  title             String
+  content           String
+  senderId          Int
+  recipientIds      Int[]
+  communicationType String
+  sentAt            DateTime
+  readAt            DateTime[]
+  priority          String?
+  attachments       String[]
+  relatedPolicyId   Int?
+  relatedPlanId     Int?
+  tags              String[]
+
+  sender        User           @relation("CommunicationSender", fields: [senderId], references: [id])
+  relatedPolicy Policy?        @relation("CommunicationPolicy", fields: [relatedPolicyId], references: [id])
+  relatedPlan   StrategicPlan? @relation("CommunicationPlan", fields: [relatedPlanId], references: [id])
+}
+
+model EnvironmentAttribute {
+  id               Int       @id @default(autoincrement())
+  name             String
+  value            String
+  description      String?
+  tags             String[]
+  category         String?
+  priority         String?
+  conditions       String[]
+  effectiveDate    DateTime?
+  expiryDate       DateTime?
+  version          String?
+  attributeType    String?
+  lastUpdatedById  Int
+  departmentId     Int
+  sensitivityLevel String?
+  dataSource       String?
+  complianceFlag   Boolean?
+  createdById      Int
+  updatedById      Int
+
+  relatedPolicies Policy[] @relation("EnvironmentAttributePolicies")
+  createdBy       User     @relation("EnvironmentAttributeCreatedBy", fields: [createdById], references: [id])
+  updatedBy       User     @relation("EnvironmentAttributeUpdatedBy", fields: [updatedById], references: [id])
+}
+
+model Metric {
+  id                 Int      @id @default(autoincrement())
+  name               String
+  description        String?
+  targetValue        Float?
+  actualValue        Float?
+  unit               String?
+  goalId             Int
+  ownerId            Int
+  frequency          String?
+  dataSource         String?
+  tags               String[]
+  comments           String?
+  threshold          Float?
+  alertLevel         String?
+  category           String?
+  lastUpdatedById    Int
+  calculationMethod  String?
+  reportingFrequency String?
+
+  goal          Goal @relation("GoalMetrics", fields: [goalId], references: [id])
+  owner         User @relation("MetricOwner", fields: [ownerId], references: [id])
+  lastUpdatedBy User @relation("MetricUpdatedBy", fields: [lastUpdatedById], references: [id])
+}
+
+model Role {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String?
+  createdById Int
+  updatedById Int
+
+  permissions RolePermission[]
+  createdBy   User             @relation("RoleCreatedBy", fields: [createdById], references: [id])
+  updatedBy   User             @relation("RoleUpdatedBy", fields: [updatedById], references: [id])
+}
+
+model Permission {
+  id          Int     @id @default(autoincrement())
+  name        String
+  description String?
+  createdById Int
+  updatedById Int
+
+  roles     RolePermission[]
+  createdBy User             @relation("PermissionCreatedBy", fields: [createdById], references: [id])
+  updatedBy User             @relation("PermissionUpdatedBy", fields: [updatedById], references: [id])
+}
+
+model RolePermission {
+  id               Int       @id @default(autoincrement())
+  roleId           Int
+  permissionId     Int
+  effectiveDate    DateTime?
+  expiryDate       DateTime?
+  comments         String?
+  tags             String[]
+  priority         String?
+  scope            String?
+  resourceType     String?
+  actionType       String?
+  conditions       String?
+  approvalRequired Boolean
+  permissionLevel  String?
+  lastUpdatedById  Int
+  departmentId     Int
+  accessLevel      String?
+  restrictionType  String?
+  approvalChainId  Int?
+
+  role          Role       @relation(fields: [roleId], references: [id])
+  permission    Permission @relation(fields: [permissionId], references: [id])
+  lastUpdatedBy User       @relation("RolePermissionUpdatedBy", fields: [lastUpdatedById], references: [id])
+}

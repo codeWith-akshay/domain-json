@@ -1,0 +1,1075 @@
+[
+  {
+    "name": "User",
+    "label": "User",
+    "description": "User account information",
+    "type": "entity",
+    "uniqueFields": ["email"],
+    "isHistory": false,
+    "fields": [
+      {
+        "name": "id",
+        "label": "User ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the user",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "User ID is required."
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "isUnique": true,
+        "description": "User's email address",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Email is required."
+          },
+          {
+            "rule": "email",
+            "errorMessage": "Invalid email format."
+          }
+        ]
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "type": "string",
+        "componentType": "PasswordField",
+        "isOptional": false,
+        "description": "User's password",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Password is required."
+          }
+        ]
+      },
+      {
+        "name": "role",
+        "label": "Role",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "User's role",
+        "isVisible": true,
+        "defaultValue": "USER",
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Admin",
+                "value": "ADMIN"
+              },
+              {
+                "label": "User",
+                "value": "USER"
+              }
+            ],
+            "errorMessage": "Invalid role selection."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Survey",
+        "relationshipName": "UserSurveys",
+        "fieldName": "surveys",
+        "key": "userId",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Feedback",
+        "relationshipName": "UserFeedbacks",
+        "fieldName": "feedbacks",
+        "key": "userId",
+        "labelFields": ["content"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["email"],
+        "description": "Email must be unique"
+      }
+    ]
+  },
+
+  {
+    "name": "Customer",
+    "label": "Customer",
+    "description": "Customer information and interactions",
+    "type": "entity",
+    "uniqueFields": ["email"],
+    "isHistory": false,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Customer ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the customer",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Customer ID is required."
+          }
+        ]
+      },
+      {
+        "name": "firstName",
+        "label": "First Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Customer's first name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "First Name is required."
+          }
+        ]
+      },
+      {
+        "name": "lastName",
+        "label": "Last Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Customer's last name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Last Name is required."
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Customer's email address",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Email is required."
+          },
+          {
+            "rule": "email",
+            "errorMessage": "Invalid email format."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Survey",
+        "relationshipName": "CustomerSurveys",
+        "fieldName": "surveys",
+        "key": "customerId",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Response",
+        "relationshipName": "CustomerResponses",
+        "fieldName": "responses",
+        "key": "customerId",
+        "labelFields": ["content"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SurveyResponseLog",
+        "relationshipName": "CustomerLogs",
+        "fieldName": "logs",
+        "key": "customerId",
+        "labelFields": ["logType"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Feedback",
+        "relationshipName": "CustomerFeedbacks",
+        "fieldName": "feedbacks",
+        "key": "customerId",
+        "labelFields": ["content"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["email"],
+        "description": "Email must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Category",
+    "label": "Category",
+    "description": "Survey category information",
+    "type": "entity",
+    "uniqueFields": ["name"],
+    "isHistory": false,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Category ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the category",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Category ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Category Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the category",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Category Name is required."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Survey",
+        "relationshipName": "CategorySurveys",
+        "fieldName": "surveys",
+        "key": "categoryId",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name"],
+        "description": "Category name must be unique"
+      }
+    ]
+  },
+
+  {
+    "name": "Survey",
+    "label": "Survey",
+    "description": "Survey information",
+    "type": "entity",
+    "uniqueFields": ["title"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Survey ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the survey",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Survey ID is required."
+          }
+        ]
+      },
+      {
+        "name": "title",
+        "label": "Survey Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Title of the survey",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Survey Title is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Survey Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the survey",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Survey Description is required."
+          }
+        ]
+      }
+     
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "UserSurveys",
+        "fieldName": "user",
+        "key": "userId",
+        "labelFields": ["email"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Category",
+        "relationshipName": "CategorySurveys",
+        "fieldName": "category",
+        "key": "categoryId",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Customer",
+        "relationshipName": "CustomerSurveys",
+        "fieldName": "customers",
+        "key": "surveyId",
+        "labelFields": ["email"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Question",
+        "relationshipName": "SurveyQuestions",
+        "fieldName": "questions",
+        "key": "surveyId",
+        "labelFields": ["title"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Response",
+        "relationshipName": "SurveyResponses",
+        "fieldName": "responses",
+        "key": "surveyId",
+        "labelFields": ["answer"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SurveyResponseLog",
+        "relationshipName": "SurveyLogs",
+        "fieldName": "logs",
+        "key": "surveyId",
+        "labelFields": ["action"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SurveyInvitation",
+        "relationshipName": "SurveyInvitations",
+        "fieldName": "invitations",
+        "key": "surveyId",
+        "labelFields": ["email"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "EmailNotification",
+        "relationshipName": "SurveyNotifications",
+        "fieldName": "notifications",
+        "key": "surveyId",
+        "labelFields": ["subject"],
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Report",
+        "relationshipName": "SurveyReports",
+        "fieldName": "reports",
+        "key": "surveyId",
+        "labelFields": ["reportTitle"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["title"],
+        "description": "Survey title must be unique"
+      }
+    ]
+  },
+
+  {
+    "name": "Question",
+    "label": "Survey Question",
+    "description": "Survey question and its options",
+    "type": "entity",
+    "uniqueFields": ["question"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Question ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the question",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Question ID is required."
+          }
+        ]
+      },
+      {
+        "name": "question",
+        "label": "Question Text",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "The question text",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Question Text is required."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Survey",
+        "relationshipName": "SurveyQuestions",
+        "fieldName": "survey",
+        "key": "surveyId",
+        "labelFields": ["title"],
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Option",
+        "relationshipName": "QuestionOptions",
+        "fieldName": "options",
+        "key": "questionId",
+        "labelFields": ["optionText"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": []
+  },
+
+  {
+    "name": "Option",
+    "label": "Question Option",
+    "description": "Options for a survey question",
+    "type": "entity",
+    "uniqueFields": ["optionText"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Option ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the option",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Option ID is required."
+          }
+        ]
+      },
+      {
+        "name": "optionText",
+        "label": "Option Text",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Text of the option",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Option Text is required."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Question",
+        "relationshipName": "QuestionOptions",
+        "fieldName": "question",
+        "key": "questionId",
+        "labelFields": ["question"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  },
+
+  {
+    "name": "Response",
+    "label": "Survey Response",
+    "description": "Customer's response to a survey",
+    "type": "entity",
+    "uniqueFields": ["responseText"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Response ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the response",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Response ID is required."
+          }
+        ]
+      },
+      {
+        "name": "responseText",
+        "label": "Response Text",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Text of the customer's response",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Response Text is required."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Customer",
+        "relationshipName": "CustomerResponses",
+        "fieldName": "customer",
+        "key": "customerId",
+        "labelFields": ["email"],
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Survey",
+        "relationshipName": "SurveyResponses",
+        "fieldName": "survey",
+        "key": "surveyId",
+        "labelFields": ["title"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  },
+
+  {
+    "name": "Feedback",
+    "label": "Survey Feedback",
+    "description": "Feedback provided by customers for surveys",
+    "type": "entity",
+    "uniqueFields": ["customerId", "surveyId"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Feedback ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the feedback",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Feedback ID is required."
+          }
+        ]
+      },
+      {
+        "name": "rating",
+        "label": "Rating",
+        "type": "int",
+        "componentType": "RatingField",
+        "isOptional": false,
+        "description": "Rating given by the customer",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Rating is required."
+          }
+        ]
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Additional comments from the customer",
+        "isVisible": true
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Customer",
+        "relationshipName": "CustomerFeedbacks",
+        "fieldName": "customer",
+        "key": "customerId",
+        "labelFields": ["firstName", "lastName"],
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "UserFeedbacks",
+        "fieldName": "user",
+        "key": "userId",
+        "labelFields": ["email"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "SurveyInvitation",
+    "label": "Survey Invitation",
+    "description": "Invitations sent to customers to participate in surveys",
+    "type": "entity",
+    "uniqueFields": ["email", "surveyId"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Invitation ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the survey invitation",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Invitation ID is required."
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Customer Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Email address of the invited customer",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Customer Email is required."
+          },
+          {
+            "rule": "email",
+            "errorMessage": "Invalid email address."
+          }
+        ]
+      },
+      {
+        "name": "sentAt",
+        "label": "Sent At",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Timestamp when the invitation was sent",
+        "isVisible": false
+      },
+      {
+        "name": "status",
+        "label": "Invitation Status",
+        "type": "enum",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "PENDING",
+        "description": "Current status of the invitation",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "PENDING"
+              },
+              {
+                "label": "Sent",
+                "value": "SENT"
+              },
+              {
+                "label": "Completed",
+                "value": "COMPLETED"
+              }
+            ],
+            "errorMessage": "Invalid status selection."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Survey",
+        "relationshipName": "SurveyInvitations",
+        "fieldName": "survey",
+        "key": "surveyId",
+        "labelFields": ["title"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "SurveyResponseLog",
+    "label": "Survey Response Log",
+    "description": "Log of customer survey responses",
+    "type": "entity",
+    "uniqueFields": ["surveyId", "customerId"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Log ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the survey response log",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Log ID is required."
+          }
+        ]
+      },
+      {
+        "name": "responseData",
+        "label": "Response Data",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "JSON object containing the response data",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Response Data is required."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Customer",
+        "relationshipName": "CustomerLogs",
+        "fieldName": "customer",
+        "key": "customerId",
+        "labelFields": ["firstName", "lastName"],
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Survey",
+        "relationshipName": "SurveyLogs",
+        "fieldName": "survey",
+        "key": "surveyId",
+        "labelFields": ["title"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  },
+
+  {
+    "name": "EmailNotification",
+    "label": "Email Notification",
+    "description": "Notifications sent to users regarding survey statuses",
+    "type": "entity",
+    "uniqueFields": ["surveyId", "to"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Notification ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the email notification",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Notification ID is required."
+          }
+        ]
+      },
+      {
+        "name": "subject",
+        "label": "Subject",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Subject of the email notification",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Subject is required."
+          }
+        ]
+      },
+      {
+        "name": "body",
+        "label": "Body",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Body content of the email notification",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Body is required."
+          }
+        ]
+      },
+      {
+        "name": "to",
+        "label": "Recipient Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Email address of the recipient",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Recipient Email is required."
+          },
+          {
+            "rule": "email",
+            "errorMessage": "Invalid email address."
+          }
+        ]
+      },
+      {
+        "name": "sentAt",
+        "label": "Sent At",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Timestamp when the notification was sent",
+        "isVisible": false
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "enum",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "PENDING",
+        "description": "Current status of the notification",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "PENDING"
+              },
+              {
+                "label": "Sent",
+                "value": "SENT"
+              },
+              {
+                "label": "Failed",
+                "value": "FAILED"
+              }
+            ],
+            "errorMessage": "Invalid status selection."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Survey",
+        "relationshipName": "SurveyNotifications",
+        "fieldName": "survey",
+        "key": "surveyId",
+        "labelFields": ["title"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Report",
+    "label": "Survey Report",
+    "description": "Reports generated from survey data",
+    "type": "entity",
+    "uniqueFields": ["surveyId"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Report ID",
+        "type": "int",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the report",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Report ID is required."
+          }
+        ]
+      },
+      {
+        "name": "insights",
+        "label": "Insights",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "JSON object containing insights from the survey report",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Insights are required."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Survey",
+        "relationshipName": "SurveyReports",
+        "fieldName": "survey",
+        "key": "surveyId",
+        "labelFields": ["title"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  }
+]

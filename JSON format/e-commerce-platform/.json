@@ -1,0 +1,643 @@
+[
+{
+  "name": "User",
+  "label": "User",
+  "description": "A user in the e-commerce system, containing personal information and associated orders, reviews, and addresses.",
+  "type": "entity",
+  "fields": [
+    {
+      "name": "id",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the user",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "The user's name",
+      "isVisible": true
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "string",
+      "componentType": "EmailField",
+      "isOptional": false,
+      "isUnique": true,
+      "description": "The user's email address",
+      "isVisible": true
+    },
+    {
+      "name": "password",
+      "label": "Password",
+      "type": "string",
+      "componentType": "PasswordField",
+      "isOptional": false,
+      "description": "The user's account password",
+      "isVisible": false
+    },
+    {
+      "name": "role",
+      "label": "Role",
+      "type": "enum",
+      "componentType": "Select",
+      "enumValues": ["ADMIN", "CUSTOMER"],
+      "isOptional": false,
+      "description": "The role of the user",
+      "isVisible": true
+    }
+  ],
+  "relationships": [
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Order",
+      "relationshipName": "orders",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["total"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Review",
+      "relationshipName": "reviews",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["rating"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Address",
+      "relationshipName": "addresses",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["street"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Role",
+  "label": "Role",
+  "description": "Defines user roles in the system.",
+  "type": "enum",
+  "enumValues": ["ADMIN", "CUSTOMER"]
+},
+{
+  "name": "Product",
+  "label": "Product",
+  "description": "A product available in the store, including details such as name, description, price, stock, and category.",
+  "type": "entity",
+  "fields": [
+    {
+      "name": "id",
+      "label": "Product ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the product",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Product Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The name of the product",
+      "isVisible": true
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": false,
+      "description": "Description of the product",
+      "isVisible": true
+    },
+    {
+      "name": "price",
+      "label": "Price",
+      "type": "float",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Price of the product",
+      "isVisible": true
+    },
+    {
+      "name": "stock",
+      "label": "Stock",
+      "type": "int",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "The available stock of the product",
+      "isVisible": true
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Category",
+      "relationshipName": "category",
+      "fieldName": "categoryId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Image",
+      "relationshipName": "images",
+      "fieldName": "productId",
+      "key": "id",
+      "labelFields": ["url"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Review",
+      "relationshipName": "reviews",
+      "fieldName": "productId",
+      "key": "id",
+      "labelFields": ["rating"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "OrderItem",
+      "relationshipName": "orderItems",
+      "fieldName": "productId",
+      "key": "id",
+      "labelFields": ["quantity"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+
+  {
+    "name": "Image",
+    "label": "Image",
+    "description": "An image associated with a product, containing the image URL.",
+    "type": "entity",
+    "fields": [
+      {
+        "name": "id",
+        "label": "Image ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the image",
+        "isVisible": false
+      },
+      {
+        "name": "url",
+        "label": "URL",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "URL of the image",
+        "isVisible": true
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Product",
+        "relationshipName": "product",
+        "fieldName": "productId",
+        "key": "id",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Category",
+    "label": "Category",
+    "description": "A category for organizing products.",
+    "type": "entity",
+    "fields": [
+      {
+        "name": "id",
+        "label": "Category ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the category",
+        "isVisible": false
+      },
+      {
+        "name": "name",
+        "label": "Category Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "The name of the category",
+        "isVisible": true
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Product",
+        "relationshipName": "products",
+        "fieldName": "categoryId",
+        "key": "id",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Review",
+    "label": "Review",
+    "description": "A review left by a user for a product, containing the rating and comment.",
+    "type": "entity",
+    "fields": [
+      {
+        "name": "id",
+        "label": "Review ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the review",
+        "isVisible": false
+      },
+      {
+        "name": "rating",
+        "label": "Rating",
+        "type": "int",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Rating given to the product (1 to 5)",
+        "isVisible": true
+      },
+      {
+        "name": "comment",
+        "label": "Comment",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Comment left by the user",
+        "isVisible": true
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "user",
+        "fieldName": "userId",
+        "key": "id",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Product",
+        "relationshipName": "product",
+        "fieldName": "productId",
+        "key": "id",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  },
+{
+  "name": "Order",
+  "label": "Order",
+  "description": "An order placed by a user, including order items, status, and total price.",
+  "type": "entity",
+  "fields": [
+    {
+      "name": "id",
+      "label": "Order ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the order",
+      "isVisible": false
+    },
+    
+    {
+      "name": "total",
+      "label": "Total Price",
+      "type": "float",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Total cost of the order",
+      "isVisible": true
+    },
+    {
+      "name": "status",
+      "label": "Order Status",
+      "type": "enum",
+      "componentType": "SelectField",
+      "isOptional": false,
+      "description": "Current status of the order",
+      "isVisible": true
+    }
+   
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "OrderItem",
+      "relationshipName": "orderItems",
+      "fieldName": "orderId",
+      "key": "id",
+      "labelFields": ["productId", "quantity"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Address",
+      "relationshipName": "address",
+      "fieldName": "addressId",
+      "key": "id",
+      "labelFields": ["street", "city"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+
+{
+  "name": "OrderItem",
+  "label": "Order Item",
+  "description": "An individual product within an order, including quantity and price.",
+  "type": "entity",
+  "uniqueFields": [
+    "id"
+  ],
+  "isHistory": false,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Order Item ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the order item",
+      "isVisible": false
+    },
+    {
+      "name": "quantity",
+      "label": "Quantity",
+      "type": "int",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Quantity of the product in the order",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Quantity is required."
+        },
+        {
+          "rule": "min",
+          "value": 1,
+          "errorMessage": "Quantity must be at least 1."
+        }
+      ]
+    },
+    {
+      "name": "price",
+      "label": "Price",
+      "type": "float",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Price of the product in the order",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Price is required."
+        },
+        {
+          "rule": "min",
+          "value": 0.01,
+          "errorMessage": "Price must be greater than 0."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Order",
+      "relationshipName": "order",
+      "fieldName": "orderId",
+      "key": "id",
+      "labelFields": ["total", "status"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Product",
+      "relationshipName": "product",
+      "fieldName": "productId",
+      "key": "id",
+      "labelFields": ["name", "price"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "id"
+      ],
+      "description": "Order Item ID must be unique."
+    }
+  ]
+},
+
+{
+  "name": "Address",
+  "label": "Address",
+  "description": "User's address details, including street, city, and country.",
+  "type": "entity",
+  "uniqueFields": [
+    "id"
+  ],
+  "isHistory": false,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Address ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the address",
+      "isVisible": false
+    },
+    {
+      "name": "street",
+      "label": "Street",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Street name and number of the address",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Street is required."
+        }
+      ]
+    },
+    {
+      "name": "city",
+      "label": "City",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "City of the address",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "City is required."
+        }
+      ]
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "State or region of the address",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "State is required."
+        }
+      ]
+    },
+    {
+      "name": "postalCode",
+      "label": "Postal Code",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Postal code of the address",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Postal code is required."
+        }
+      ]
+    },
+    {
+      "name": "country",
+      "label": "Country",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Country of the address",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Country is required."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["email"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Order",
+      "relationshipName": "orders",
+      "fieldName": "addressId",
+      "key": "id",
+      "labelFields": ["total", "status"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "userId",
+        "street",
+        "city",
+        "state",
+        "postalCode",
+        "country"
+      ],
+      "description": "Combination of user ID and address fields must be unique."
+    }
+  ]
+}
+]
+

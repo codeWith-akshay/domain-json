@@ -1,0 +1,642 @@
+[
+  {
+    "name": "Project",
+    "label": "Project",
+    "description": "Projects and client engagements",
+    "type": "entity",
+    "uniqueFields": ["name"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the project",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the project",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "start_date",
+        "label": "Start Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Project start date",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Start date is required."
+          }
+        ]
+      },
+      {
+        "name": "end_date",
+        "label": "End Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": true,
+        "description": "Project end date",
+        "isVisible": true
+      },
+      {
+        "name": "budget",
+        "label": "Budget",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": true,
+        "description": "Project budget",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Planned",
+        "description": "Current status of the project",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Planned",
+                "value": "Planned"
+              },
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "On Hold",
+                "value": "On Hold"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              },
+              {
+                "label": "Cancelled",
+                "value": "Cancelled"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Task",
+        "relationshipName": "project_tasks",
+        "fieldName": "tasks",
+        "key": "project_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature":"project-service-management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExpenseReport",
+        "relationshipName": "project_expenseReports",
+        "fieldName": "expenseReports",
+        "key": "project_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature":"project-service-management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name"],
+        "description": "Project name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Task",
+    "label": "Task",
+    "description": "Individual tasks within projects",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the task",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the task",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "due_date",
+        "label": "Due Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": true,
+        "description": "Task due date",
+        "isVisible": true
+      },
+      {
+        "name": "assigned_to",
+        "label": "Assigned To",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Person assigned to the task",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Not Started",
+        "description": "Current status of the task",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Not Started",
+                "value": "Not Started"
+              },
+              {
+                "label": "In Progress",
+                "value": "In Progress"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              },
+              {
+                "label": "Blocked",
+                "value": "Blocked"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Project",
+        "relationshipName": "project_tasks",
+        "fieldName": "project",
+        "key": "project_id",
+        "fields": "id",
+        "labelFields": ["name"],
+        "isOptional": false,
+        "feature":"project-service-management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TimesheetEntry",
+        "relationshipName": "task_timesheetEntries",
+        "fieldName": "timesheetEntries",
+        "key": "task_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature":"project-service-management"
+      }
+    ]
+  },
+  {
+    "name": "TimesheetEntry",
+    "label": "Timesheet Entry",
+    "description": "Time logged against tasks by employees",
+    "type": "entity",
+    "uniqueFields": ["task_id", "employee_id", "date"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the timesheet entry",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "employee_id",
+        "label": "Employee ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the employee logging time",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Employee ID is required."
+          }
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date of the time entry",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Date is required."
+          }
+        ]
+      },
+      {
+        "name": "hours",
+        "label": "Hours",
+        "type": "decimal",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Number of hours worked",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Hours is required."
+          },
+          {
+            "rule": "min",
+            "value": 0,
+            "errorMessage": "Hours must be greater than or equal to 0."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Submitted",
+        "description": "Current status of the timesheet entry",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Submitted",
+                "value": "Submitted"
+              },
+              {
+                "label": "Approved",
+                "value": "Approved"
+              },
+              {
+                "label": "Rejected",
+                "value": "Rejected"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Task",
+        "relationshipName": "task_timesheetEntries",
+        "fieldName": "task",
+        "key": "task_id",
+        "fields": "id",
+        "labelFields": ["name"],
+        "isOptional": false,
+        "feature":"project-service-management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["task_id", "employee_id", "date"],
+        "description": "Only one timesheet entry per task, employee and date"
+      }
+    ]
+  },
+  {
+    "name": "ExpenseReport",
+    "label": "Expense Report",
+    "description": "Project expenses submitted for reimbursement",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the expense report",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "employee_id",
+        "label": "Employee ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the employee submitting the expense",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Employee ID is required."
+          }
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date of the expense",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Date is required."
+          }
+        ]
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": false,
+        "description": "Expense amount",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          },
+          {
+            "rule": "min",
+            "value": 0,
+            "errorMessage": "Amount must be greater than 0."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Description of the expense",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Pending",
+        "description": "Current status of the expense report",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "Pending"
+              },
+              {
+                "label": "Approved",
+                "value": "Approved"
+              },
+              {
+                "label": "Reimbursed",
+                "value": "Reimbursed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Project",
+        "relationshipName": "project_expenseReports",
+        "fieldName": "project",
+        "key": "project_id",
+        "fields": "id",
+        "labelFields": ["name"],
+        "isOptional": false,
+        "feature":"project-service-management"
+      }
+    ]
+  },
+  {
+    "name": "Resource",
+    "label": "Resource",
+    "description": "Human and material resources available for projects",
+    "type": "entity",
+    "uniqueFields": ["name"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the resource",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the resource",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "type",
+        "label": "Type",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Type of resource",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Type is required."
+          },
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Human",
+                "value": "Human"
+              },
+              {
+                "label": "Material",
+                "value": "Material"
+              },
+              {
+                "label": "Equipment",
+                "value": "Equipment"
+              }
+            ],
+            "errorMessage": "Please select a valid resource type."
+          }
+        ]
+      },
+      {
+        "name": "available_from",
+        "label": "Available From",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": true,
+        "description": "Date from which the resource is available",
+        "isVisible": true
+      },
+      {
+        "name": "available_to",
+        "label": "Available To",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": true,
+        "description": "Date until which the resource is available",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Available",
+        "description": "Current status of the resource",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Available",
+                "value": "Available"
+              },
+              {
+                "label": "Allocated",
+                "value": "Allocated"
+              },
+              {
+                "label": "Unavailable",
+                "value": "Unavailable"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name"],
+        "description": "Resource name must be unique"
+      }
+    ]
+  }
+]

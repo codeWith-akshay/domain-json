@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "setting/domains.json",
+  "dashboardFilePath": "setting/dashboard.json",
+  "pagesFilePath": "setting/pages.json",
+  "workflowsFilePath": "setting/workflows.json"
+}

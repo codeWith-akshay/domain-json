@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "master-data/domains.json",
+  "dashboardFilePath": "master-data/dashboard.json",
+  "pagesFilePath": "master-data/pages.json",
+  "workflowsFilePath": "master-data/workflows.json"
+}

@@ -1,0 +1,1078 @@
+
+[
+
+{
+  "name": "User",
+  "label": "User",
+  "description": "Represents a user in the system, which can be a customer, agent, or admin",
+  "type": "entity",
+  "uniqueFields": [
+    "email"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the user",
+      "isVisible": false
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Email address of the user",
+      "isVisible": true
+    },
+    {
+      "name": "password",
+      "label": "Password",
+      "type": "string",
+      "componentType": "PasswordField",
+      "isOptional": false,
+      "description": "Password of the user",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Full name of the user",
+      "isVisible": true
+    },
+    {
+      "name": "role",
+      "label": "Role",
+      "type": "enum",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "description": "Role assigned to the user",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Admin",
+              "value": "ADMIN"
+            },
+            {
+              "label": "Agent",
+              "value": "AGENT"
+            },
+            {
+              "label": "Customer",
+              "value": "CUSTOMER"
+            }
+          ],
+          "errorMessage": "Invalid role."
+        }
+      ]
+    },
+    {
+      "name": "isActive",
+      "label": "Is Active",
+      "type": "boolean",
+      "componentType": "Switch",
+      "isOptional": false,
+      "defaultValue": true,
+      "description": "Indicates whether the user is active",
+      "isVisible": true
+    },
+    {
+      "name": "createdAt",
+      "label": "Created At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "defaultValue": "now()",
+      "description": "Timestamp of when the user was created",
+      "isVisible": false
+    },
+    {
+      "name": "updatedAt",
+      "label": "Updated At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "Timestamp of when the user was last updated",
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "one-to-one",
+      "relatedEntity": "CustomerProfile",
+      "relationshipName": "profile",
+      "fieldName": "profileId",
+      "key": "id",
+      "labelFields": ["phone", "address"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "SupportTicket",
+      "relationshipName": "tickets",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["subject", "status"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "ChatMessage",
+      "relationshipName": "messages",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["content", "timestamp"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "LiveAgentAssignment",
+      "relationshipName": "assignments",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["agentName", "ticketId"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Feedback",
+      "relationshipName": "feedbacks",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["rating", "comment"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "AuditLog",
+      "relationshipName": "auditLogs",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["action", "target"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "SupportTicket",
+      "relationshipName": "assignedTickets",
+      "fieldName": "staffId",
+      "key": "id",
+      "labelFields": ["subject", "status"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "ChatSession",
+      "relationshipName": "chatSessions",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["sessionId", "startTime"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "Notification",
+      "relationshipName": "notifications",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["message", "type"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Notification",
+  "label": "Notification",
+  "description": "Represents a notification for a user, which could be read or unread",
+  "type": "entity",
+  "uniqueFields": [],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Notification ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the notification",
+      "isVisible": false
+    },
+    {
+      "name": "userId",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "ID of the user who will receive the notification",
+      "isVisible": false
+    },
+    {
+      "name": "content",
+      "label": "Content",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": false,
+      "description": "The content of the notification",
+      "isVisible": true
+    },
+    {
+      "name": "read",
+      "label": "Read Status",
+      "type": "boolean",
+      "componentType": "Switch",
+      "isOptional": false,
+      "defaultValue": false,
+      "description": "Indicates whether the notification has been read by the user",
+      "isVisible": true
+    },
+    {
+      "name": "createdAt",
+      "label": "Created At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "defaultValue": "now()",
+      "description": "Timestamp when the notification was created",
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+
+{
+  "name": "AuditLog",
+  "label": "Audit Log",
+  "description": "Logs actions performed by users on various records within the system",
+  "type": "entity",
+  "uniqueFields": [],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Audit Log ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the audit log entry",
+      "isVisible": false
+    },
+    {
+      "name": "action",
+      "label": "Action",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The action performed (e.g., 'CREATE', 'UPDATE', 'DELETE')",
+      "isVisible": true
+    },
+    {
+      "name": "tableName",
+      "label": "Table Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The name of the table that was affected by the action (e.g., 'SupportTicket')",
+      "isVisible": true
+    },
+    {
+      "name": "recordId",
+      "label": "Record ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The ID of the record that was affected by the action",
+      "isVisible": true
+    },
+    {
+      "name": "userId",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "ID of the user who performed the action",
+      "isVisible": false
+    },
+    {
+      "name": "createdAt",
+      "label": "Created At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "defaultValue": "now()",
+      "description": "Timestamp when the action was performed",
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+
+{
+  "name": "AuditLog",
+  "label": "Audit Log",
+  "description": "Logs actions performed by users on various records within the system",
+  "type": "entity",
+  "uniqueFields": [],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Audit Log ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the audit log entry",
+      "isVisible": false
+    },
+    {
+      "name": "action",
+      "label": "Action",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The action performed (e.g., 'CREATE', 'UPDATE', 'DELETE')",
+      "isVisible": true
+    },
+    {
+      "name": "tableName",
+      "label": "Table Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The name of the table that was affected by the action (e.g., 'SupportTicket')",
+      "isVisible": true
+    },
+    {
+      "name": "recordId",
+      "label": "Record ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The ID of the record that was affected by the action",
+      "isVisible": true
+    },
+    {
+      "name": "userId",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "ID of the user who performed the action",
+      "isVisible": false
+    },
+    {
+      "name": "createdAt",
+      "label": "Created At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "defaultValue": "now()",
+      "description": "Timestamp when the action was performed",
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+
+{
+  "name": "CustomerProfile",
+  "label": "Customer Profile",
+  "description": "Contains additional profile information for customers, such as contact details and company",
+  "type": "entity",
+  "uniqueFields": [
+    "userId"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Customer Profile ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the customer profile",
+      "isVisible": false
+    },
+    {
+      "name": "userId",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isUnique": true,
+      "description": "The ID of the user this profile belongs to",
+      "isVisible": false
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "The phone number of the customer",
+      "isVisible": true
+    },
+    {
+      "name": "company",
+      "label": "Company",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "The company the customer is associated with",
+      "isVisible": true
+    }
+  ],
+  "relationships": [
+    {
+      "type": "one-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "SupportTicket",
+  "label": "Support Ticket",
+  "description": "Details of a support ticket, including customer, agent assignment, priority, status, and related messages",
+  "type": "entity",
+  "uniqueFields": [
+    "id"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Support Ticket ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the support ticket",
+      "isVisible": false
+    },
+    {
+      "name": "title",
+      "label": "Title",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Title of the support ticket",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Title is required."
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": false,
+      "description": "Detailed description of the support issue",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Description is required."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "enum",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "defaultValue": "OPEN",
+      "description": "Current status of the ticket",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Open",
+              "value": "OPEN"
+            },
+            {
+              "label": "In Progress",
+              "value": "IN_PROGRESS"
+            },
+            {
+              "label": "Resolved",
+              "value": "RESOLVED"
+            },
+            {
+              "label": "Closed",
+              "value": "CLOSED"
+            }
+          ],
+          "errorMessage": "Invalid status selection."
+        }
+      ]
+    },
+    {
+      "name": "priority",
+      "label": "Priority",
+      "type": "enum",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "defaultValue": "MEDIUM",
+      "description": "Priority level of the support ticket",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Low",
+              "value": "LOW"
+            },
+            {
+              "label": "Medium",
+              "value": "MEDIUM"
+            },
+            {
+              "label": "High",
+              "value": "HIGH"
+            },
+            {
+              "label": "Urgent",
+              "value": "URGENT"
+            }
+          ],
+          "errorMessage": "Invalid priority selection."
+        }
+      ]
+    },
+    {
+      "name": "customerId",
+      "label": "Customer ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "ID of the customer who created the ticket",
+      "isVisible": false
+    },
+    {
+      "name": "assignedAgentId",
+      "label": "Assigned Agent ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "ID of the agent assigned to the ticket",
+      "isVisible": false
+    },
+    {
+      "name": "createdAt",
+      "label": "Created At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "defaultValue": "now()",
+      "description": "Timestamp of when the support ticket was created",
+      "isVisible": false
+    },
+    {
+      "name": "updatedAt",
+      "label": "Updated At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "Timestamp of when the support ticket was last updated",
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "customer",
+      "fieldName": "customerId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "assignedAgent",
+      "fieldName": "assignedAgentId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ChatMessage",
+      "relationshipName": "messages",
+      "fieldName": "ticketId",
+      "key": "id",
+      "labelFields": ["sender", "message"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-one",
+      "relatedEntity": "Feedback",
+      "relationshipName": "feedback",
+      "fieldName": "ticketId",
+      "key": "id",
+      "labelFields": ["rating", "comment"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "ChatMessage",
+  "label": "Chat Message",
+  "description": "Individual messages within a support ticket or chat session",
+  "type": "entity",
+  "uniqueFields": ["id"],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Message ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isUnique": true,
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "ticketId",
+      "label": "Ticket ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "isVisible": false
+    },
+    {
+      "name": "sessionId",
+      "label": "Session ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "isVisible": false
+    },
+    {
+      "name": "senderId",
+      "label": "Sender ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "content",
+      "label": "Message Content",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": false,
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Message content is required"
+        }
+      ]
+    },
+    {
+      "name": "isFromAI",
+      "label": "Is From AI",
+      "type": "boolean",
+      "componentType": "Checkbox",
+      "defaultValue": false,
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "createdAt",
+      "label": "Created At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "defaultValue": "now()",
+      "isOptional": false,
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "sender",
+      "fieldName": "senderId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "SupportTicket",
+      "relationshipName": "ticket",
+      "fieldName": "ticketId",
+      "key": "id",
+      "labelFields": ["title"],
+      "isOptional": true
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "ChatSession",
+      "relationshipName": "session",
+      "fieldName": "sessionId",
+      "key": "id",
+      "labelFields": ["id"],
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "ChatSession",
+  "label": "Chat Session",
+  "description": "A live chat session between a customer and an agent or AI",
+  "type": "entity",
+  "uniqueFields": ["id"],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Session ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isUnique": true,
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "customerId",
+      "label": "Customer ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "startedAt",
+      "label": "Started At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "defaultValue": "now()",
+      "isOptional": false,
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "customer",
+      "fieldName": "customerId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ChatMessage",
+      "relationshipName": "messages",
+      "fieldName": "sessionId",
+      "key": "id",
+      "labelFields": ["content"],
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "LiveAgentAssignment",
+      "relationshipName": "liveAgentAssignments",
+      "fieldName": "sessionId",
+      "key": "id",
+      "labelFields": [],
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Feedback",
+  "label": "Feedback",
+  "description": "User feedback on support tickets",
+  "type": "entity",
+  "uniqueFields": ["id", "ticketId"],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Feedback ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isUnique": true,
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "ticketId",
+      "label": "Ticket ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isUnique": true,
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "userId",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "rating",
+      "label": "Rating",
+      "type": "number",
+      "componentType": "Rating",
+      "isOptional": false,
+      "validations": [
+        {
+          "rule": "min",
+          "value": 1,
+          "errorMessage": "Minimum rating is 1"
+        },
+        {
+          "rule": "max",
+          "value": 5,
+          "errorMessage": "Maximum rating is 5"
+        }
+      ]
+    },
+    {
+      "name": "comment",
+      "label": "Comment",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": true
+    },
+    {
+      "name": "createdAt",
+      "label": "Created At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "defaultValue": "now()",
+      "isOptional": false,
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "SupportTicket",
+      "relationshipName": "ticket",
+      "fieldName": "ticketId",
+      "key": "id",
+      "labelFields": ["title"],
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "LiveAgentAssignment",
+  "label": "Live Agent Assignment",
+  "description": "Record of agents assigned to chat sessions",
+  "type": "entity",
+  "uniqueFields": ["id"],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Assignment ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isUnique": true,
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "agentId",
+      "label": "Agent ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "sessionId",
+      "label": "Session ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "assignedAt",
+      "label": "Assigned At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "defaultValue": "now()",
+      "isOptional": false,
+      "isVisible": true
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "agent",
+      "fieldName": "agentId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "ChatSession",
+      "relationshipName": "session",
+      "fieldName": "sessionId",
+      "key": "id",
+      "labelFields": [],
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "SystemSetting",
+  "label": "System Setting",
+  "description": "Key-value pairs for system-wide configuration",
+  "type": "entity",
+  "uniqueFields": ["id", "key"],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Setting ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isUnique": true,
+      "isOptional": false,
+      "isVisible": false
+    },
+    {
+      "name": "key",
+      "label": "Key",
+      "type": "string",
+      "componentType": "TextField",
+      "isUnique": true,
+      "isOptional": false,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Key is required"
+        }
+      ]
+    },
+    {
+      "name": "value",
+      "label": "Value",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": false
+    },
+    {
+      "name": "updatedAt",
+      "label": "Updated At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "isVisible": true
+    }
+  ],
+  "relationships": [],
+  "constraints": []
+}
+]

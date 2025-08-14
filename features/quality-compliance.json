@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "quality-compliance/domains.json",
+  "dashboardFilePath": "quality-compliance/dashboard.json",
+  "pagesFilePath": "quality-compliance/pages.json",
+  "workflowsFilePath": "quality-compliance/workflows.json"
+}

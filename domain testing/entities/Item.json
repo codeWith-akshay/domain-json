@@ -1,0 +1,357 @@
+{
+  "name": "Item",
+  "label": "Item",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [
+    "sku"
+  ],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "organizationId",
+      "label": "Organizationid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Organizationid is required."
+        }
+      ]
+    },
+    {
+      "name": "sku",
+      "label": "Sku",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Sku is required."
+        }
+      ]
+    },
+    {
+      "name": "itemName",
+      "label": "Itemname",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Itemname is required."
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "barcode",
+      "label": "Barcode",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "standardCost",
+      "label": "Standardcost",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "latestCost",
+      "label": "Latestcost",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "listPrice",
+      "label": "Listprice",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "reorderLevel",
+      "label": "Reorderlevel",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "minOrderQty",
+      "label": "Minorderqty",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "safetyStock",
+      "label": "Safetystock",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "weight",
+      "label": "Weight",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "dimensions",
+      "label": "Dimensions",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "hsCode",
+      "label": "Hscode",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "isSerialTracked",
+      "label": "Isserialtracked",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Isserialtracked is required."
+        }
+      ]
+    },
+    {
+      "name": "isLotTracked",
+      "label": "Islottracked",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Islottracked is required."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "ProductCategory",
+      "relationshipName": "item_category",
+      "fieldName": "category",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "categoryId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "UnitOfMeasure",
+      "relationshipName": "item_uom",
+      "fieldName": "uom",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "uomId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Vendor",
+      "relationshipName": "item_defaultvendor",
+      "fieldName": "defaultVendor",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "defaultVendorId",
+      "fields": "id"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseRequisitionLine",
+      "relationshipName": "item_prlines",
+      "fieldName": "prLines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseOrderLine",
+      "relationshipName": "item_polines",
+      "fieldName": "poLines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "GoodsReceiptLine",
+      "relationshipName": "item_grnlines",
+      "fieldName": "grnLines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseInvoiceLine",
+      "relationshipName": "item_invoicelines",
+      "fieldName": "invoiceLines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "RFQLine",
+      "relationshipName": "item_rfqlines",
+      "fieldName": "rfqLines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "BidLine",
+      "relationshipName": "item_bidlines",
+      "fieldName": "bidLines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "AgreementLine",
+      "relationshipName": "item_agreementlines",
+      "fieldName": "agreementLines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "CatalogItem",
+      "relationshipName": "item_catalogitems",
+      "fieldName": "catalogItems",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ConsignmentStock",
+      "relationshipName": "item_consignmentstocks",
+      "fieldName": "consignmentStocks",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "InspectionLot",
+      "relationshipName": "item_inspectionlots",
+      "fieldName": "inspectionLots",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ReturnLine",
+      "relationshipName": "item_returnlines",
+      "fieldName": "returnLines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "sku"
+      ],
+      "description": "sku must be unique"
+    }
+  ]
+}

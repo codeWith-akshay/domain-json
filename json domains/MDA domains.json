@@ -1,0 +1,255 @@
+[
+  {
+    "name": "MDMEntity",
+    "label": "MDM Entity",
+    "description": "Master Data Management entities definition",
+    "type": "entity",
+    "uniqueFields": [
+      "name"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the MDM entity",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the MDM entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Description of the MDM entity",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the MDM entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "MDMAttribute",
+        "relationshipName": "mdmEntity_attribute",
+        "fieldName": "mdmAttributes",
+        "key": "entity_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "mdm"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "name"
+        ],
+        "description": "MDM entity name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "MDMAttribute",
+    "label": "MDM Attribute",
+    "description": "Attributes for Master Data Management entities",
+    "type": "entity",
+    "uniqueFields": [
+      "entity_id",
+      "attribute_name"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the MDM attribute",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "attribute_name",
+        "label": "Attribute Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the attribute",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attribute name is required."
+          }
+        ]
+      },
+      {
+        "name": "data_type",
+        "label": "Data Type",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Data type of the attribute",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Data type is required."
+          },
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "String",
+                "value": "String"
+              },
+              {
+                "label": "Number",
+                "value": "Number"
+              },
+              {
+                "label": "Boolean",
+                "value": "Boolean"
+              },
+              {
+                "label": "Date",
+                "value": "Date"
+              },
+              {
+                "label": "DateTime",
+                "value": "DateTime"
+              },
+              {
+                "label": "Object",
+                "value": "Object"
+              },
+              {
+                "label": "Array",
+                "value": "Array"
+              }
+            ],
+            "errorMessage": "Please select a valid data type."
+          }
+        ]
+      },
+      {
+        "name": "required",
+        "label": "Required",
+        "type": "boolean",
+        "componentType": "Checkbox",
+        "isOptional": false,
+        "defaultValue": false,
+        "description": "Whether the attribute is required",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the MDM attribute",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "MDMEntity",
+        "relationshipName": "mdmEntity_attribute",
+        "fieldName": "mdmEntity",
+        "key": "entity_id",
+        "fields": "id",
+        "labelFields": [
+          "name"
+        ],
+        "isOptional": false,
+        "feature": "mdm"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "entity_id",
+          "attribute_name"
+        ],
+        "description": "Attribute name must be unique per entity"
+      }
+    ]
+  }
+]

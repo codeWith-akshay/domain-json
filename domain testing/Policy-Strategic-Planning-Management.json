@@ -1,0 +1,6782 @@
+[
+  {
+    "name": "User",
+    "label": "User",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "email"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Email is required."
+          },
+          {
+            "rule": "regex",
+            "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "errorMessage": "Enter a valid email format like name@example.com"
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "role",
+        "label": "Role",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Role is required."
+          }
+        ]
+      },
+      {
+        "name": "lastLogin",
+        "label": "Lastlogin",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "UserManager",
+        "fieldName": "manager",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "managerId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "User",
+        "relationshipName": "UserManager",
+        "fieldName": "directReports",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "UserDepartment",
+        "fieldName": "department",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "departmentId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Policy",
+        "relationshipName": "PolicyApprovers",
+        "fieldName": "ownedPolicies",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Policy",
+        "relationshipName": "PolicyApprovers",
+        "fieldName": "createdPolicies",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Policy",
+        "relationshipName": "PolicyApprovers",
+        "fieldName": "updatedPolicies",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Policy",
+        "relationshipName": "PolicyApprovers",
+        "fieldName": "approvedPolicies",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Initiative",
+        "relationshipName": "InitiativeUpdatedBy",
+        "fieldName": "ownedInitiatives",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Initiative",
+        "relationshipName": "InitiativeUpdatedBy",
+        "fieldName": "updatedInitiatives",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "DocumentUpdatedBy",
+        "fieldName": "createdDocuments",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "DocumentUpdatedBy",
+        "fieldName": "updatedDocuments",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Department",
+        "relationshipName": "UserDepartment",
+        "fieldName": "createdDepartments",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Department",
+        "relationshipName": "UserDepartment",
+        "fieldName": "managedDepartments",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Comment",
+        "relationshipName": "CommentUpdatedBy",
+        "fieldName": "authoredComments",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Comment",
+        "relationshipName": "CommentUpdatedBy",
+        "fieldName": "updatedComments",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Feedback",
+        "relationshipName": "FeedbackSubmittedBy",
+        "fieldName": "submittedFeedbacks",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Feedback",
+        "relationshipName": "FeedbackSubmittedBy",
+        "fieldName": "updatedFeedbacks",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TrainingProgram",
+        "relationshipName": "TrainingProgramUpdatedBy",
+        "fieldName": "trainings",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TrainingProgram",
+        "relationshipName": "TrainingProgramUpdatedBy",
+        "fieldName": "trainingParticipations",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TrainingProgram",
+        "relationshipName": "TrainingProgramUpdatedBy",
+        "fieldName": "updatedTrainingPrograms",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ReviewCycle",
+        "relationshipName": "ReviewCycleUpdatedBy",
+        "fieldName": "reviewsAsReviewer",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ReviewCycle",
+        "relationshipName": "ReviewCycleUpdatedBy",
+        "fieldName": "reviewsUpdated",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Compliance",
+        "relationshipName": "ComplianceUpdatedBy",
+        "fieldName": "complianceAudits",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Compliance",
+        "relationshipName": "ComplianceUpdatedBy",
+        "fieldName": "complianceUpdates",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CorrectiveAction",
+        "relationshipName": "CorrectiveActionUpdatedBy",
+        "fieldName": "assignedCorrectiveActions",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CorrectiveAction",
+        "relationshipName": "CorrectiveActionUpdatedBy",
+        "fieldName": "updatedCorrectiveActions",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Approval",
+        "relationshipName": "ApprovalUpdatedBy",
+        "fieldName": "updatedApprovals",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StrategicPlan",
+        "relationshipName": "StrategicPlanUpdatedBy",
+        "fieldName": "ownedStrategicPlans",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StrategicPlan",
+        "relationshipName": "StrategicPlanUpdatedBy",
+        "fieldName": "updatedStrategicPlans",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Goal",
+        "relationshipName": "GoalUpdatedBy",
+        "fieldName": "ownedGoals",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Goal",
+        "relationshipName": "GoalUpdatedBy",
+        "fieldName": "updatedGoals",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Objective",
+        "relationshipName": "ObjectiveUpdatedBy",
+        "fieldName": "ownedObjectives",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Objective",
+        "relationshipName": "ObjectiveUpdatedBy",
+        "fieldName": "updatedObjectives",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Resource",
+        "relationshipName": "ResourceUpdatedBy",
+        "fieldName": "ownedResources",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Resource",
+        "relationshipName": "ResourceUpdatedBy",
+        "fieldName": "updatedResources",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Budget",
+        "relationshipName": "BudgetUpdatedBy",
+        "fieldName": "ownedBudgets",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Budget",
+        "relationshipName": "BudgetUpdatedBy",
+        "fieldName": "updatedBudgets",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "RiskAssessment",
+        "relationshipName": "RiskAssessmentUpdatedBy",
+        "fieldName": "ownedRiskAssessments",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "RiskAssessment",
+        "relationshipName": "RiskAssessmentUpdatedBy",
+        "fieldName": "updatedRiskAssessments",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ApprovalChain",
+        "relationshipName": "ApprovalChainUpdatedBy",
+        "fieldName": "updatedApprovalChains",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ApprovalStep",
+        "relationshipName": "ApprovalStepUpdatedBy",
+        "fieldName": "updatedApprovalSteps",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Vendor",
+        "relationshipName": "VendorUpdatedBy",
+        "fieldName": "createdVendors",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Vendor",
+        "relationshipName": "VendorUpdatedBy",
+        "fieldName": "updatedVendors",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Communication",
+        "relationshipName": "CommunicationSender",
+        "fieldName": "sentCommunications",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "EnvironmentAttribute",
+        "relationshipName": "EnvironmentAttributeUpdatedBy",
+        "fieldName": "createdEnvironmentAttributes",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "EnvironmentAttribute",
+        "relationshipName": "EnvironmentAttributeUpdatedBy",
+        "fieldName": "updatedEnvironmentAttributes",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Metric",
+        "relationshipName": "MetricUpdatedBy",
+        "fieldName": "ownedMetrics",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Metric",
+        "relationshipName": "MetricUpdatedBy",
+        "fieldName": "updatedMetrics",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Role",
+        "relationshipName": "RoleUpdatedBy",
+        "fieldName": "createdRoles",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Role",
+        "relationshipName": "RoleUpdatedBy",
+        "fieldName": "updatedRoles",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Permission",
+        "relationshipName": "PermissionUpdatedBy",
+        "fieldName": "createdPermissions",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Permission",
+        "relationshipName": "PermissionUpdatedBy",
+        "fieldName": "updatedPermissions",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "RolePermission",
+        "relationshipName": "RolePermissionUpdatedBy",
+        "fieldName": "updatedRolePermissions",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "email"
+        ],
+        "description": "email must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Department",
+    "label": "Department",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "errorMessage": "Enter a valid email format like name@example.com"
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "budget",
+        "label": "Budget",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "headcount",
+        "label": "Headcount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "hierarchyLevel",
+        "label": "Hierarchylevel",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "costCenter",
+        "label": "Costcenter",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalChainId",
+        "label": "Approvalchainid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentCode",
+        "label": "Departmentcode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentType",
+        "label": "Departmenttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "region",
+        "label": "Region",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "UserDepartment",
+        "fieldName": "manager",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "managerId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "DepartmentHierarchy",
+        "fieldName": "parentDepartment",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "parentDepartmentId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Department",
+        "relationshipName": "DepartmentHierarchy",
+        "fieldName": "subDepartments",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "User",
+        "relationshipName": "UserDepartment",
+        "fieldName": "users",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Policy",
+        "relationshipName": "policy_department",
+        "fieldName": "policies",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Initiative",
+        "relationshipName": "InitiativeDepartment",
+        "fieldName": "initiatives",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Approval",
+        "relationshipName": "ApprovalDepartment",
+        "fieldName": "approvals",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "DocumentDepartment",
+        "fieldName": "documents",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StrategicPlan",
+        "relationshipName": "StrategicPlanDepartment",
+        "fieldName": "strategicPlans",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ApprovalChain",
+        "relationshipName": "ApprovalChainDepartment",
+        "fieldName": "approvalChains",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Policy",
+    "label": "Policy",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "effectiveDate",
+        "label": "Effectivedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "expiryDate",
+        "label": "Expirydate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "lastReviewedAt",
+        "label": "Lastreviewedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "policyType",
+        "label": "Policytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "PolicyApprovers",
+        "fieldName": "owner",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "ownerId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "policy_department",
+        "fieldName": "department",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "departmentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "PolicyApprovers",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "User",
+        "relationshipName": "PolicyApprovers",
+        "fieldName": "approvers",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "document_policy",
+        "fieldName": "documents",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ReviewCycle",
+        "relationshipName": "reviewcycle_policy",
+        "fieldName": "reviewCycles",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Compliance",
+        "relationshipName": "compliance_policy",
+        "fieldName": "complianceChecks",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Approval",
+        "relationshipName": "approval_policy",
+        "fieldName": "approvalWorkflows",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Communication",
+        "relationshipName": "CommunicationPolicy",
+        "fieldName": "communications",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "EnvironmentAttribute",
+        "relationshipName": "EnvironmentAttributePolicies",
+        "fieldName": "environmentAttributes",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Document",
+    "label": "Document",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "url",
+        "label": "Url",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Url is required."
+          }
+        ]
+      },
+      {
+        "name": "type",
+        "label": "Type",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Type is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "fileSize",
+        "label": "Filesize",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "fileType",
+        "label": "Filetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "lastAccessedAt",
+        "label": "Lastaccessedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "documentNumber",
+        "label": "Documentnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "confidentialityLevel",
+        "label": "Confidentialitylevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "documentDate",
+        "label": "Documentdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "expiryDate",
+        "label": "Expirydate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Policy",
+        "relationshipName": "document_policy",
+        "fieldName": "policy",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "policyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "StrategicPlan",
+        "relationshipName": "StrategicPlanDocuments",
+        "fieldName": "strategicPlan",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "strategicPlanId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "DocumentUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "DocumentDepartment",
+        "fieldName": "department",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "departmentId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Comment",
+        "relationshipName": "DocumentComments",
+        "fieldName": "comments",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ReviewCycle",
+    "label": "ReviewCycle",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "reviewDate",
+        "label": "Reviewdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reviewdate is required."
+          }
+        ]
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "escalationLevel",
+        "label": "Escalationlevel",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "outcome",
+        "label": "Outcome",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "nextReviewDate",
+        "label": "Nextreviewdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "attachments",
+        "label": "Attachments",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attachments is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reviewType",
+        "label": "Reviewtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "complianceStatus",
+        "label": "Compliancestatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reviewFrequency",
+        "label": "Reviewfrequency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Policy",
+        "relationshipName": "reviewcycle_policy",
+        "fieldName": "policy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "policyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ReviewCycleUpdatedBy",
+        "fieldName": "reviewer",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "reviewerId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ReviewCycleUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Compliance",
+    "label": "Compliance",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "auditDate",
+        "label": "Auditdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Auditdate is required."
+          }
+        ]
+      },
+      {
+        "name": "findings",
+        "label": "Findings",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Findings is required."
+          }
+        ]
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Risklevel is required."
+          }
+        ]
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "severity",
+        "label": "Severity",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "complianceType",
+        "label": "Compliancetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "attachments",
+        "label": "Attachments",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attachments is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "dueDate",
+        "label": "Duedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "resolutionDate",
+        "label": "Resolutiondate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "complianceCategory",
+        "label": "Compliancecategory",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "auditReference",
+        "label": "Auditreference",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Policy",
+        "relationshipName": "compliance_policy",
+        "fieldName": "policy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "policyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ComplianceUpdatedBy",
+        "fieldName": "auditor",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "auditorId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ComplianceUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CorrectiveAction",
+        "relationshipName": "correctiveaction_compliance",
+        "fieldName": "correctiveActions",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "CorrectiveAction",
+    "label": "CorrectiveAction",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "dueDate",
+        "label": "Duedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "completionDate",
+        "label": "Completiondate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "escalationLevel",
+        "label": "Escalationlevel",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "attachments",
+        "label": "Attachments",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attachments is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "resolutionNotes",
+        "label": "Resolutionnotes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "rootCause",
+        "label": "Rootcause",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "actionType",
+        "label": "Actiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "impact",
+        "label": "Impact",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Compliance",
+        "relationshipName": "correctiveaction_compliance",
+        "fieldName": "compliance",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "complianceId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "CorrectiveActionUpdatedBy",
+        "fieldName": "assignedTo",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "assignedToId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "CorrectiveActionUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Approval",
+    "label": "Approval",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvedAt",
+        "label": "Approvedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalType",
+        "label": "Approvaltype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "escalationLevel",
+        "label": "Escalationlevel",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityId",
+        "label": "Relatedentityid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityType",
+        "label": "Relatedentitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "dueDate",
+        "label": "Duedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reminderSent",
+        "label": "Remindersent",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalChainId",
+        "label": "Approvalchainid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalOrder",
+        "label": "Approvalorder",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalComments",
+        "label": "Approvalcomments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Policy",
+        "relationshipName": "approval_policy",
+        "fieldName": "policy",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "policyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ApprovalUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "ApprovalDepartment",
+        "fieldName": "department",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "departmentId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "StrategicPlan",
+    "label": "StrategicPlan",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "startDate",
+        "label": "Startdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "endDate",
+        "label": "Enddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Goal",
+        "relationshipName": "goal_strategicplan",
+        "fieldName": "goals",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "StrategicPlanDocuments",
+        "fieldName": "documents",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Communication",
+        "relationshipName": "CommunicationPlan",
+        "fieldName": "communications",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Budget",
+        "relationshipName": "StrategicPlanBudget",
+        "fieldName": "budget",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "budgetId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "RiskAssessment",
+        "relationshipName": "StrategicPlanRisk",
+        "fieldName": "riskAssessment",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "riskAssessmentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "StrategicPlanUpdatedBy",
+        "fieldName": "owner",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "ownerId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "StrategicPlanDepartment",
+        "fieldName": "department",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "departmentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "StrategicPlanUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ApprovalChain",
+        "relationshipName": "StrategicPlanApprovalChain",
+        "fieldName": "approvalChain",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "approvalChainId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Goal",
+    "label": "Goal",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "startDate",
+        "label": "Startdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "endDate",
+        "label": "Enddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "progress",
+        "label": "Progress",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "StrategicPlan",
+        "relationshipName": "goal_strategicplan",
+        "fieldName": "strategicPlan",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "strategicPlanId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "GoalUpdatedBy",
+        "fieldName": "owner",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "ownerId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "GoalUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Objective",
+        "relationshipName": "objective_goal",
+        "fieldName": "objectives",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Metric",
+        "relationshipName": "GoalMetrics",
+        "fieldName": "metrics",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Goal",
+        "relationshipName": "GoalDependencies",
+        "fieldName": "dependencies",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Goal",
+        "relationshipName": "GoalDependencies",
+        "fieldName": "dependentGoals",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Objective",
+    "label": "Objective",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "startDate",
+        "label": "Startdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "endDate",
+        "label": "Enddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "progress",
+        "label": "Progress",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Goal",
+        "relationshipName": "objective_goal",
+        "fieldName": "goal",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "goalId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ObjectiveUpdatedBy",
+        "fieldName": "owner",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "ownerId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ObjectiveUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Initiative",
+        "relationshipName": "initiative_objective",
+        "fieldName": "initiatives",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Objective",
+        "relationshipName": "ObjectiveDependencies",
+        "fieldName": "dependencies",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Objective",
+        "relationshipName": "ObjectiveDependencies",
+        "fieldName": "dependentObjectives",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Initiative",
+    "label": "Initiative",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "startDate",
+        "label": "Startdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "endDate",
+        "label": "Enddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "budget",
+        "label": "Budget",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "cost",
+        "label": "Cost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "progress",
+        "label": "Progress",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Objective",
+        "relationshipName": "initiative_objective",
+        "fieldName": "objective",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "objectiveId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "InitiativeUpdatedBy",
+        "fieldName": "owner",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "ownerId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "InitiativeUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "InitiativeDepartment",
+        "fieldName": "department",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "departmentId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Resource",
+        "relationshipName": "InitiativeResources",
+        "fieldName": "resources",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Resource",
+    "label": "Resource",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "type",
+        "label": "Type",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Type is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "costCenter",
+        "label": "Costcenter",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "availability",
+        "label": "Availability",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "lastMaintenanceDate",
+        "label": "Lastmaintenancedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "nextMaintenanceDate",
+        "label": "Nextmaintenancedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "serialNumber",
+        "label": "Serialnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "warrantyExpiry",
+        "label": "Warrantyexpiry",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "assetTag",
+        "label": "Assettag",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "purchaseDate",
+        "label": "Purchasedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityType",
+        "label": "Relatedentitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ResourceUpdatedBy",
+        "fieldName": "owner",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "ownerId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ResourceUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Initiative",
+        "relationshipName": "InitiativeResources",
+        "fieldName": "initiative",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "relatedEntityId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TrainingProgram",
+        "relationshipName": "TrainingProgramResources",
+        "fieldName": "trainingPrograms",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Budget",
+    "label": "Budget",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "startDate",
+        "label": "Startdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "endDate",
+        "label": "Enddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "spentAmount",
+        "label": "Spentamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remainingAmount",
+        "label": "Remainingamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "fiscalYear",
+        "label": "Fiscalyear",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "budgetType",
+        "label": "Budgettype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "fundingSource",
+        "label": "Fundingsource",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "BudgetUpdatedBy",
+        "fieldName": "owner",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "allocatedToId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "BudgetUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-one",
+        "relatedEntity": "StrategicPlan",
+        "relationshipName": "StrategicPlanBudget",
+        "fieldName": "strategicPlan",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "RiskAssessment",
+    "label": "RiskAssessment",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Risklevel is required."
+          }
+        ]
+      },
+      {
+        "name": "mitigationPlan",
+        "label": "Mitigationplan",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityId",
+        "label": "Relatedentityid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityType",
+        "label": "Relatedentitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "impactScore",
+        "label": "Impactscore",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "likelihoodScore",
+        "label": "Likelihoodscore",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "riskCategory",
+        "label": "Riskcategory",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reviewDate",
+        "label": "Reviewdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "riskOwnerId",
+        "label": "Riskownerid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "riskType",
+        "label": "Risktype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "RiskAssessmentUpdatedBy",
+        "fieldName": "owner",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "ownerId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "RiskAssessmentUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-one",
+        "relatedEntity": "StrategicPlan",
+        "relationshipName": "StrategicPlanRisk",
+        "fieldName": "strategicPlan",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ApprovalChain",
+    "label": "ApprovalChain",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "escalationPolicy",
+        "label": "Escalationpolicy",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notificationSettings",
+        "label": "Notificationsettings",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalType",
+        "label": "Approvaltype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityType",
+        "label": "Relatedentitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityId",
+        "label": "Relatedentityid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "escalationTime",
+        "label": "Escalationtime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reminderSettings",
+        "label": "Remindersettings",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalThreshold",
+        "label": "Approvalthreshold",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalOrder",
+        "label": "Approvalorder",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ApprovalStep",
+        "relationshipName": "approvalstep_approvalchain",
+        "fieldName": "steps",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ApprovalChainUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "ApprovalChainDepartment",
+        "fieldName": "department",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "departmentId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StrategicPlan",
+        "relationshipName": "StrategicPlanApprovalChain",
+        "fieldName": "strategicPlans",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ApprovalStep",
+    "label": "ApprovalStep",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "approverRoleId",
+        "label": "Approverroleid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Approverroleid is required."
+          }
+        ]
+      },
+      {
+        "name": "sequence",
+        "label": "Sequence",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sequence is required."
+          }
+        ]
+      },
+      {
+        "name": "condition",
+        "label": "Condition",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "escalationTime",
+        "label": "Escalationtime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notificationTemplateId",
+        "label": "Notificationtemplateid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalType",
+        "label": "Approvaltype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityType",
+        "label": "Relatedentitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityId",
+        "label": "Relatedentityid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reminderSettings",
+        "label": "Remindersettings",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalThreshold",
+        "label": "Approvalthreshold",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "escalationPolicy",
+        "label": "Escalationpolicy",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ApprovalChain",
+        "relationshipName": "approvalstep_approvalchain",
+        "fieldName": "approvalChain",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "approvalChainId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ApprovalStepUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Comment",
+    "label": "Comment",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "content",
+        "label": "Content",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Content is required."
+          }
+        ]
+      },
+      {
+        "name": "relatedEntityId",
+        "label": "Relatedentityid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityType",
+        "label": "Relatedentitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "likesCount",
+        "label": "Likescount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "edited",
+        "label": "Edited",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "attachments",
+        "label": "Attachments",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attachments is required."
+          }
+        ]
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "commentType",
+        "label": "Commenttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "sentimentScore",
+        "label": "Sentimentscore",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "visibility",
+        "label": "Visibility",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "CommentUpdatedBy",
+        "fieldName": "author",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "authorId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Comment",
+        "relationshipName": "CommentReplies",
+        "fieldName": "parentComment",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "parentCommentId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Comment",
+        "relationshipName": "CommentReplies",
+        "fieldName": "replies",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "CommentUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Document",
+        "relationshipName": "DocumentComments",
+        "fieldName": "document",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "documentId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Feedback",
+    "label": "Feedback",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "feedbackType",
+        "label": "Feedbacktype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Feedbacktype is required."
+          }
+        ]
+      },
+      {
+        "name": "content",
+        "label": "Content",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Content is required."
+          }
+        ]
+      },
+      {
+        "name": "relatedEntityId",
+        "label": "Relatedentityid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityType",
+        "label": "Relatedentitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "rating",
+        "label": "Rating",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "attachments",
+        "label": "Attachments",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attachments is required."
+          }
+        ]
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "response",
+        "label": "Response",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "feedbackSource",
+        "label": "Feedbacksource",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "resolutionStatus",
+        "label": "Resolutionstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "responseTime",
+        "label": "Responsetime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "FeedbackSubmittedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "FeedbackSubmittedBy",
+        "fieldName": "submittedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "submittedById",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "TrainingProgram",
+    "label": "TrainingProgram",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "startDate",
+        "label": "Startdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "endDate",
+        "label": "Enddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "contentUrl",
+        "label": "Contenturl",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "feedbackScore",
+        "label": "Feedbackscore",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "completionRate",
+        "label": "Completionrate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "budget",
+        "label": "Budget",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "trainingType",
+        "label": "Trainingtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "certificationRequired",
+        "label": "Certificationrequired",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Certificationrequired is required."
+          }
+        ]
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "User",
+        "relationshipName": "TrainingProgramUpdatedBy",
+        "fieldName": "participants",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "TrainingProgramUpdatedBy",
+        "fieldName": "trainer",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "trainerId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Resource",
+        "relationshipName": "TrainingProgramResources",
+        "fieldName": "resources",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "TrainingProgramUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Vendor",
+    "label": "Vendor",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "contactPerson",
+        "label": "Contactperson",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "errorMessage": "Enter a valid email format like name@example.com"
+          }
+        ]
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "rating",
+        "label": "Rating",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "contractStartDate",
+        "label": "Contractstartdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "contractEndDate",
+        "label": "Contractenddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "paymentTerms",
+        "label": "Paymentterms",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "deliveryTerms",
+        "label": "Deliveryterms",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "vendorType",
+        "label": "Vendortype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "lastUpdatedById",
+        "label": "Lastupdatedbyid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lastupdatedbyid is required."
+          }
+        ]
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "preferredVendor",
+        "label": "Preferredvendor",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "constraints": []
+  },
+  {
+    "name": "Communication",
+    "label": "Communication",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "content",
+        "label": "Content",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Content is required."
+          }
+        ]
+      },
+      {
+        "name": "recipientIds",
+        "label": "Recipientids",
+        "type": "array<integer>",
+        "componentType": "MultiNumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Recipientids is required."
+          }
+        ]
+      },
+      {
+        "name": "communicationType",
+        "label": "Communicationtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Communicationtype is required."
+          }
+        ]
+      },
+      {
+        "name": "sentAt",
+        "label": "Sentat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sentat is required."
+          }
+        ]
+      },
+      {
+        "name": "readAt",
+        "label": "Readat",
+        "type": "array<datetime>",
+        "componentType": "MultiDateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Readat is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "attachments",
+        "label": "Attachments",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attachments is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "CommunicationSender",
+        "fieldName": "sender",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "senderId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Policy",
+        "relationshipName": "CommunicationPolicy",
+        "fieldName": "relatedPolicy",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "relatedPolicyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "StrategicPlan",
+        "relationshipName": "CommunicationPlan",
+        "fieldName": "relatedPlan",
+        "isOptional": true,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "relatedPlanId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "EnvironmentAttribute",
+    "label": "EnvironmentAttribute",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Value is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "conditions",
+        "label": "Conditions",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Conditions is required."
+          }
+        ]
+      },
+      {
+        "name": "effectiveDate",
+        "label": "Effectivedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "expiryDate",
+        "label": "Expirydate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "attributeType",
+        "label": "Attributetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "lastUpdatedById",
+        "label": "Lastupdatedbyid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lastupdatedbyid is required."
+          }
+        ]
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "sensitivityLevel",
+        "label": "Sensitivitylevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "dataSource",
+        "label": "Datasource",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "complianceFlag",
+        "label": "Complianceflag",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Policy",
+        "relationshipName": "EnvironmentAttributePolicies",
+        "fieldName": "relatedPolicies",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Metric",
+    "label": "Metric",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "targetValue",
+        "label": "Targetvalue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "actualValue",
+        "label": "Actualvalue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "frequency",
+        "label": "Frequency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "dataSource",
+        "label": "Datasource",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "threshold",
+        "label": "Threshold",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "alertLevel",
+        "label": "Alertlevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "calculationMethod",
+        "label": "Calculationmethod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reportingFrequency",
+        "label": "Reportingfrequency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Goal",
+        "relationshipName": "GoalMetrics",
+        "fieldName": "goal",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "goalId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "MetricUpdatedBy",
+        "fieldName": "owner",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "ownerId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "MetricUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Role",
+    "label": "Role",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "RolePermission",
+        "relationshipName": "rolepermission_role",
+        "fieldName": "permissions",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Permission",
+    "label": "Permission",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "RolePermission",
+        "relationshipName": "rolepermission_permission",
+        "fieldName": "roles",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "RolePermission",
+    "label": "RolePermission",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "effectiveDate",
+        "label": "Effectivedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "expiryDate",
+        "label": "Expirydate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "scope",
+        "label": "Scope",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "resourceType",
+        "label": "Resourcetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "actionType",
+        "label": "Actiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "conditions",
+        "label": "Conditions",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalRequired",
+        "label": "Approvalrequired",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Approvalrequired is required."
+          }
+        ]
+      },
+      {
+        "name": "permissionLevel",
+        "label": "Permissionlevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "departmentId",
+        "label": "Departmentid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Departmentid is required."
+          }
+        ]
+      },
+      {
+        "name": "accessLevel",
+        "label": "Accesslevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "restrictionType",
+        "label": "Restrictiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalChainId",
+        "label": "Approvalchainid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Role",
+        "relationshipName": "rolepermission_role",
+        "fieldName": "role",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "roleId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Permission",
+        "relationshipName": "rolepermission_permission",
+        "fieldName": "permission",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "permissionId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "RolePermissionUpdatedBy",
+        "fieldName": "lastUpdatedBy",
+        "isOptional": false,
+        "feature": "Policy-Strategic-Planning-Management",
+        "key": "lastUpdatedById",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  }
+]

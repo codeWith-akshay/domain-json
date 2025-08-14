@@ -1,0 +1,213 @@
+{
+  "name": "PaymentVoucherLine",
+  "label": "PaymentVoucherLine",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "lineNo",
+      "label": "Lineno",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Lineno is required."
+        }
+      ]
+    },
+    {
+      "name": "amountApplied",
+      "label": "Amountapplied",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Amountapplied is required."
+        }
+      ]
+    },
+    {
+      "name": "discountApplied",
+      "label": "Discountapplied",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "taxWithheld",
+      "label": "Taxwithheld",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "paymentAccountId",
+      "label": "Paymentaccountid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "currencyId",
+      "label": "Currencyid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Currencyid is required."
+        }
+      ]
+    },
+    {
+      "name": "exchangeRate",
+      "label": "Exchangerate",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "refPoLineId",
+      "label": "Refpolineid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "remarks",
+      "label": "Remarks",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    },
+    {
+      "name": "clearedDate",
+      "label": "Cleareddate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "isReconciled",
+      "label": "Isreconciled",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Isreconciled is required."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PaymentVoucher",
+      "relationshipName": "paymentvoucher_lines",
+      "fieldName": "voucher",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "voucherId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PurchaseInvoice",
+      "relationshipName": "paymentvoucherline_invoice",
+      "fieldName": "invoice",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "invoiceId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "TaxRate",
+      "relationshipName": "paymentvoucherline_taxrate",
+      "fieldName": "taxRate",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "taxRateId",
+      "fields": "id"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "voucherId",
+        "lineNo"
+      ],
+      "description": "Composite unique constraint on voucherId, lineNo"
+    }
+  ]
+}

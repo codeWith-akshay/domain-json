@@ -1,0 +1,1097 @@
+[
+    {
+  "name": "User",
+  "label": "User",
+  "description": "User details, including profile, roles, bookings, and payments",
+  "type": "entity",
+  "uniqueFields": [
+    "email"
+  ],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the user",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Name of the user",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Name is required."
+        }
+      ]
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isUnique": true,
+      "description": "User's email address",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Email is required."
+        },
+        {
+          "rule": "email",
+          "errorMessage": "Please enter a valid email address."
+        }
+      ]
+    },
+    {
+      "name": "role",
+      "label": "Role",
+      "type": "enum",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "defaultValue": "CUSTOMER",
+      "description": "Role of the user within the system",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Admin",
+              "value": "ADMIN"
+            },
+            {
+              "label": "Staff",
+              "value": "STAFF"
+            },
+            {
+              "label": "Customer",
+              "value": "CUSTOMER"
+            }
+          ],
+          "errorMessage": "Invalid role selection."
+        }
+      ]
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "one-to-one",
+      "relatedEntity": "CustomerProfile",
+      "relationshipName": "profile",
+      "fieldName": "profileId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Booking",
+      "relationshipName": "bookings",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["date", "service"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Notification",
+      "relationshipName": "notifications",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["message", "date"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Feedback",
+      "relationshipName": "feedbacks",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["rating", "comment"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Payment",
+      "relationshipName": "payments",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["amount", "status"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Booking",
+      "relationshipName": "staffedBookings",
+      "fieldName": "staffId",
+      "key": "id",
+      "labelFields": ["date", "service"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "ServiceStaff",
+      "relationshipName": "services",
+      "fieldName": "staffId",
+      "key": "id",
+      "labelFields": ["serviceType"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "CustomerProfile",
+  "label": "Customer Profile",
+  "description": "Customer profile details, including phone, address, and notes",
+  "type": "entity",
+  "uniqueFields": [
+    "userId"
+  ],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Customer Profile ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the customer profile",
+      "isVisible": false
+    },
+    {
+      "name": "userId",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isUnique": true,
+      "description": "ID of the associated user",
+      "isVisible": false
+    },
+    
+    {
+      "name": "address",
+      "label": "Address",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Address of the customer",
+      "isVisible": true
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Additional notes about the customer",
+      "isVisible": true
+    }
+   
+  ],
+  "relationships": [
+    {
+      "type": "one-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Service",
+  "label": "Service",
+  "description": "Service details, including name, description, duration, and availability",
+  "type": "entity",
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Service ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the service",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Name of the service",
+      "isVisible": true
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Description of the service",
+      "isVisible": true
+    },
+    {
+      "name": "duration",
+      "label": "Duration",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Duration of the service in minutes",
+      "isVisible": true
+    },
+    {
+      "name": "availableFrom",
+      "label": "Available From",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Service availability start time",
+      "isVisible": true
+    },
+    {
+      "name": "availableTo",
+      "label": "Available To",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Service availability end time",
+      "isVisible": true
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Booking",
+      "relationshipName": "bookings",
+      "fieldName": "serviceId",
+      "key": "id",
+      "labelFields": ["date", "customer"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Availability",
+      "relationshipName": "availabilities",
+      "fieldName": "serviceId",
+      "key": "id",
+      "labelFields": ["date", "timeSlot"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "ServiceStaff",
+      "relationshipName": "staff",
+      "fieldName": "serviceId",
+      "key": "id",
+      "labelFields": ["staffName"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Availability",
+  "label": "Availability",
+  "description": "Service availability details, including time slots and days of the week",
+  "type": "entity",
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Availability ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the availability",
+      "isVisible": false
+    },
+    
+    {
+      "name": "dayOfWeek",
+      "label": "Day of Week",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Day of the week for availability (0 = Sunday, 6 = Saturday)",
+      "isVisible": true
+    },
+    {
+      "name": "startTime",
+      "label": "Start Time",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Start time of availability",
+      "isVisible": true
+    },
+    {
+      "name": "endTime",
+      "label": "End Time",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "End time of availability",
+      "isVisible": true
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Service",
+      "relationshipName": "service",
+      "fieldName": "serviceId",
+      "key": "id",
+      "labelFields": ["name", "description"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "ServiceStaff",
+  "label": "Service Staff",
+  "description": "Staff assigned to services",
+  "type": "entity",
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Service Staff ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the service staff",
+      "isVisible": false
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Service",
+      "relationshipName": "service",
+      "fieldName": "serviceId",
+      "key": "id",
+      "labelFields": ["name", "description"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "staff",
+      "fieldName": "staffId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Booking",
+  "label": "Booking",
+  "description": "Details of a booking, including user, service, staff, and status",
+  "type": "entity",
+  "isHistory": true,
+  "uniqueFields": [
+    "id"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Booking ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the booking",
+      "isVisible": false
+    },
+    {
+      "name": "userId",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "ID of the user making the booking",
+      "isVisible": false
+    },
+    
+    {
+      "name": "startTime",
+      "label": "Start Time",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "The start time of the booking",
+      "isVisible": true
+    },
+    {
+      "name": "endTime",
+      "label": "End Time",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "The end time of the booking",
+      "isVisible": true
+    },
+    {
+      "name": "status",
+      "label": "Booking Status",
+      "type": "enum",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "defaultValue": "BOOKED",
+      "description": "The current status of the booking",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Booked",
+              "value": "BOOKED"
+            },
+            {
+              "label": "Cancelled",
+              "value": "CANCELLED"
+            },
+            {
+              "label": "Completed",
+              "value": "COMPLETED"
+            }
+          ],
+          "errorMessage": "Invalid status selection."
+        }
+      ]
+    },
+    {
+      "name": "calendarEventId",
+      "label": "Calendar Event ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "ID of the calendar event linked to the booking",
+      "isVisible": false
+    },
+    {
+      "name": "createdAt",
+      "label": "Created At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "defaultValue": "now()",
+      "description": "Timestamp of when the booking was created",
+      "isVisible": false
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Service",
+      "relationshipName": "service",
+      "fieldName": "serviceId",
+      "key": "id",
+      "labelFields": ["name", "description"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "staff",
+      "fieldName": "staffId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-one",
+      "relatedEntity": "Feedback",
+      "relationshipName": "feedback",
+      "fieldName": "bookingId",
+      "key": "id",
+      "labelFields": ["rating", "comment"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-one",
+      "relatedEntity": "Payment",
+      "relationshipName": "payment",
+      "fieldName": "bookingId",
+      "key": "id",
+      "labelFields": ["amount", "status"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-one",
+      "relatedEntity": "Waitlist",
+      "relationshipName": "waitlist",
+      "fieldName": "bookingId",
+      "key": "id",
+      "labelFields": ["position"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-one",
+      "relatedEntity": "CalendarSyncLog",
+      "relationshipName": "calendarSyncLog",
+      "fieldName": "bookingId",
+      "key": "id",
+      "labelFields": ["syncStatus", "syncDate"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+
+{
+  "name": "Notification",
+  "label": "Notification",
+  "description": "Details of a notification including the type, message, and user",
+  "type": "entity",
+  "isHistory": true,
+  "uniqueFields": [
+    "id"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Notification ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the notification",
+      "isVisible": false
+    },
+    
+    {
+      "name": "message",
+      "label": "Message",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Content of the notification",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Message is required."
+        }
+      ]
+    },
+    {
+      "name": "type",
+      "label": "Notification Type",
+      "type": "enum",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "defaultValue": "INFO",
+      "description": "Type of notification (Info, Reminder, Alert)",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Info",
+              "value": "INFO"
+            },
+            {
+              "label": "Reminder",
+              "value": "REMINDER"
+            },
+            {
+              "label": "Alert",
+              "value": "ALERT"
+            }
+          ],
+          "errorMessage": "Invalid notification type selection."
+        }
+      ]
+    },
+    {
+      "name": "read",
+      "label": "Read",
+      "type": "boolean",
+      "componentType": "Checkbox",
+      "isOptional": false,
+      "defaultValue": "false",
+      "description": "Indicates whether the notification has been read",
+      "isVisible": true
+    }
+   
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Feedback",
+  "label": "Feedback",
+  "description": "User feedback on a booking, including rating and comments",
+  "type": "entity",
+  "isHistory": true,
+  "uniqueFields": [
+    "bookingId"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Feedback ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the feedback",
+      "isVisible": false
+    },
+    
+    {
+      "name": "rating",
+      "label": "Rating",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Rating provided by the user",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Rating is required."
+        },
+        {
+          "rule": "min",
+          "value": 1,
+          "errorMessage": "Rating must be at least 1."
+        },
+        {
+          "rule": "max",
+          "value": 5,
+          "errorMessage": "Rating must be no more than 5."
+        }
+      ]
+    },
+    {
+      "name": "comment",
+      "label": "Comment",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": true,
+      "description": "Optional comment provided by the user",
+      "isVisible": true
+    }
+    
+    
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Booking",
+      "relationshipName": "booking",
+      "fieldName": "bookingId",
+      "key": "id",
+      "labelFields": ["date", "service"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+
+{
+  "name": "Payment",
+  "label": "Payment",
+  "description": "Payment details associated with a booking",
+  "type": "entity",
+  "uniqueFields": [
+    "bookingId"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Payment ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the payment",
+      "isVisible": false
+    },
+    
+    {
+      "name": "amount",
+      "label": "Amount",
+      "type": "float",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Amount paid",
+      "isVisible": true
+    },
+    {
+      "name": "method",
+      "label": "Payment Method",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Method used for payment",
+      "isVisible": true
+    },
+    {
+      "name": "status",
+      "label": "Payment Status",
+      "type": "enum",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "defaultValue": "PENDING",
+      "description": "Current status of the payment",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Pending",
+              "value": "PENDING"
+            },
+            {
+              "label": "Completed",
+              "value": "COMPLETED"
+            },
+            {
+              "label": "Failed",
+              "value": "FAILED"
+            }
+          ],
+          "errorMessage": "Invalid payment status."
+        }
+      ]
+    },
+    {
+      "name": "transactionId",
+      "label": "Transaction ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "ID of the payment transaction",
+      "isVisible": true
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Booking",
+      "relationshipName": "booking",
+      "fieldName": "bookingId",
+      "key": "id",
+      "labelFields": ["date", "service"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+
+{
+  "name": "CalendarSyncLog",
+  "label": "Calendar Sync Log",
+  "description": "Logs for calendar synchronization related to bookings",
+  "type": "entity",
+  "uniqueFields": [
+    "bookingId"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Sync Log ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the calendar sync log",
+      "isVisible": false
+    },
+    
+    {
+      "name": "status",
+      "label": "Sync Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Status of the calendar sync",
+      "isVisible": true
+    },
+    {
+      "name": "message",
+      "label": "Sync Message",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Message or error details from the sync",
+      "isVisible": true
+    },
+    {
+      "name": "syncedAt",
+      "label": "Synced At",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "defaultValue": "now()",
+      "description": "Timestamp of when the sync occurred",
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Booking",
+      "relationshipName": "booking",
+      "fieldName": "bookingId",
+      "key": "id",
+      "labelFields": ["date", "service"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Waitlist",
+  "label": "Waitlist",
+  "description": "A waitlist for booking when slots are full",
+  "type": "entity",
+  "uniqueFields": [
+    "bookingId"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Waitlist ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the waitlist entry",
+      "isVisible": false
+    }
+    
+    
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Booking",
+      "relationshipName": "booking",
+      "fieldName": "bookingId",
+      "key": "id",
+      "labelFields": ["date", "service"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+}
+,
+{
+  "name": "Holiday",
+  "label": "Holiday",
+  "description": "A holiday date for the system",
+  "type": "entity",
+  "uniqueFields": [
+    "date"
+  ],
+  "fields": [
+    {
+      "name": "id",
+      "label": "Holiday ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the holiday",
+      "isVisible": false
+    },
+    {
+      "name": "date",
+      "label": "Holiday Date",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "Date of the holiday",
+      "isVisible": true
+    },
+    {
+      "name": "name",
+      "label": "Holiday Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Name of the holiday",
+      "isVisible": true
+    }
+    
+  ],
+  "relationships": [],
+  "constraints": []
+},
+{
+  "name": "AuditLog",
+  "label": "Audit Log",
+  "description": "Audit trail for actions performed on the system",
+  "type": "entity",
+  "fields": [
+    {
+      "name": "id",
+      "label": "Audit Log ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the audit log",
+      "isVisible": false
+    },
+    
+    {
+      "name": "action",
+      "label": "Action",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The action that was performed",
+      "isVisible": true
+    },
+    {
+      "name": "target",
+      "label": "Target",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The target of the action",
+      "isVisible": true
+    },
+    {
+      "name": "metadata",
+      "label": "Metadata",
+      "type": "json",
+      "componentType": "TextArea",
+      "isOptional": true,
+      "description": "Additional metadata related to the action",
+      "isVisible": true
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name", "email"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+}
+]

@@ -1,0 +1,242 @@
+{
+  "name": "ProcurementComment",
+  "label": "ProcurementComment",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "docType",
+      "label": "Doctype",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Doctype is required."
+        }
+      ]
+    },
+    {
+      "name": "docId",
+      "label": "Docid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Docid is required."
+        }
+      ]
+    },
+    {
+      "name": "comment",
+      "label": "Comment",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Comment is required."
+        }
+      ]
+    },
+    {
+      "name": "commentedDate",
+      "label": "Commenteddate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Commenteddate is required."
+        }
+      ]
+    },
+    {
+      "name": "visibility",
+      "label": "Visibility",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Visibility is required."
+        }
+      ]
+    },
+    {
+      "name": "mentions",
+      "label": "Mentions",
+      "type": "array<string>",
+      "componentType": "TagField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Mentions is required."
+        }
+      ]
+    },
+    {
+      "name": "isEdited",
+      "label": "Isedited",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Isedited is required."
+        }
+      ]
+    },
+    {
+      "name": "editCount",
+      "label": "Editcount",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Editcount is required."
+        }
+      ]
+    },
+    {
+      "name": "lastEditedDate",
+      "label": "Lastediteddate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "tenantId",
+      "label": "Tenantid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Tenantid is required."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    },
+    {
+      "name": "pinned",
+      "label": "Pinned",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Pinned is required."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Employee",
+      "relationshipName": "procurementcomment_commentedbyuser",
+      "fieldName": "commentedByUser",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "commentedByUserId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Employee",
+      "relationshipName": "procurementcomment_lasteditedbyuser",
+      "fieldName": "lastEditedByUser",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "lastEditedByUserId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "ProcurementComment",
+      "relationshipName": "procurementcomment_parentcomment",
+      "fieldName": "parentComment",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "parentCommentId",
+      "fields": "id"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProcurementComment",
+      "relationshipName": "procurementcomment_replies",
+      "fieldName": "replies",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": []
+}

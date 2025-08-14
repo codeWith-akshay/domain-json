@@ -1,0 +1,137 @@
+
+
+model ChartOfAccounts {
+  id             Int              @id @default(autoincrement())
+  accountNumber  String
+  accountName    String
+  accountType    String
+  parentId       Int?             // Self-referencing
+  status         String
+
+  parent         ChartOfAccounts? @relation("AccountHierarchy", fields: [parentId], references: [id])
+  children       ChartOfAccounts[] @relation("AccountHierarchy")
+
+  glAccounts     GlAccount[]
+}
+
+model GlAccount {
+  id            Int     @id @default(autoincrement())
+  coaId         Int
+  accountNumber String
+  description   String
+  accountClass  String
+  status        String
+  chartOfAccount ChartOfAccounts @relation(fields: [coaId], references: [id])
+}
+
+model CostCenter {
+  id           Int     @id @default(autoincrement())
+  name         String
+  lead         String
+  departmentId Int
+  status       String
+  budgets      Budget[]
+}
+
+model ProfitCenter {
+  id        Int     @id @default(autoincrement())
+  name      String
+  managerId Int
+  status    String
+}
+
+model FiscalYear {
+  id        Int     @id @default(autoincrement())
+  yearCode  String
+  startDate DateTime
+  endDate   DateTime
+  status    String
+  budgets   Budget[] 
+
+  periods   FiscalPeriod[]
+}
+
+model FiscalPeriod {
+  id           Int     @id @default(autoincrement())
+  fiscalYearId Int
+  periodNumber Int
+  startDate    DateTime
+  endDate      DateTime
+  status       String
+
+  fiscalYear   FiscalYear @relation(fields: [fiscalYearId], references: [id])
+}
+
+model Currency {
+  id           Int     @id @default(autoincrement())
+  code         String
+  name         String
+  symbol       String
+  exchangeRate Float
+  status       String
+
+  currencyRates CurrencyRate[]
+}
+
+model CurrencyRate {
+  id         Int     @id @default(autoincrement())
+  currencyId Int
+  date       DateTime
+  rate       Float
+
+  currency   Currency @relation(fields: [currencyId], references: [id])
+}
+model TaxCode {
+  id           Int     @id @default(autoincrement())
+  taxCode      String
+  description  String
+  rate         Float
+  jurisdiction String
+  status       String
+}
+
+model PaymentTerm {
+  id            Int     @id @default(autoincrement())
+  termCode      String
+  description   String
+  netDays       Int
+  discountDays  Int
+  status        String
+}
+
+
+model BankAccount {
+  id            Int     @id @default(autoincrement())
+  accountNumber String
+  bankName      String
+  branch        String
+  currency      String  // FK to Currency.code if needed
+  status        String
+}
+
+model Budget {
+  id            Int     @id @default(autoincrement())
+  costCenterId  Int
+  fiscalYearId  Int
+  amount        Float
+  status        String
+
+  costCenter    CostCenter @relation(fields: [costCenterId], references: [id])
+  fiscalYear    FiscalYear @relation(fields: [fiscalYearId], references: [id])
+}
+
+model IntercompanyJournal {
+  id           Int     @id @default(autoincrement())
+  name         String
+  description  String
+  status       String
+}  
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,576 @@
+[
+  {
+    "name": "BillOfMaterials",
+    "label": "Bill of Materials",
+    "description": "List of raw materials and components required to manufacture a product",
+    "type": "entity",
+    "uniqueFields": ["name", "version"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the bill of materials",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the bill of materials",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Version of the bill of materials",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the bill of materials",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Material",
+        "relationshipName": "material_billOfMaterials",
+        "fieldName": "materials",
+        "key": "bom_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "manufacturing-production-planning"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "WorkOrder",
+        "relationshipName": "material_workOrders",
+        "fieldName": "workOrders",
+        "key": "bom_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "manufacturing-production-planning"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name", "version"],
+        "description": "Name and version combination must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Material",
+    "label": "Material",
+    "description": "Materials and components used in manufacturing",
+    "type": "entity",
+    "uniqueFields": ["bom_id", "stock_item_id"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the material",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "stock_item_id",
+        "label": "Stock Item ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the stock item used as material",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Stock item ID is required."
+          }
+        ]
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Quantity of material required",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          },
+          {
+            "rule": "min",
+            "value": 0,
+            "errorMessage": "Quantity cannot be negative."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Available",
+        "description": "Current status of the material",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Available",
+                "value": "Available"
+              },
+              {
+                "label": "Issued",
+                "value": "Issued"
+              },
+              {
+                "label": "Backordered",
+                "value": "Backordered"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BillOfMaterials",
+        "relationshipName": "material_billOfMaterials",
+        "fieldName": "billOfMaterials",
+        "key": "bom_id",
+        "fields": "id",
+        "labelFields": ["name", "version"],
+        "isOptional": false,
+        "feature": "manufacturing-production-planning"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["bom_id", "stock_item_id"],
+        "description": "Each stock item can appear only once per bill of materials"
+      }
+    ]
+  },
+  {
+    "name": "WorkOrder",
+    "label": "Work Order",
+    "description": "Manufacturing orders to produce items",
+    "type": "entity",
+    "uniqueFields": ["work_order_number"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the work order",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "work_order_number",
+        "label": "Work Order Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reference number for the work order",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Work order number is required."
+          }
+        ]
+      },
+      {
+        "name": "scheduled_date",
+        "label": "Scheduled Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date when production is scheduled",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Scheduled date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Planned",
+        "description": "Current status of the work order",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Planned",
+                "value": "Planned"
+              },
+              {
+                "label": "Released",
+                "value": "Released"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              },
+              {
+                "label": "Cancelled",
+                "value": "Cancelled"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BillOfMaterials",
+        "relationshipName": "material_workOrders",
+        "fieldName": "billOfMaterials",
+        "key": "bom_id",
+        "fields": "id",
+        "labelFields": ["name", "version"],
+        "isOptional": false,
+        "feature": "manufacturing-production-planning"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Routing",
+        "relationshipName": "workOrder_routings",
+        "fieldName": "routings",
+        "key": "work_order_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "manufacturing-production-planning"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProductionSchedule",
+        "relationshipName": "workOrder_productionSchedules",
+        "fieldName": "productionSchedules",
+        "key": "work_order_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "manufacturing-production-planning"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["work_order_number"],
+        "description": "Work order number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Routing",
+    "label": "Routing",
+    "description": "Manufacturing process steps for work orders",
+    "type": "entity",
+    "uniqueFields": ["work_order_id", "step_number"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the routing",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "step_number",
+        "label": "Step Number",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Sequence number for the routing step",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Step number is required."
+          },
+          {
+            "rule": "min",
+            "value": 1,
+            "errorMessage": "Step number must be at least 1."
+          }
+        ]
+      },
+      {
+        "name": "operation",
+        "label": "Operation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Operation to be performed",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Operation is required."
+          }
+        ]
+      },
+      {
+        "name": "machine",
+        "label": "Machine",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Machine to be used for operation",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Pending",
+        "description": "Current status of the routing step",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "Pending"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkOrder",
+        "relationshipName": "workOrder_routings",
+        "fieldName": "workOrder",
+        "key": "work_order_id",
+        "fields": "id",
+        "labelFields": ["work_order_number"],
+        "isOptional": false,
+        "feature": "manufacturing-production-planning"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["work_order_id", "step_number"],
+        "description": "Step number must be unique per work order"
+      }
+    ]
+  },
+  {
+    "name": "ProductionSchedule",
+    "label": "Production Schedule",
+    "description": "Schedule for manufacturing production",
+    "type": "entity",
+    "uniqueFields": ["work_order_id"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the production schedule",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "start_date",
+        "label": "Start Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Production start date",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Start date is required."
+          }
+        ]
+      },
+      {
+        "name": "end_date",
+        "label": "End Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Production end date",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "End date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Scheduled",
+        "description": "Current status of the production schedule",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Scheduled",
+                "value": "Scheduled"
+              },
+              {
+                "label": "In Progress",
+                "value": "In Progress"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkOrder",
+        "relationshipName": "workOrder_productionSchedules",
+        "fieldName": "workOrder",
+        "key": "work_order_id",
+        "fields": "id",
+        "labelFields": ["work_order_number"],
+        "isOptional": false,
+        "feature": "manufacturing-production-planning"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["work_order_id"],
+        "description": "Each work order can have only one production schedule"
+      }
+    ]
+  }
+]                      

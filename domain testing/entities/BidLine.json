@@ -1,0 +1,225 @@
+{
+  "name": "BidLine",
+  "label": "BidLine",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "quotedQty",
+      "label": "Quotedqty",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Quotedqty is required."
+        }
+      ]
+    },
+    {
+      "name": "unitPrice",
+      "label": "Unitprice",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Unitprice is required."
+        }
+      ]
+    },
+    {
+      "name": "totalPrice",
+      "label": "Totalprice",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Totalprice is required."
+        }
+      ]
+    },
+    {
+      "name": "leadTime",
+      "label": "Leadtime",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "warrantyMonths",
+      "label": "Warrantymonths",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "minimumOrderQty",
+      "label": "Minimumorderqty",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "incoterm",
+      "label": "Incoterm",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "shippingCost",
+      "label": "Shippingcost",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "discountPercent",
+      "label": "Discountpercent",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "remarks",
+      "label": "Remarks",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "isAlternativeOffer",
+      "label": "Isalternativeoffer",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Isalternativeoffer is required."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "StatusField",
+      "isOptional": false,
+      "defaultValue": "ACTIVE",
+      "description": "Current status of the entity",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Active",
+              "value": "ACTIVE"
+            },
+            {
+              "label": "Inactive",
+              "value": "INACTIVE"
+            }
+          ],
+          "errorMessage": "Please select a valid status."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "BidResponse",
+      "relationshipName": "bidresponse_lines",
+      "fieldName": "bidResponse",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "bidResponseId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "RFQLine",
+      "relationshipName": "rfqline_bidlines",
+      "fieldName": "rfqLine",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "rfqLineId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Item",
+      "relationshipName": "item_bidlines",
+      "fieldName": "item",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "itemId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "UnitOfMeasure",
+      "relationshipName": "bidline_uom",
+      "fieldName": "uom",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "uomId",
+      "fields": "id"
+    }
+  ],
+  "constraints": []
+}

@@ -1,0 +1,493 @@
+[
+  {
+    "name": "StockItem",
+    "label": "Stock Item",
+    "description": "Products and materials stored in inventory",
+    "type": "entity",
+    "uniqueFields": ["sku"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the stock item",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "sku",
+        "label": "SKU",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Stock Keeping Unit - unique product code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "SKU is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the stock item",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Description of the stock item",
+        "isVisible": true
+      },
+      {
+        "name": "current_quantity",
+        "label": "Current Quantity",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Current inventory quantity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Current quantity is required."
+          },
+          {
+            "rule": "min",
+            "value": 0,
+            "errorMessage": "Quantity cannot be negative."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the stock item",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              },
+              {
+                "label": "Discontinued",
+                "value": "Discontinued"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Warehouse",
+        "relationshipName": "warehouse_stockItems",
+        "fieldName": "warehouse",
+        "key": "warehouse_id",
+        "fields": "id",
+        "labelFields": ["name"],
+        "isOptional": false,
+        "feature": "inventory_and_warehouse"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StockMovement",
+        "relationshipName": "stockItem_stockMovement",
+        "fieldName": "stockMovements",
+        "key": "stock_item_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "inventory_and_warehouse"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "InventoryLevel",
+        "relationshipName": "inventoryLevels_stockItem",
+        "fieldName": "inventoryLevels",
+        "key": "stock_item_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "inventory_and_warehouse"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["sku"],
+        "description": "SKU must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Warehouse",
+    "label": "Warehouse",
+    "description": "Storage locations for inventory",
+    "type": "entity",
+    "uniqueFields": ["name"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the warehouse",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the warehouse",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Physical location of the warehouse",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Location is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the warehouse",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StockItem",
+        "relationshipName": "warehouse_stockItems",
+        "fieldName": "stockItems",
+        "key": "warehouse_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "inventory_and_warehouse"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "InventoryLevel",
+        "relationshipName": "warehouse_inventoryLevels",
+        "fieldName": "inventoryLevels",
+        "key": "warehouse_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "inventory_and_warehouse"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name"],
+        "description": "Warehouse name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "StockMovement",
+    "label": "Stock Movement",
+    "description": "Transfers of inventory between warehouses",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the stock movement",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "from_warehouse_id",
+        "label": "From Warehouse ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Source warehouse ID (empty for new stock)",
+        "isVisible": true
+      },
+      {
+        "name": "to_warehouse_id",
+        "label": "To Warehouse ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Destination warehouse ID (empty for stock disposal)",
+        "isVisible": true
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Quantity being moved",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          },
+          {
+            "rule": "min",
+            "value": 0,
+            "errorMessage": "Quantity cannot be negative."
+          }
+        ]
+      },
+      {
+        "name": "movement_date",
+        "label": "Movement Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date of the stock movement",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Movement date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Pending",
+        "description": "Current status of the movement",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "Pending"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "StockItem",
+        "relationshipName": "stockItem_stockMovement",
+        "fieldName": "stockItem",
+        "key": "stock_item_id",
+        "fields": "id",
+        "labelFields": ["name", "sku"],
+        "isOptional": false,
+        "feature": "inventory_and_warehouse"
+      }
+    ]
+  },
+  {
+    "name": "InventoryLevel",
+    "label": "Inventory Level",
+    "description": "Current inventory levels for items by warehouse",
+    "type": "entity",
+    "uniqueFields": ["stock_item_id", "warehouse_id"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the inventory level record",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Current quantity in the warehouse",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          },
+          {
+            "rule": "min",
+            "value": 0,
+            "errorMessage": "Quantity cannot be negative."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Adequate",
+        "description": "Current inventory status level",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Adequate",
+                "value": "Adequate"
+              },
+              {
+                "label": "Low",
+                "value": "Low"
+              },
+              {
+                "label": "Stockout",
+                "value": "Stockout"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "StockItem",
+        "relationshipName": "inventoryLevels_stockItem",
+        "fieldName": "stockItem",
+        "key": "stock_item_id",
+        "fields": "id",
+        "labelFields": ["name", "sku"],
+        "isOptional": false,
+        "feature": "inventory_and_warehouse"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Warehouse",
+        "relationshipName": "warehouse_inventoryLevels",
+        "fieldName": "warehouse",
+        "key": "warehouse_id",
+        "fields": "id",
+        "labelFields": ["name"],
+        "isOptional": false,
+        "feature": "inventory_and_warehouse"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["stock_item_id", "warehouse_id"],
+        "description": "Only one inventory level record per stock item per warehouse"
+      }
+    ]
+  }
+]

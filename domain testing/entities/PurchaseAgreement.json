@@ -1,0 +1,303 @@
+{
+  "name": "PurchaseAgreement",
+  "label": "PurchaseAgreement",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [
+    "agreementNumber"
+  ],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "organizationId",
+      "label": "Organizationid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Organizationid is required."
+        }
+      ]
+    },
+    {
+      "name": "agreementNumber",
+      "label": "Agreementnumber",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Agreementnumber is required."
+        }
+      ]
+    },
+    {
+      "name": "startDate",
+      "label": "Startdate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Startdate is required."
+        }
+      ]
+    },
+    {
+      "name": "endDate",
+      "label": "Enddate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Enddate is required."
+        }
+      ]
+    },
+    {
+      "name": "maxSpend",
+      "label": "Maxspend",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "minSpend",
+      "label": "Minspend",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "cancellationTerms",
+      "label": "Cancellationterms",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "contactPerson",
+      "label": "Contactperson",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "regex",
+          "value": "^(\\+91)?[6-9]\\d{9}$",
+          "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+        }
+      ]
+    },
+    {
+      "name": "contactEmail",
+      "label": "Contactemail",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "regex",
+          "value": "^(\\+91)?[6-9]\\d{9}$",
+          "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    },
+    {
+      "name": "agreementType",
+      "label": "Agreementtype",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "autoRenew",
+      "label": "Autorenew",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Autorenew is required."
+        }
+      ]
+    },
+    {
+      "name": "renewalNoticeDays",
+      "label": "Renewalnoticedays",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "workflowStage",
+      "label": "Workflowstage",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Vendor",
+      "relationshipName": "vendor_purchaseagreements",
+      "fieldName": "vendor",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "vendorId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Currency",
+      "relationshipName": "purchaseagreement_currency",
+      "fieldName": "currency",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "currencyId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PaymentTerm",
+      "relationshipName": "paymentterm_purchaseagreements",
+      "fieldName": "paymentTerm",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "paymentTermId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PurchaseAgreement",
+      "relationshipName": "purchaseagreement_parentagreement",
+      "fieldName": "parentAgreement",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "parentAgreementId",
+      "fields": "id"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseAgreement",
+      "relationshipName": "purchaseagreement_childagreements",
+      "fieldName": "childAgreements",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "AgreementLine",
+      "relationshipName": "purchaseagreement_lines",
+      "fieldName": "lines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "AgreementRelease",
+      "relationshipName": "purchaseagreement_releases",
+      "fieldName": "releases",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "CatalogItem",
+      "relationshipName": "purchaseagreement_catalogitems",
+      "fieldName": "catalogItems",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "agreementNumber"
+      ],
+      "description": "agreementNumber must be unique"
+    }
+  ]
+}

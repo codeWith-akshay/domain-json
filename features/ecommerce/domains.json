@@ -1,0 +1,125 @@
+[
+  {
+    "name": "Product",
+    "label": "Product",
+    "description": "Product domain",
+    "type": "entity",
+    "uniqueFields": ["name", "sku"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the product",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the product",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "sku",
+        "label": "SKU",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Stock Keeping Unit of the product",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "SKU is required."
+          }
+        ]
+      },
+      {
+        "name": "price",
+        "label": "Price",
+        "type": "number",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Price of the product",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Price is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Description of the product",
+        "isVisible": true
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Category of the product",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": true,
+        "description": "Status of the product",
+        "defaultValue": "ACTIVE",
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Status must be either Active or Inactive."
+          }
+        ],
+        "isVisible": true
+      }
+    ],
+    "relationships": [],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name", "sku"],
+        "description": "Combination of name and SKU must be unique"
+      }
+    ]
+  }
+]

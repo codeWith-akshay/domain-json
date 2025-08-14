@@ -1,0 +1,42 @@
+{
+  "domain": "User Management",
+  "description": "Manages user-related data including user details, roles, and permissions.",
+  "queries": [
+    {
+      "title": "User List",
+      "sql": "SELECT * FROM users",
+      "dto": {
+        "name": "UserDTO",
+        "fields": [
+          { "name": "id", "type": "number" },
+          { "name": "name", "type": "string" },
+          { "name": "email", "type": "string" },
+          { "name": "role", "type": "string" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/api/users",
+      "roles": ["admin", "manager"],
+      "refreshRate": 60,
+      "visualizations": ["table"]
+    },
+    {
+      "title": "User Count by Role",
+      "sql": "SELECT role, COUNT(*) as count FROM users GROUP BY role",
+      "dto": {
+        "name": "UserCountDTO",
+        "fields": [
+          { "name": "role", "type": "string" },
+          { "name": "count", "type": "number" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/api/user-count",
+      "roles": ["admin"],
+      "refreshRate": 300,
+      "visualizations": ["barChart"]
+    }
+  ]
+}

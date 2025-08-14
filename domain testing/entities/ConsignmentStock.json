@@ -1,0 +1,217 @@
+{
+  "name": "ConsignmentStock",
+  "label": "ConsignmentStock",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "onHandQty",
+      "label": "Onhandqty",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Onhandqty is required."
+        }
+      ]
+    },
+    {
+      "name": "consumedQty",
+      "label": "Consumedqty",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Consumedqty is required."
+        }
+      ]
+    },
+    {
+      "name": "unitCost",
+      "label": "Unitcost",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Unitcost is required."
+        }
+      ]
+    },
+    {
+      "name": "lastReplenished",
+      "label": "Lastreplenished",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "nextReviewDate",
+      "label": "Nextreviewdate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    },
+    {
+      "name": "minThreshold",
+      "label": "Minthreshold",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "maxThreshold",
+      "label": "Maxthreshold",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "replenishmentLeadTime",
+      "label": "Replenishmentleadtime",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "consignmentType",
+      "label": "Consignmenttype",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "remarks",
+      "label": "Remarks",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Vendor",
+      "relationshipName": "vendor_consignmentstocks",
+      "fieldName": "vendor",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "vendorId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Item",
+      "relationshipName": "item_consignmentstocks",
+      "fieldName": "item",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "itemId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Warehouse",
+      "relationshipName": "warehouse_consignmentstocks",
+      "fieldName": "warehouse",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "warehouseId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Currency",
+      "relationshipName": "consignmentstock_currency",
+      "fieldName": "currency",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "currencyId",
+      "fields": "id"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ConsignmentAdjustment",
+      "relationshipName": "consignmentstock_adjustments",
+      "fieldName": "adjustments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "vendorId",
+        "itemId",
+        "warehouseId"
+      ],
+      "description": "Composite unique constraint on vendorId, itemId, warehouseId"
+    }
+  ]
+}

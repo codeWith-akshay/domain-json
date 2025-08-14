@@ -1,0 +1,1024 @@
+[
+  {
+    "name": "Customer",
+    "label": "Customer",
+    "description": "Customer information and details",
+    "type": "entity",
+    "uniqueFields": ["customerNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the customer",
+        "isVisible": false
+      },
+      {
+        "name": "customerNumber",
+        "label": "Customer Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique customer number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Customer number is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Customer name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the customer",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CustomerGroup",
+        "relationshipName": "customer_category",
+        "fieldName": "category",
+        "key": "categoryId",
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Account",
+        "relationshipName": "customer_accounts",
+        "fieldName": "accounts",
+        "key": "customerId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["customerNumber"],
+        "description": "Customer number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Account",
+    "label": "Account",
+    "description": "Customer account information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the account",
+        "isVisible": false
+      },
+      {
+        "name": "accountName",
+        "label": "Account Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account name is required."
+          }
+        ]
+      },
+      {
+        "name": "isDefault",
+        "label": "Is Default",
+        "type": "boolean",
+        "componentType": "Checkbox",
+        "isOptional": false,
+        "description": "Whether this is the default account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Default status is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Customer",
+        "relationshipName": "customer_accounts",
+        "fieldName": "customer",
+        "key": "customerId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ]
+  },
+  {
+    "name": "CustomerGroup",
+    "label": "Customer Group",
+    "description": "Customer group or category information",
+    "type": "entity",
+    "uniqueFields": ["groupName"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the customer group",
+        "isVisible": false
+      },
+      {
+        "name": "groupName",
+        "label": "Group Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the customer group",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Group name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the customer group",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the customer group",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Customer",
+        "relationshipName": "customer_category",
+        "fieldName": "customers",
+        "key": "categoryId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["groupName"],
+        "description": "Group name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "SalesOrg",
+    "label": "Sales Organization",
+    "description": "Sales organization information",
+    "type": "entity",
+    "uniqueFields": ["orgCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the sales organization",
+        "isVisible": false
+      },
+      {
+        "name": "orgCode",
+        "label": "Organization Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique organization code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Organization code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the sales organization",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the sales organization",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["orgCode"],
+        "description": "Organization code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "DistributionChannel",
+    "label": "Distribution Channel",
+    "description": "Distribution channel information",
+    "type": "entity",
+    "uniqueFields": ["channelCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the distribution channel",
+        "isVisible": false
+      },
+      {
+        "name": "channelCode",
+        "label": "Channel Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique channel code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Channel code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the distribution channel",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the distribution channel",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["channelCode"],
+        "description": "Channel code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Division",
+    "label": "Division",
+    "description": "Division information",
+    "type": "entity",
+    "uniqueFields": ["divisionCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the division",
+        "isVisible": false
+      },
+      {
+        "name": "divisionCode",
+        "label": "Division Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique division code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Division code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the division",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the division",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["divisionCode"],
+        "description": "Division code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "PriceList",
+    "label": "Price List",
+    "description": "Price list information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the price list",
+        "isVisible": false
+      },
+      {
+        "name": "listName",
+        "label": "List Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the price list",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "List name is required."
+          }
+        ]
+      },
+      {
+        "name": "effectiveDate",
+        "label": "Effective Date",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Effective date of the price list",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Effective date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the price list",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "PriceCondition",
+    "label": "Price Condition",
+    "description": "Price condition information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the price condition",
+        "isVisible": false
+      },
+      {
+        "name": "conditionType",
+        "label": "Condition Type",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Type of price condition",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Condition type is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the price condition",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the price condition",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "OrderBlock",
+    "label": "Order Block",
+    "description": "Order block information",
+    "type": "entity",
+    "uniqueFields": ["blockCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the order block",
+        "isVisible": false
+      },
+      {
+        "name": "blockCode",
+        "label": "Block Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique block code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Block code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the order block",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the order block",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["blockCode"],
+        "description": "Block code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "ShippingCondition",
+    "label": "Shipping Condition",
+    "description": "Shipping condition information",
+    "type": "entity",
+    "uniqueFields": ["code"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the shipping condition",
+        "isVisible": false
+      },
+      {
+        "name": "code",
+        "label": "Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique shipping condition code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the shipping condition",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the shipping condition",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["code"],
+        "description": "Code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "DeliverySchedule",
+    "label": "Delivery Schedule",
+    "description": "Delivery schedule information",
+    "type": "entity",
+    "uniqueFields": ["scheduleCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the delivery schedule",
+        "isVisible": false
+      },
+      {
+        "name": "scheduleCode",
+        "label": "Schedule Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique schedule code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Schedule code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the delivery schedule",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the delivery schedule",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["scheduleCode"],
+        "description": "Schedule code must be unique"
+      }
+    ]
+  }
+]

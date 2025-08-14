@@ -1,0 +1,204 @@
+{
+  "name": "ComplianceDocument",
+  "label": "ComplianceDocument",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "documentType",
+      "label": "Documenttype",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Documenttype is required."
+        }
+      ]
+    },
+    {
+      "name": "fileName",
+      "label": "Filename",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Filename is required."
+        }
+      ]
+    },
+    {
+      "name": "issueDate",
+      "label": "Issuedate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "expiryDate",
+      "label": "Expirydate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "verificationDate",
+      "label": "Verificationdate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "verificationStatus",
+      "label": "Verificationstatus",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Verificationstatus is required."
+        }
+      ]
+    },
+    {
+      "name": "remarks",
+      "label": "Remarks",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "mandatory",
+      "label": "Mandatory",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Mandatory is required."
+        }
+      ]
+    },
+    {
+      "name": "autoRemindDays",
+      "label": "Autoreminddays",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "nextReviewDate",
+      "label": "Nextreviewdate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "versionNo",
+      "label": "Versionno",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Vendor",
+      "relationshipName": "vendor_compliancedocuments",
+      "fieldName": "vendor",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "vendorId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "File",
+      "relationshipName": "compliancedocument_file",
+      "fieldName": "file",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "fileId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Employee",
+      "relationshipName": "compliancedocument_verifier",
+      "fieldName": "verifier",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "verifierId",
+      "fields": "id"
+    }
+  ],
+  "constraints": []
+}

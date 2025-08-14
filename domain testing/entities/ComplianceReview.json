@@ -1,0 +1,204 @@
+{
+  "name": "ComplianceReview",
+  "label": "ComplianceReview",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "reviewPeriodStart",
+      "label": "Reviewperiodstart",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Reviewperiodstart is required."
+        }
+      ]
+    },
+    {
+      "name": "reviewPeriodEnd",
+      "label": "Reviewperiodend",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Reviewperiodend is required."
+        }
+      ]
+    },
+    {
+      "name": "overallScore",
+      "label": "Overallscore",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "qualityScore",
+      "label": "Qualityscore",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "deliveryScore",
+      "label": "Deliveryscore",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "costScore",
+      "label": "Costscore",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "complianceScore",
+      "label": "Compliancescore",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "riskScore",
+      "label": "Riskscore",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "actionPlan",
+      "label": "Actionplan",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "followUpDate",
+      "label": "Followupdate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "nextReviewDate",
+      "label": "Nextreviewdate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "approvedDate",
+      "label": "Approveddate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Vendor",
+      "relationshipName": "vendor_compliancereviews",
+      "fieldName": "vendor",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "vendorId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Employee",
+      "relationshipName": "compliancereview_reviewer",
+      "fieldName": "reviewer",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "reviewerId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Employee",
+      "relationshipName": "compliancereview_approver",
+      "fieldName": "approver",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "approverId",
+      "fields": "id"
+    }
+  ],
+  "constraints": []
+}

@@ -1,0 +1,244 @@
+{
+  "name": "PurchaseInvoiceLine",
+  "label": "PurchaseInvoiceLine",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "lineNo",
+      "label": "Lineno",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Lineno is required."
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "quantityInvoiced",
+      "label": "Quantityinvoiced",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Quantityinvoiced is required."
+        }
+      ]
+    },
+    {
+      "name": "unitPrice",
+      "label": "Unitprice",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Unitprice is required."
+        }
+      ]
+    },
+    {
+      "name": "discountPercent",
+      "label": "Discountpercent",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "discountAmount",
+      "label": "Discountamount",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "taxAmount",
+      "label": "Taxamount",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "lineTotal",
+      "label": "Linetotal",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Linetotal is required."
+        }
+      ]
+    },
+    {
+      "name": "projectId",
+      "label": "Projectid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "costCenterId",
+      "label": "Costcenterid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "remarks",
+      "label": "Remarks",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "StatusField",
+      "isOptional": false,
+      "defaultValue": "ACTIVE",
+      "description": "Current status of the entity",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Active",
+              "value": "ACTIVE"
+            },
+            {
+              "label": "Inactive",
+              "value": "INACTIVE"
+            }
+          ],
+          "errorMessage": "Please select a valid status."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PurchaseInvoice",
+      "relationshipName": "purchaseinvoice_lines",
+      "fieldName": "invoice",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "invoiceId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PurchaseOrderLine",
+      "relationshipName": "purchaseorderline_invoicelines",
+      "fieldName": "poLine",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "poLineId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Item",
+      "relationshipName": "item_invoicelines",
+      "fieldName": "item",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "itemId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "UnitOfMeasure",
+      "relationshipName": "purchaseinvoiceline_uom",
+      "fieldName": "uom",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "uomId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "TaxRate",
+      "relationshipName": "purchaseinvoiceline_taxrate",
+      "fieldName": "taxRate",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "taxRateId",
+      "fields": "id"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "invoiceId",
+        "lineNo"
+      ],
+      "description": "Composite unique constraint on invoiceId, lineNo"
+    }
+  ]
+}

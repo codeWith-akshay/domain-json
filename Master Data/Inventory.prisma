@@ -1,0 +1,93 @@
+
+
+model Material {
+  id              Int              @id @default(autoincrement())
+  materialNumber  String           @unique
+  description     String
+  groupId         Int?
+  status          Status
+
+  group           MaterialGroup?   @relation(fields: [groupId], references: [id])
+  lots            LotMaster[]
+}
+
+model MaterialGroup {
+  id          Int        @id @default(autoincrement())
+  groupName   String
+  status      Status
+
+  materials   Material[]
+}
+
+model UnitOfMeasure {
+  id           Int      @id @default(autoincrement())
+  name         String
+  abbreviation String
+  status       Status
+}
+
+model Plant {
+  id         Int     @id @default(autoincrement())
+  plantCode  String  @unique
+  name       String
+  status     Status
+
+  storageLocations StorageLocation[]
+}
+
+model StorageLocation {
+  id        Int     @id @default(autoincrement())
+  locationCode String
+  plantId   Int
+  status    Status
+
+  plant     Plant   @relation(fields: [plantId], references: [id])
+}
+
+model Warehouse {
+  id             Int     @id @default(autoincrement())
+  warehouseCode  String  @unique
+  name           String
+  status         Status
+
+  bins           WarehouseBin[]
+}
+
+model WarehouseBin {
+  id           Int     @id @default(autoincrement())
+  warehouseId  Int
+  binCode      String
+  description  String
+  status       Status
+
+  warehouse    Warehouse @relation(fields: [warehouseId], references: [id])
+}
+
+model LotMaster {
+  id         Int     @id @default(autoincrement())
+  lotNumber  String  @unique
+  materialId Int
+  status     Status
+
+  material   Material @relation(fields: [materialId], references: [id])
+}
+
+model SerialProfile {
+  id        Int     @id @default(autoincrement())
+  profileName String
+  format    String
+  status    Status
+}
+
+model InventoryAdjustReason {
+  id          Int     @id @default(autoincrement())
+  reasonCode  String  @unique
+  description String
+  status      Status
+}
+
+model StockReconciliation {
+  id                 Int      @id @default(autoincrement())
+  reconciliationDate DateTime
+  status             Status
+}

@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "hrms/domains.json",
+  "dashboardFilePath": "hrms/dashboard.json",
+  "pagesFilePath": "hrms/pages.json",
+  "workflowsFilePath": "hrms/workflows.json"
+}

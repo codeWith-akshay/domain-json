@@ -1,0 +1,52 @@
+{
+  "domain": "Sales",
+  "description": "Sales data including sales figures, salesperson performance, and customer details.",
+  "queries": [
+    {
+      "title": "Sales Overview",
+      "sql": "SELECT salesperson, SUM(amount) as total_sales FROM sales GROUP BY salesperson",
+      "dto": {
+        "name": "SalesOverviewDTO",
+        "fields": [
+          { "name": "salesperson", "type": "string" },
+          { "name": "total_sales", "type": "number" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/sales/overview",
+      "roles": ["admin", "manager"],
+      "refreshRate": "daily",
+      "visualizations": ["barChart"],
+      "aggregationHints": {
+        "groupBy": ["salesperson"],
+        "sum": ["amount"]
+      },
+      "recommendedCharts": ["barChart"],
+      "functionalSuggestions": ["filterByDateRange"]
+    },
+    {
+      "title": "Customer Sales",
+      "sql": "SELECT customer_id, SUM(amount) as total_sales FROM sales GROUP BY customer_id",
+      "dto": {
+        "name": "CustomerSalesDTO",
+        "fields": [
+          { "name": "customer_id", "type": "string" },
+          { "name": "total_sales", "type": "number" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/sales/customer",
+      "roles": ["admin", "manager"],
+      "refreshRate": "daily",
+      "visualizations": ["pieChart"],
+      "aggregationHints": {
+        "groupBy": ["customer_id"],
+        "sum": ["amount"]
+      },
+      "recommendedCharts": ["pieChart"],
+      "functionalSuggestions": ["filterByCustomer"]
+    }
+  ]
+}

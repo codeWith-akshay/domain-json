@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "manufacturing-production-planning/domains.json",
+  "dashboardFilePath": "manufacturing-production-planning/dashboard.json",
+  "pagesFilePath": "manufacturing-production-planning/pages.json",
+  "workflowsFilePath": "manufacturing-production-planning/workflows.json"
+}

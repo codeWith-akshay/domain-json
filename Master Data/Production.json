@@ -1,0 +1,410 @@
+[
+  {
+    "name": "WorkCenter",
+    "label": "Work Center",
+    "description": "Production work centers for manufacturing operations",
+    "type": "entity",
+    "uniqueFields": ["centerCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the work center",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "centerCode",
+        "label": "Center Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique code for the work center",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Center code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Description of the work center",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the work center",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Routing",
+        "relationshipName": "workCenter_routings",
+        "fieldName": "routings",
+        "key": "workCenterId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "manufacturing"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["centerCode"],
+        "description": "Center code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Routing",
+    "label": "Routing",
+    "description": "Manufacturing routing operations",
+    "type": "entity",
+    "uniqueFields": ["routingNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the routing",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "routingNumber",
+        "label": "Routing Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique routing number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Routing number is required."
+          }
+        ]
+      },
+      {
+        "name": "operation",
+        "label": "Operation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Operation description",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Operation is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the routing",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "workCenter_routings",
+        "fieldName": "workCenter",
+        "key": "workCenterId",
+        "fields": "id",
+        "labelFields": ["centerCode"],
+        "isOptional": false,
+        "feature": "manufacturing"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["routingNumber"],
+        "description": "Routing number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "BillOfMaterials",
+    "label": "Bill of Materials",
+    "description": "Bill of materials for manufacturing",
+    "type": "entity",
+    "uniqueFields": ["bomNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the BOM",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "bomNumber",
+        "label": "BOM Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique BOM number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "BOM number is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "BOM version",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the BOM",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Material",
+        "relationshipName": "material_boms",
+        "fieldName": "material",
+        "key": "materialId",
+        "fields": "id",
+        "labelFields": ["materialCode"],
+        "isOptional": false,
+        "feature": "manufacturing"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["bomNumber"],
+        "description": "BOM number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "ProductionVersion",
+    "label": "Production Version",
+    "description": "Production versions for materials",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the production version",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Production version number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the production version",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Material",
+        "relationshipName": "material_productionVersions",
+        "fieldName": "material",
+        "key": "materialId",
+        "fields": "id",
+        "labelFields": ["materialCode"],
+        "isOptional": false,
+        "feature": "manufacturing"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["materialId", "version"],
+        "description": "Material ID and version combination must be unique"
+      }
+    ]
+  }
+]

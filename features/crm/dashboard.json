@@ -1,0 +1,40 @@
+{
+  "domain": "Sales",
+  "description": "Sales performance and metrics",
+  "queries": [
+    {
+      "title": "Total Sales by Region",
+      "sql": "SELECT region, SUM(sales) as total_sales FROM sales_data GROUP BY region",
+      "dto": {
+        "name": "SalesDTO",
+        "fields": [
+          { "name": "region", "type": "string" },
+          { "name": "total_sales", "type": "number" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/sales/total-by-region",
+      "roles": ["admin", "manager"],
+      "refreshRate": 3600,
+      "visualizations": ["barChart"]
+    },
+    {
+      "title": "Monthly Sales Trend",
+      "sql": "SELECT month, SUM(sales) as total_sales FROM sales_data GROUP BY month ORDER BY month",
+      "dto": {
+        "name": "SalesDTO",
+        "fields": [
+          { "name": "month", "type": "string" },
+          { "name": "total_sales", "type": "number" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/sales/monthly-trend",
+      "roles": ["admin", "manager"],
+      "refreshRate": 86400,
+      "visualizations": ["lineChart"]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+
+
+
+
+
+
+model Product {
+  id           String             @id @default(uuid())
+  name         String
+  sku          String             @unique
+  quantity     Int
+  price        Float
+  reorderLevel Int
+  category     Category?          @relation(fields: [categoryId], references: [id])
+  categoryId   String?
+  purchaseItems PurchaseOrderItem[]
+  stockTransactions StockTransaction[]
+  audits       InventoryAudit[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+}
+
+model Category {
+  id       String    @id @default(uuid())
+  name     String
+  products Product[]
+}
+
+model Supplier {
+  id           String           @id @default(uuid())
+  name         String
+  contactEmail String
+  phone        String?
+  address      String?
+  rating       Float?
+  purchaseOrders PurchaseOrder[]
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+}
+
+enum PurchaseOrderStatus {
+  PENDING
+  APPROVED
+  RECEIVED
+  CANCELLED
+}
+
+model PurchaseOrder {
+  id           String             @id @default(uuid())
+  supplier     Supplier           @relation(fields: [supplierId], references: [id])
+  supplierId   String
+  status       PurchaseOrderStatus
+  orderDate    DateTime
+  receivedDate DateTime?
+  items        PurchaseOrderItem[]
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+}
+
+model PurchaseOrderItem {
+  id              String        @id @default(uuid())
+  purchaseOrder   PurchaseOrder @relation(fields: [purchaseOrderId], references: [id])
+  purchaseOrderId String
+  product         Product       @relation(fields: [productId], references: [id])
+  productId       String
+  quantity        Int
+  unitPrice       Float
+}
+
+enum StockTransactionType {
+  IN
+  OUT
+}
+
+model StockTransaction {
+  id         String   @id @default(uuid())
+  product    Product  @relation(fields: [productId], references: [id])
+  productId  String
+  type       StockTransactionType
+  quantity   Int
+  reason     String?
+  createdAt  DateTime @default(now())
+}
+
+model InventoryAudit {
+  id             String   @id @default(uuid())
+  product        Product  @relation(fields: [productId], references: [id])
+  productId      String
+  actualQuantity Int
+  countedBy      String // User ID or name
+  notes          String?
+  createdAt      DateTime @default(now())
+}
+
+enum NotificationType {
+  LOW_STOCK
+  ORDER_DELAYED
+  GENERAL
+}
+
+
+model Notification {
+  id        String    @id @default(uuid())
+  type      NotificationType
+  message   String
+  read      Boolean   @default(false)
+  createdAt DateTime  @default(now())
+}
+
+// Enums
+
+
+
+

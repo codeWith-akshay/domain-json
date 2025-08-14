@@ -1,0 +1,269 @@
+{
+  "name": "PaymentTerm",
+  "label": "PaymentTerm",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [
+    "code"
+  ],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "organizationId",
+      "label": "Organizationid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Organizationid is required."
+        }
+      ]
+    },
+    {
+      "name": "code",
+      "label": "Code",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Code is required."
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Name is required."
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "netDays",
+      "label": "Netdays",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Netdays is required."
+        }
+      ]
+    },
+    {
+      "name": "discountDays",
+      "label": "Discountdays",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "discountPercent",
+      "label": "Discountpercent",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "earlyPaymentAllowed",
+      "label": "Earlypaymentallowed",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Earlypaymentallowed is required."
+        }
+      ]
+    },
+    {
+      "name": "gracePeriod",
+      "label": "Graceperiod",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "isDefault",
+      "label": "Isdefault",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Isdefault is required."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    },
+    {
+      "name": "createdFrom",
+      "label": "Createdfrom",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "referenceDoc",
+      "label": "Referencedoc",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "isActive",
+      "label": "Isactive",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Isactive is required."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Vendor",
+      "relationshipName": "vendor_paymentterm",
+      "fieldName": "vendors",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseOrder",
+      "relationshipName": "paymentterm_purchaseorders",
+      "fieldName": "purchaseOrders",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseInvoice",
+      "relationshipName": "paymentterm_purchaseinvoices",
+      "fieldName": "purchaseInvoices",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "BidResponse",
+      "relationshipName": "paymentterm_bidresponses",
+      "fieldName": "bidResponses",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseAgreement",
+      "relationshipName": "paymentterm_purchaseagreements",
+      "fieldName": "purchaseAgreements",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "code"
+      ],
+      "description": "code must be unique"
+    }
+  ]
+}

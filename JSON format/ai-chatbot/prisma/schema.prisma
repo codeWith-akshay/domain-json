@@ -1,0 +1,141 @@
+
+enum UserRole {
+  ADMIN
+  AGENT
+  CUSTOMER
+}
+
+model User {
+  id                  String          @id @default(cuid())
+  email               String          @unique
+  password            String
+  name                String
+  role                UserRole
+  isActive            Boolean         @default(true)
+  createdAt           DateTime        @default(now())
+  updatedAt           DateTime        @updatedAt
+  profile             CustomerProfile?
+  tickets             SupportTicket[] @relation("CustomerTickets")
+  messages            ChatMessage[]  
+  assignments         LiveAgentAssignment[] 
+  feedbacks           Feedback[]      
+  auditLogs           AuditLog[]      
+  assignedTickets     SupportTicket[] @relation("AssignedAgentTickets")
+  chatSessions        ChatSession[]   @relation("UserChatSessions")
+  notifications       Notification[]  @relation("UserNotifications")  // Define the reverse relation here
+}
+
+model Notification {
+  id          String     @id @default(cuid())
+  userId      String
+  content     String
+  read        Boolean    @default(false)
+  createdAt   DateTime   @default(now())
+  user        User       @relation("UserNotifications", fields: [userId], references: [id])  // Reverse relation defined here
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  action      String   // e.g., 'CREATE', 'UPDATE', 'DELETE'
+  tableName   String   // The table that was affected (e.g., 'SupportTicket')
+  recordId    String   // The ID of the record that was affected
+  userId      String   // The user who performed the action
+  createdAt   DateTime @default(now())
+  
+  user        User     @relation(fields: [userId], references: [id])
+}
+
+model CustomerProfile {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id])
+  phone     String?
+  company   String?
+}
+
+
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  CLOSED
+}
+
+
+model SupportTicket {
+  id              String       @id @default(cuid())
+  title           String
+  description     String
+  status          TicketStatus @default(OPEN)
+  priority        TicketPriority @default(MEDIUM)
+  customerId      String
+  assignedAgentId String?
+  customer        User         @relation("CustomerTickets", fields: [customerId], references: [id])
+  assignedAgent   User?        @relation("AssignedAgentTickets", fields: [assignedAgentId], references: [id])
+  messages        ChatMessage[]
+  feedback        Feedback? 
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+model ChatMessage {
+  id           String       @id @default(cuid())
+  ticketId     String? 
+  sessionId    String? 
+  senderId     String
+  content      String
+  isFromAI     Boolean      @default(false)
+  createdAt    DateTime     @default(now())
+  sender       User         @relation(fields: [senderId], references: [id])
+  ticket       SupportTicket? @relation(fields: [ticketId], references: [id])
+  session      ChatSession? @relation(fields: [sessionId], references: [id])
+}
+
+model ChatSession {
+  id              String        @id @default(cuid())
+  customerId      String
+  startedAt       DateTime      @default(now())
+  messages        ChatMessage[] 
+  customer        User          @relation("UserChatSessions", fields: [customerId], references: [id])
+  liveAgentAssignments LiveAgentAssignment[]
+}
+
+
+model Feedback {
+  id          String      @id @default(cuid())
+  ticketId    String      @unique
+  userId      String
+  rating      Int         // 1 to 5
+  comment     String?     
+  createdAt   DateTime    @default(now())
+  ticket      SupportTicket @relation(fields: [ticketId], references: [id])
+  user        User        @relation(fields: [userId], references: [id])
+}
+
+model LiveAgentAssignment {
+  id            String     @id @default(cuid())
+  agentId       String
+  sessionId     String
+  assignedAt    DateTime   @default(now())
+  agent         User       @relation(fields: [agentId], references: [id])
+  session       ChatSession @relation(fields: [sessionId], references: [id])
+}
+
+model SystemSetting {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       String
+  updatedAt   DateTime @updatedAt
+}
+
+
+
+

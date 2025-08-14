@@ -1,0 +1,245 @@
+{
+  "name": "CatalogVendor",
+  "label": "CatalogVendor",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "punchoutUrl",
+      "label": "Punchouturl",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "cXmlIdentity",
+      "label": "Cxmlidentity",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "sharedSecret",
+      "label": "Sharedsecret",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "enablePunchout",
+      "label": "Enablepunchout",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Enablepunchout is required."
+        }
+      ]
+    },
+    {
+      "name": "defaultShipTo",
+      "label": "Defaultshipto",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "defaultBillTo",
+      "label": "Defaultbillto",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "catalogLastSync",
+      "label": "Cataloglastsync",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "catalogStatus",
+      "label": "Catalogstatus",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Catalogstatus is required."
+        }
+      ]
+    },
+    {
+      "name": "contactEmail",
+      "label": "Contactemail",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "regex",
+          "value": "^(\\+91)?[6-9]\\d{9}$",
+          "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+        }
+      ]
+    },
+    {
+      "name": "contactPhone",
+      "label": "Contactphone",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "regex",
+          "value": "^(\\+91)?[6-9]\\d{9}$",
+          "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+        }
+      ]
+    },
+    {
+      "name": "supportsLevel2",
+      "label": "Supportslevel2",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Supportslevel2 is required."
+        }
+      ]
+    },
+    {
+      "name": "supportsOCI",
+      "label": "Supportsoci",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Supportsoci is required."
+        }
+      ]
+    },
+    {
+      "name": "remarks",
+      "label": "Remarks",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "StatusField",
+      "isOptional": false,
+      "defaultValue": "ACTIVE",
+      "description": "Current status of the entity",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Active",
+              "value": "ACTIVE"
+            },
+            {
+              "label": "Inactive",
+              "value": "INACTIVE"
+            }
+          ],
+          "errorMessage": "Please select a valid status."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Vendor",
+      "relationshipName": "vendor_catalogvendors",
+      "fieldName": "vendor",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "vendorId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Currency",
+      "relationshipName": "catalogvendor_currency",
+      "fieldName": "currency",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "currencyId",
+      "fields": "id"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PunchoutSession",
+      "relationshipName": "catalogvendor_punchoutsessions",
+      "fieldName": "punchoutSessions",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": []
+}

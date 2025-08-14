@@ -1,0 +1,125 @@
+enum Status {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+}
+
+model Supplier {
+  id              Int                    @id @default(autoincrement())
+  supplierNumber  String                 @unique
+  name            String
+  vendorGroupId   Int
+  status          Status
+
+  vendorGroup     VendorGroup            @relation(fields: [vendorGroupId], references: [id])
+  sites           SupplierSite[]
+  contacts        SupplierPerson[]
+  bankAccounts    SupplierBankAccount[]
+  infoRecords     PurchInfoRecord[]
+  quotas          QuotaArrangement[]
+  sources         SourceList[]
+}
+
+model SupplierSite {
+  id         Int      @id @default(autoincrement())
+  supplierId Int
+  siteCode   String
+  addressId  Int
+  status     Status
+
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+  address    Address  @relation(fields: [addressId], references: [id])
+}
+
+model SupplierPerson {
+  id         Int      @id @default(autoincrement())
+  supplierId Int
+  firstName  String
+  lastName   String
+  status     Status
+
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+}
+
+model SupplierBankAccount {
+  id            Int      @id @default(autoincrement())
+  supplierId    Int
+  accountNumber String
+  bankName      String
+  status        Status
+
+  supplier      Supplier @relation(fields: [supplierId], references: [id])
+}
+
+model VendorGroup {
+  id          Int        @id @default(autoincrement())
+  groupName   String
+  description String
+  status      Status
+
+  suppliers   Supplier[]
+}
+
+model PurchasingOrg {
+  id       Int     @id @default(autoincrement())
+  orgCode  String  @unique
+  name     String
+  status   Status
+}
+
+model PurchInfoRecord {
+  id         Int      @id @default(autoincrement())
+  materialId Int
+  supplierId Int
+  status     Status
+
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+  material   Material @relation(fields: [materialId], references: [id])
+
+  @@unique([materialId, supplierId])
+}
+
+model ReleaseStrategy {
+  id            Int     @id @default(autoincrement())
+  strategyCode  String  @unique
+  description   String
+  status        Status
+}
+
+model QuotaArrangement {
+  id         Int      @id @default(autoincrement())
+  materialId Int
+  supplierId Int
+  quota      Float
+  status     Status
+
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+  material   Material @relation(fields: [materialId], references: [id])
+
+  @@unique([materialId, supplierId])
+}
+
+model SourceList {
+  id         Int      @id @default(autoincrement())
+  materialId Int
+  supplierId Int
+  status     Status
+
+  supplier   Supplier @relation(fields: [supplierId], references: [id])
+  material   Material @relation(fields: [materialId], references: [id])
+
+  @@unique([materialId, supplierId])
+}
+
+
+model Address {
+  id          Int     @id @default(autoincrement())
+  street      String
+  city        String
+  state       String
+  postalCode  String
+  country     String
+  status      Status
+
+  supplierSites SupplierSite[]
+}

@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "ecommerce/domains.json",
+  "dashboardFilePath": "ecommerce/dashboard.json",
+  "pagesFilePath": "ecommerce/pages.json",
+  "workflowsFilePath": "ecommerce/workflows.json"
+}

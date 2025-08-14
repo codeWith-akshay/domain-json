@@ -1,0 +1,249 @@
+{
+  "name": "AgreementLine",
+  "label": "AgreementLine",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "lineNo",
+      "label": "Lineno",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Lineno is required."
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "contractedQty",
+      "label": "Contractedqty",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Contractedqty is required."
+        }
+      ]
+    },
+    {
+      "name": "ceilingPrice",
+      "label": "Ceilingprice",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Ceilingprice is required."
+        }
+      ]
+    },
+    {
+      "name": "floorPrice",
+      "label": "Floorprice",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "discountPercent",
+      "label": "Discountpercent",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "leadTimeDays",
+      "label": "Leadtimedays",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "escalationClause",
+      "label": "Escalationclause",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "minReleaseQty",
+      "label": "Minreleaseqty",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "maxReleaseQty",
+      "label": "Maxreleaseqty",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "validityStart",
+      "label": "Validitystart",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "validityEnd",
+      "label": "Validityend",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "remarks",
+      "label": "Remarks",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "StatusField",
+      "isOptional": false,
+      "defaultValue": "ACTIVE",
+      "description": "Current status of the entity",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Active",
+              "value": "ACTIVE"
+            },
+            {
+              "label": "Inactive",
+              "value": "INACTIVE"
+            }
+          ],
+          "errorMessage": "Please select a valid status."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PurchaseAgreement",
+      "relationshipName": "purchaseagreement_lines",
+      "fieldName": "agreement",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "agreementId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Item",
+      "relationshipName": "item_agreementlines",
+      "fieldName": "item",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "itemId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "UnitOfMeasure",
+      "relationshipName": "agreementline_uom",
+      "fieldName": "uom",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "uomId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "TaxRate",
+      "relationshipName": "agreementline_taxrate",
+      "fieldName": "taxRate",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "taxRateId",
+      "fields": "id"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "agreementId",
+        "lineNo"
+      ],
+      "description": "Composite unique constraint on agreementId, lineNo"
+    }
+  ]
+}

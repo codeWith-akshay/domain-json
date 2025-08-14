@@ -1,0 +1,1412 @@
+[
+  {
+    "name": "ChartOfAccounts",
+    "label": "Chart of Accounts",
+    "description": "Hierarchical structure of financial accounts",
+    "type": "entity",
+    "uniqueFields": ["accountNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the account",
+        "isVisible": false
+      },
+      {
+        "name": "accountNumber",
+        "label": "Account Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique account number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account number is required."
+          }
+        ]
+      },
+      {
+        "name": "accountName",
+        "label": "Account Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account name is required."
+          }
+        ]
+      },
+      {
+        "name": "accountType",
+        "label": "Account Type",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Type of account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account type is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ChartOfAccounts",
+        "relationshipName": "AccountHierarchy",
+        "fieldName": "children",
+        "key": "parentId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ChartOfAccounts",
+        "relationshipName": "AccountHierarchy",
+        "fieldName": "parent",
+        "key": "parentId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "GlAccount",
+        "relationshipName": "coa_glAccounts",
+        "fieldName": "glAccounts",
+        "key": "coaId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["accountNumber"],
+        "description": "Account number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "GlAccount",
+    "label": "GL Account",
+    "description": "General Ledger accounts linked to Chart of Accounts",
+    "type": "entity",
+    "uniqueFields": ["accountNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the GL account",
+        "isVisible": false
+      },
+      {
+        "name": "accountNumber",
+        "label": "Account Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique GL account number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account number is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the GL account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "accountClass",
+        "label": "Account Class",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Classification of the account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account class is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the GL account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ChartOfAccounts",
+        "relationshipName": "coa_glAccounts",
+        "fieldName": "chartOfAccount",
+        "key": "coaId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["accountNumber"],
+        "description": "Account number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "CostCenter",
+    "label": "Cost Center",
+    "description": "Organizational units for cost tracking",
+    "type": "entity",
+    "uniqueFields": ["name"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the cost center",
+        "isVisible": false
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the cost center",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "lead",
+        "label": "Lead",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Cost center lead",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lead is required."
+          }
+        ]
+      },
+      {
+        "name": "departmentId",
+        "label": "Department ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Department identifier",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Department ID is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the cost center",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Budget",
+        "relationshipName": "costCenter_budgets",
+        "fieldName": "budgets",
+        "key": "costCenterId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name"],
+        "description": "Cost center name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "ProfitCenter",
+    "label": "Profit Center",
+    "description": "Organizational units for profit tracking",
+    "type": "entity",
+    "uniqueFields": ["name"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the profit center",
+        "isVisible": false
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the profit center",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "managerId",
+        "label": "Manager ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Manager identifier",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Manager ID is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the profit center",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name"],
+        "description": "Profit center name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "FiscalYear",
+    "label": "Fiscal Year",
+    "description": "Financial year definition",
+    "type": "entity",
+    "uniqueFields": ["yearCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the fiscal year",
+        "isVisible": false
+      },
+      {
+        "name": "yearCode",
+        "label": "Year Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique fiscal year code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Year code is required."
+          }
+        ]
+      },
+      {
+        "name": "startDate",
+        "label": "Start Date",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Start date of the fiscal year",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Start date is required."
+          }
+        ]
+      },
+      {
+        "name": "endDate",
+        "label": "End Date",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "End date of the fiscal year",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "End date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the fiscal year",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "FiscalPeriod",
+        "relationshipName": "fiscalYear_periods",
+        "fieldName": "periods",
+        "key": "fiscalYearId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Budget",
+        "relationshipName": "fiscalYear_budgets",
+        "fieldName": "budgets",
+        "key": "fiscalYearId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["yearCode"],
+        "description": "Year code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "FiscalPeriod",
+    "label": "Fiscal Period",
+    "description": "Periods within a fiscal year",
+    "type": "entity",
+    "uniqueFields": ["fiscalYearId", "periodNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the fiscal period",
+        "isVisible": false
+      },
+      {
+        "name": "periodNumber",
+        "label": "Period Number",
+        "type": "integer",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Period number within the fiscal year",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Period number is required."
+          }
+        ]
+      },
+      {
+        "name": "startDate",
+        "label": "Start Date",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Start date of the period",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Start date is required."
+          }
+        ]
+      },
+      {
+        "name": "endDate",
+        "label": "End Date",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "End date of the period",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "End date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the fiscal period",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "FiscalYear",
+        "relationshipName": "fiscalYear_periods",
+        "fieldName": "fiscalYear",
+        "key": "fiscalYearId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["fiscalYearId", "periodNumber"],
+        "description": "Period number must be unique within a fiscal year"
+      }
+    ]
+  },
+  {
+    "name": "Currency",
+    "label": "Currency",
+    "description": "Currency definitions and exchange rates",
+    "type": "entity",
+    "uniqueFields": ["code"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the currency",
+        "isVisible": false
+      },
+      {
+        "name": "code",
+        "label": "Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Currency code (e.g., USD, EUR)",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Currency name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency name is required."
+          }
+        ]
+      },
+      {
+        "name": "symbol",
+        "label": "Symbol",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Currency symbol",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency symbol is required."
+          }
+        ]
+      },
+      {
+        "name": "exchangeRate",
+        "label": "Exchange Rate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Current exchange rate",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Exchange rate is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the currency",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CurrencyRate",
+        "relationshipName": "currency_rates",
+        "fieldName": "currencyRates",
+        "key": "currencyId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BankAccount",
+        "relationshipName": "currency_bankAccounts",
+        "fieldName": "bankAccounts",
+        "key": "currencyId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["code"],
+        "description": "Currency code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "CurrencyRate",
+    "label": "Currency Rate",
+    "description": "Historical currency exchange rates",
+    "type": "entity",
+    "uniqueFields": ["currencyId", "date"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the currency rate",
+        "isVisible": false
+      },
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Date of the exchange rate",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Date is required."
+          }
+        ]
+      },
+      {
+        "name": "rate",
+        "label": "Rate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Exchange rate value",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Rate is required."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Currency",
+        "relationshipName": "currency_rates",
+        "fieldName": "currency",
+        "key": "currencyId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["currencyId", "date"],
+        "description": "Exchange rate must be unique per currency and date"
+      }
+    ]
+  },
+  {
+    "name": "TaxCode",
+    "label": "Tax Code",
+    "description": "Tax codes and rates",
+    "type": "entity",
+    "uniqueFields": ["taxCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the tax code",
+        "isVisible": false
+      },
+      {
+        "name": "taxCode",
+        "label": "Tax Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique tax code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tax code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the tax code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "rate",
+        "label": "Rate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Tax rate percentage",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Rate is required."
+          }
+        ]
+      },
+      {
+        "name": "jurisdiction",
+        "label": "Jurisdiction",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Tax jurisdiction",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Jurisdiction is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the tax code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["taxCode"],
+        "description": "Tax code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "PaymentTerm",
+    "label": "Payment Term",
+    "description": "Payment terms and conditions",
+    "type": "entity",
+    "uniqueFields": ["termCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the payment term",
+        "isVisible": false
+      },
+      {
+        "name": "termCode",
+        "label": "Term Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique payment term code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Term code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the payment term",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "netDays",
+        "label": "Net Days",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Number of days until payment is due",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Net days is required."
+          }
+        ]
+      },
+      {
+        "name": "discountDays",
+        "label": "Discount Days",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Number of days for early payment discount",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Discount days is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the payment term",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["termCode"],
+        "description": "Term code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "BankAccount",
+    "label": "Bank Account",
+    "description": "Bank account information",
+    "type": "entity",
+    "uniqueFields": ["accountNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the bank account",
+        "isVisible": false
+      },
+      {
+        "name": "accountNumber",
+        "label": "Account Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Bank account number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account number is required."
+          }
+        ]
+      },
+      {
+        "name": "bankName",
+        "label": "Bank Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the bank",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Bank name is required."
+          }
+        ]
+      },
+      {
+        "name": "branch",
+        "label": "Branch",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Bank branch",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Branch is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the bank account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Currency",
+        "relationshipName": "currency_bankAccounts",
+        "fieldName": "currency",
+        "key": "currencyId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["accountNumber"],
+        "description": "Account number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Budget",
+    "label": "Budget",
+    "description": "Budget allocations for cost centers",
+    "type": "entity",
+    "uniqueFields": ["costCenterId", "fiscalYearId"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the budget",
+        "isVisible": false
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Budget amount",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the budget",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "costCenter_budgets",
+        "fieldName": "costCenter",
+        "key": "costCenterId",
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "FiscalYear",
+        "relationshipName": "fiscalYear_budgets",
+        "fieldName": "fiscalYear",
+        "key": "fiscalYearId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["costCenterId", "fiscalYearId"],
+        "description": "Budget must be unique per cost center and fiscal year"
+      }
+    ]
+  },
+  {
+    "name": "IntercompanyJournal",
+    "label": "Intercompany Journal",
+    "description": "Intercompany journal entries",
+    "type": "entity",
+    "uniqueFields": ["name"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the intercompany journal",
+        "isVisible": false
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the intercompany journal",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the intercompany journal",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the intercompany journal",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Archived",
+                "value": "ARCHIVED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name"],
+        "description": "Name must be unique"
+      }
+    ]
+  }
+]

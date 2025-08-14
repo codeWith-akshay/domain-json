@@ -1,0 +1,650 @@
+
+[
+
+  {
+  "name": "Campaign",
+  "label": "Campaign",
+  "description": "Marketing campaign details and performance metrics",
+  "type": "entity",
+  "uniqueFields": ["name"],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique ID for the campaign",
+      "isVisible": false,
+      "validations": [{ "rule": "required", "errorMessage": "ID is required." }]
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Name of the campaign",
+      "isVisible": true,
+      "validations": [{ "rule": "required", "errorMessage": "Campaign name is required." }]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": true,
+      "description": "Optional campaign description",
+      "isVisible": true
+    },
+    {
+      "name": "startDate",
+      "label": "Start Date",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "When the campaign starts",
+      "isVisible": true
+    },
+    {
+      "name": "endDate",
+      "label": "End Date",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "When the campaign ends",
+      "isVisible": true
+    },
+    {
+      "name": "budget",
+      "label": "Budget",
+      "type": "number",
+      "componentType": "CurrencyField",
+      "isOptional": false,
+      "description": "Campaign budget in USD",
+      "isVisible": true
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "StatusField",
+      "isOptional": false,
+      "description": "Status of the campaign",
+      "defaultValue": "ACTIVE",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            { "label": "Active", "value": "ACTIVE" },
+            { "label": "Ended", "value": "ENDED" }
+          ],
+          "errorMessage": "Invalid campaign status."
+        }
+      ]
+    },
+    {
+      "name": "performance",
+      "label": "Performance Data",
+      "type": "json",
+      "componentType": "CodeEditor",
+      "isOptional": false,
+      "description": "Performance stats like clicks, conversions, etc.",
+      "isVisible": true
+    }
+   
+  ],
+  "relationships": [],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": ["name"],
+      "description": "Each campaign name must be unique"
+    }
+  ]
+},
+
+{
+  "name": "Product",
+  "label": "Product",
+  "description": "Details about products offered in the catalog",
+  "type": "entity",
+  "uniqueFields": ["name"],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Product ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the product",
+      "isVisible": false,
+      "validations": [{ "rule": "required", "errorMessage": "Product ID is required." }]
+    },
+    {
+      "name": "name",
+      "label": "Product Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Name of the product",
+      "isVisible": true,
+      "validations": [{ "rule": "required", "errorMessage": "Product name is required." }]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "Textarea",
+      "isOptional": true,
+      "description": "Detailed description of the product",
+      "isVisible": true
+    },
+    {
+      "name": "price",
+      "label": "Price",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Price of the product",
+      "isVisible": true,
+      "validations": [{ "rule": "required", "errorMessage": "Price is required." }]
+    },
+    {
+      "name": "stock",
+      "label": "Stock Quantity",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Number of units in stock",
+      "isVisible": true,
+      "validations": [{ "rule": "required", "errorMessage": "Stock quantity is required." }]
+    },
+    {
+      "name": "category",
+      "label": "Category",
+      "type": "string",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "description": "Product category",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            { "label": "Electronics", "value": "ELECTRONICS" },
+            { "label": "Clothing", "value": "CLOTHING" },
+            { "label": "Books", "value": "BOOKS" },
+            { "label": "Home", "value": "HOME" }
+          ],
+          "errorMessage": "Invalid category selected."
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "label": "Image URL",
+      "type": "string",
+      "componentType": "ImageField",
+      "isOptional": true,
+      "description": "Product image URL",
+      "isVisible": true
+    },
+    {
+      "name": "trend",
+      "label": "Trend",
+      "type": "string",
+      "componentType": "Dropdown",
+      "isOptional": true,
+      "defaultValue": "NEUTRAL",
+      "description": "Current market trend for this product",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            { "label": "Up", "value": "UP" },
+            { "label": "Down", "value": "DOWN" },
+            { "label": "Neutral", "value": "NEUTRAL" }
+          ],
+          "errorMessage": "Invalid trend type."
+        }
+      ]
+    },
+    {
+  "name": "status",
+  "label": "productStatus",
+  "type": "string",
+  "componentType": "Dropdown",
+  "isOptional": false,
+  "defaultValue": "ACTIVE",
+  "description": "Current status of the product",
+  "isVisible": true,
+  "validations": [
+    {
+      "rule": "enum",
+      "items": [
+        { "label": "Active", "value": "ACTIVE" },
+        { "label": "Inactive", "value": "INACTIVE" },
+        { "label": "Archived", "value": "ARCHIVED" }
+      ],
+      "errorMessage": "Invalid product status."
+    }
+  ]
+}
+
+   
+  ],
+  "relationships": [
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Sales",
+      "relationshipName": "sales",
+      "fieldName": "productId",
+      "key": "id",
+      "labelFields": ["quantity"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "StockMovement",
+      "relationshipName": "stockMovements",
+      "fieldName": "productId",
+      "key": "id",
+      "labelFields": ["type"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-one",
+      "relatedEntity": "ProductPerformance",
+      "relationshipName": "performance",
+      "fieldName": "productId",
+      "key": "id",
+      "labelFields": ["rating"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": ["name"],
+      "description": "Each product must have a unique name"
+    }
+  ]
+},
+
+{
+  "name": "Sales",
+  "label": "Sales Record",
+  "description": "Tracks product sales transactions",
+  "type": "entity",
+  "uniqueFields": ["id"],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Sale ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the sale",
+      "isVisible": false,
+      "validations": [{ "rule": "required", "errorMessage": "Sale ID is required." }]
+    },
+    {
+      "name": "quantity",
+      "label": "Quantity",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Quantity of product sold",
+      "isVisible": true,
+      "validations": [{ "rule": "required", "errorMessage": "Quantity is required." }]
+    },
+    {
+      "name": "totalAmount",
+      "label": "Total Amount",
+      "type": "number",
+      "componentType": "CurrencyField",
+      "isOptional": false,
+      "description": "Total amount of the sale",
+      "isVisible": true
+    },
+    {
+      "name": "saleDate",
+      "label": "Sale Date",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "defaultValue": "now",
+      "description": "Date of the sale",
+      "isVisible": true
+    },
+    {
+      "name": "profitMargin",
+      "label": "Profit Margin",
+      "type": "number",
+      "componentType": "PercentageField",
+      "isOptional": false,
+      "description": "Profit margin on the sale",
+      "isVisible": true
+    },
+    {
+      "name": "paymentMethod",
+      "label": "Payment Method",
+      "type": "string",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "description": "Mode of payment",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            { "label": "Credit", "value": "CREDIT" },
+            { "label": "Cash", "value": "CASH" },
+            { "label": "Online", "value": "ONLINE" }
+          ],
+          "errorMessage": "Invalid payment method."
+        }
+      ]
+    },
+    {
+      "name": "discount",
+      "label": "Discount",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "Discount applied to the sale",
+      "isVisible": true
+    },
+    {
+      "name": "tax",
+      "label": "Tax",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "Tax applied to the sale",
+      "isVisible": true
+    },
+    {
+      "name": "status",
+      "label": "saleStatus",
+      "type": "string",
+      "componentType": "StatusField",
+      "isOptional": false,
+      "defaultValue": "PENDING",
+      "description": "Current status of the sale",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            { "label": "Pending", "value": "PENDING" },
+            { "label": "Completed", "value": "COMPLETED" },
+            { "label": "Refunded", "value": "REFUNDED" }
+          ],
+          "errorMessage": "Invalid sale status."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Product",
+      "relationshipName": "product",
+      "fieldName": "product",
+      "key": "productId",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "customer",
+      "fieldName": "customer",
+      "key": "customerId",
+      "labelFields": ["email"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": [
+    {
+      "type": "index",
+      "fields": ["productId", "saleDate"],
+      "description": "Index for faster queries by product and sale date"
+    }
+  ]
+},
+
+{
+  "name": "StockMovement",
+  "label": "Stock Movement",
+  "description": "Tracks inventory movements (in and out) for products",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Movement ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the stock movement",
+      "isVisible": false,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Movement ID is required."
+        }
+      ]
+    },
+    {
+      "name": "quantity",
+      "label": "Quantity",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Number of items moved",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Quantity is required."
+        }
+      ]
+    },
+    {
+      "name": "movementType",
+      "label": "Movement Type",
+      "type": "string",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "description": "Type of stock movement",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            { "label": "In", "value": "in" },
+            { "label": "Out", "value": "out" }
+          ],
+          "errorMessage": "Movement type must be either 'in' or 'out'."
+        }
+      ]
+    },
+    {
+      "name": "reason",
+      "label": "Reason",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Reason for the stock movement",
+      "isVisible": true
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "description": "Current status of the stock movement",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            { "label": "Pending", "value": "PENDING" },
+            { "label": "Confirmed", "value": "CONFIRMED" },
+            { "label": "Cancelled", "value": "CANCELLED" }
+          ],
+          "errorMessage": "Status must be one of the following: Pending, Confirmed, or Cancelled."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Product",
+      "relationshipName": "product",
+      "fieldName": "productId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "productId",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+
+{
+  "name": "ProductPerformance",
+  "label": "Product Performance",
+  "description": "Tracks the performance metrics of a product",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Performance ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the product performance",
+      "isVisible": false,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Performance ID is required."
+        }
+      ]
+    },
+    {
+      "name": "totalSales",
+      "label": "Total Sales",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Total sales count for the product",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Total sales count is required."
+        }
+      ]
+    },
+    {
+      "name": "rating",
+      "label": "Rating",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Average rating of the product",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Rating is required."
+        }
+      ]
+    },
+    {
+      "name": "trend",
+      "label": "Trend",
+      "type": "string",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "description": "Performance trend of the product",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            { "label": "Up", "value": "up" },
+            { "label": "Down", "value": "down" },
+            { "label": "Stable", "value": "stable" }
+          ],
+          "errorMessage": "Trend must be one of the following: Up, Down, or Stable."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "description": "Current status of the product's performance",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            { "label": "Active", "value": "ACTIVE" },
+            { "label": "Inactive", "value": "INACTIVE" }
+          ],
+          "errorMessage": "Status must be either Active or Inactive."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Product",
+      "relationshipName": "product",
+      "fieldName": "productId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "productId",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+}
+
+
+]

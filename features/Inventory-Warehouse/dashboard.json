@@ -1,0 +1,49 @@
+{
+    "domain": "Sales",
+    "description": "Sales domain includes sales data, salesperson performance, and sales targets.",
+    "queries": [
+        {
+            "title": "Salesperson Performance",
+            "sql": "SELECT salesperson_id, SUM(amount) as total_sales FROM sales GROUP BY salesperson_id",
+            "dto": {
+                "name": "SalespersonDTO",
+                "fields": [
+                    { "name": "salesperson_id", "type": "string" },
+                    { "name": "total_sales", "type": "number" }
+                ]
+            },
+            "inputParams": [],
+            "outputType": "list",
+            "endpoint": "/sales/salespersonPerformance",
+            "roles": ["admin", "manager"],
+            "refreshRate": 3600,
+            "visualizations": ["barChart", "pieChart"],
+            "aggregationHints": {
+                "groupBy": ["salesperson_id"],
+                "sum": ["amount"]
+            },
+            "recommendedCharts": ["barChart", "pieChart"],
+            "functionalSuggestions": ["filterByDateRange", "sortByTotalSales"]
+        },
+        {
+            "title": "Sales Targets",
+            "sql": "SELECT target_id, target_amount FROM sales_targets WHERE target_date = CURRENT_DATE",
+            "dto": {
+                "name": "SalesTargetDTO",
+                "fields": [
+                    { "name": "target_id", "type": "string" },
+                    { "name": "target_amount", "type": "number" }
+                ]
+            },
+            "inputParams": [],
+            "outputType": "list",
+            "endpoint": "/sales/salesTargets",
+            "roles": ["admin", "manager"],
+            "refreshRate": 86400,
+            "visualizations": ["lineChart", "gaugeChart"],
+            "aggregationHints": {},
+            "recommendedCharts": ["lineChart", "gaugeChart"],
+            "functionalSuggestions": ["filterByDateRange", "sortByTargetAmount"]
+        }
+    ]
+}

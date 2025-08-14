@@ -1,0 +1,240 @@
+{
+  "name": "Budget",
+  "label": "Budget",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "organizationId",
+      "label": "Organizationid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Organizationid is required."
+        }
+      ]
+    },
+    {
+      "name": "fiscalYear",
+      "label": "Fiscalyear",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Fiscalyear is required."
+        }
+      ]
+    },
+    {
+      "name": "costCenterId",
+      "label": "Costcenterid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "budgetType",
+      "label": "Budgettype",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Budgettype is required."
+        }
+      ]
+    },
+    {
+      "name": "amountAllocated",
+      "label": "Amountallocated",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Amountallocated is required."
+        }
+      ]
+    },
+    {
+      "name": "amountCommitted",
+      "label": "Amountcommitted",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Amountcommitted is required."
+        }
+      ]
+    },
+    {
+      "name": "amountConsumed",
+      "label": "Amountconsumed",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Amountconsumed is required."
+        }
+      ]
+    },
+    {
+      "name": "amountAvailable",
+      "label": "Amountavailable",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Amountavailable is required."
+        }
+      ]
+    },
+    {
+      "name": "adjustmentAllowed",
+      "label": "Adjustmentallowed",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Adjustmentallowed is required."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    },
+    {
+      "name": "approvedDate",
+      "label": "Approveddate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Department",
+      "relationshipName": "budget_department",
+      "fieldName": "department",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "departmentId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Currency",
+      "relationshipName": "budget_currency",
+      "fieldName": "currency",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "currencyId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Employee",
+      "relationshipName": "budget_approver",
+      "fieldName": "approver",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "approverId",
+      "fields": "id"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Commitment",
+      "relationshipName": "budget_commitments",
+      "fieldName": "commitments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "BudgetAdjustment",
+      "relationshipName": "budget_adjustments",
+      "fieldName": "adjustments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": []
+}

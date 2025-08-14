@@ -1,0 +1,1265 @@
+[
+  {
+    "name": "Employee",
+    "label": "Employee",
+    "description": "Employee profile and work details",
+    "type": "entity",
+    "uniqueFields": ["email"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "firstName",
+        "label": "First Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Employees first name",
+        "isVisible": true,
+        "validations": [
+          { "rule": "required", "errorMessage": "First name is required." }
+        ]
+      },
+      {
+        "name": "lastName",
+        "label": "Last Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Employees last name",
+        "isVisible": true,
+        "validations": [
+          { "rule": "required", "errorMessage": "Last name is required." }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "EmailField",
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Employees email address",
+        "isVisible": true,
+        "validations": [
+          { "rule": "required", "errorMessage": "Email is required." },
+          { "rule": "email", "errorMessage": "Invalid email format." }
+        ]
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "type": "string",
+        "componentType": "PasswordField",
+        "isOptional": false,
+        "description": "Employee account password",
+        "isVisible": false,
+        "validations": [
+          { "rule": "required", "errorMessage": "Password is required." }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Employment status",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              { "label": "Active", "value": "Active" },
+              { "label": "Inactive", "value": "Inactive" },
+              { "label": "Suspended", "value": "Suspended" }
+            ],
+            "errorMessage": "Invalid employee status."
+          }
+        ]
+      },
+      {
+        "name": "position",
+        "label": "Position",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Job title or position",
+        "isVisible": true
+      },
+      {
+        "name": "hireDate",
+        "label": "Hire Date",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "Date the employee was hired",
+        "isVisible": true
+      },
+      {
+        "name": "avatarUrl",
+        "label": "Avatar",
+        "type": "string",
+        "componentType": "ImageField",
+        "isOptional": true,
+        "defaultValue": "",
+        "description": "Profile picture URL",
+        "isVisible": true
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "defaultValue": "",
+        "description": "Contact phone number",
+        "isVisible": true
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "defaultValue": "",
+        "description": "Home address",
+        "isVisible": true
+      },
+      {
+        "name": "role",
+        "label": "Role",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": true,
+        "defaultValue": "employee",
+        "description": "Role in the organization",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              { "label": "Admin", "value": "admin" },
+              { "label": "Manager", "value": "manager" },
+              { "label": "Employee", "value": "employee" }
+            ],
+            "errorMessage": "Invalid role."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "department",
+        "fieldName": "departmentId",
+        "key": "id",
+        "labelFields": ["name"],
+        "fields": "departmentId",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PerformanceReview",
+        "relationshipName": "performanceReviews",
+        "fieldName": "employeeId",
+        "key": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "LeaveRequest",
+        "relationshipName": "leaveRequests",
+        "fieldName": "employeeId",
+        "key": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Payroll",
+        "relationshipName": "payroll",
+        "fieldName": "employeeId",
+        "key": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Training",
+        "relationshipName": "training",
+        "fieldName": "employeeId",
+        "key": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "LeaveBalance",
+        "relationshipName": "leaveBalances",
+        "fieldName": "employeeId",
+        "key": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Attendance",
+        "relationshipName": "attendances",
+        "fieldName": "employeeId",
+        "key": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Notification",
+        "relationshipName": "notifications",
+        "fieldName": "employeeId",
+        "key": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Feedback",
+        "relationshipName": "feedbacks",
+        "fieldName": "employeeId",
+        "key": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExitProcess",
+        "relationshipName": "exitProcesses",
+        "fieldName": "employeeId",
+        "key": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Log",
+        "relationshipName": "logs",
+        "fieldName": "employeeId",
+        "key": "id"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["email"],
+        "description": "Email must be unique among employees"
+      }
+    ]
+  },
+
+  {
+    "name": "Department",
+    "label": "Department",
+    "description": "Organizational department details",
+    "type": "entity",
+    "uniqueFields": ["name"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Department ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the department",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Department ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Name of the department",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Department name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": true,
+        "defaultValue": "active",
+        "description": "Status of the department",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              { "label": "Active", "value": "active" },
+              { "label": "Inactive", "value": "inactive" }
+            ],
+            "errorMessage": "Status must be either Active or Inactive."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Employee",
+        "relationshipName": "employees",
+        "fieldName": "departmentId",
+        "key": "id",
+        "labelFields": ["firstName", "lastName"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name"],
+        "description": "Department name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Attendance",
+    "label": "Attendance Record",
+    "description": "Tracks employee attendance details",
+    "type": "entity",
+    "uniqueFields": ["employeeId", "date"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Attendance ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for attendance",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attendance ID is required."
+          }
+        ]
+      },
+
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Date of the attendance",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Attendance status",
+        "isVisible": true,
+        "validations": [
+          {
+            "type": "string",
+            "rule": "enum",
+            "items": [
+              { "label": "Present", "value": "present" },
+              { "label": "Absent", "value": "absent" },
+              { "label": "Leave", "value": "leave" },
+              { "label": "HalfDay", "value": "halfDay" }
+            ],
+            "defaultValue": "present",
+            "errorMessage": "Invalid attendance status."
+          }
+        ]
+      },
+      {
+        "name": "checkInTime",
+        "label": "Check-In Time",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "Employee check-in time",
+        "isVisible": true
+      },
+      {
+        "name": "checkOutTime",
+        "label": "Check-Out Time",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "Employee check-out time",
+        "isVisible": true
+      },
+      {
+        "name": "workHours",
+        "label": "Work Hours",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "Total hours worked",
+        "isVisible": true
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Additional notes",
+        "isVisible": true
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "attendance",
+        "fieldName": "employee",
+        "key": "employeeId",
+        "labelFields": ["firstName", "lastName"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["employeeId", "date"],
+        "description": "Each employee can have only one attendance entry per date"
+      }
+    ]
+  },
+
+  {
+    "name": "PerformanceReview",
+    "label": "Performance Review",
+    "description": "Employee performance review records",
+    "type": "entity",
+    "uniqueFields": ["id"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Review ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the performance review",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Review ID is required."
+          }
+        ]
+      },
+
+      {
+        "name": "reviewDate",
+        "label": "Review Date",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Date of the review",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Review date is required."
+          }
+        ]
+      },
+      {
+        "name": "reviewer",
+        "label": "Reviewer",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the reviewer",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reviewer name is required."
+          }
+        ]
+      },
+      {
+        "name": "rating",
+        "label": "Rating",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Rating given to the employee",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Rating is required."
+          },
+          {
+            "rule": "min",
+            "value": 1,
+            "errorMessage": "Minimum rating is 1."
+          },
+          {
+            "rule": "max",
+            "value": 5,
+            "errorMessage": "Maximum rating is 5."
+          }
+        ]
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Additional feedback or comments",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": true,
+        "defaultValue": "PENDING",
+        "description": "Review status",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              { "label": "Pending", "value": "PENDING" },
+              { "label": "Completed", "value": "COMPLETED" },
+              { "label": "Rejected", "value": "REJECTED" }
+            ],
+            "errorMessage": "Invalid status selection."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "employee",
+        "fieldName": "employee",
+        "key": "employeeId",
+        "labelFields": ["firstName", "lastName"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["id"],
+        "description": "Each performance review must be uniquely identified by its ID"
+      }
+    ]
+  },
+  {
+    "name": "LeaveRequest",
+    "label": "Leave Request",
+    "description": "Employee leave request information",
+    "type": "entity",
+    "uniqueFields": ["id"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Request ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique ID of the leave request",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Request ID is required."
+          }
+        ]
+      },
+
+      {
+        "name": "startDate",
+        "label": "Start Date",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Start date of the leave",
+        "isVisible": true
+      },
+      {
+        "name": "endDate",
+        "label": "End Date",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "End date of the leave",
+        "isVisible": true
+      },
+      {
+        "name": "leaveType",
+        "label": "Leave Type",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Type of leave (e.g., Sick, Vacation, etc.)",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Leave Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "PENDING",
+        "description": "Current status of the leave request",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "PENDING"
+              },
+              {
+                "label": "Approved",
+                "value": "APPROVED"
+              },
+              {
+                "label": "Rejected",
+                "value": "REJECTED"
+              }
+            ],
+            "errorMessage": "Invalid leave status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "employee",
+        "fieldName": "employeeId",
+        "key": "employeeId",
+        "labelFields": ["firstName", "lastName"],
+        "fields": "employeeId",
+        "isOptional": false
+      }
+    ]
+
+  },
+
+  {
+    "name": "Notification",
+    "label": "Employee Notification",
+    "description": "Notifications for employees regarding important updates",
+    "type": "entity",
+    "uniqueFields": ["id"],
+    "fields": [
+      {
+        "name": "id",
+        "label": "Notification ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the notification",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Notification ID is required."
+          }
+        ]
+      },
+
+      {
+        "name": "message",
+        "label": "Message",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Notification message",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Message is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": true,
+        "defaultValue": "pending",
+        "description": "Status of the notification",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "pending"
+              },
+              {
+                "label": "Read",
+                "value": "read"
+              },
+              {
+                "label": "Acknowledged",
+                "value": "acknowledged"
+              }
+            ],
+            "errorMessage": "Status must be one of Pending, Read, or Acknowledged."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "notifications",
+        "fieldName": "employee",
+        "key": "employeeId",
+        "labelFields": ["firstName", "lastName"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "foreign-key",
+        "fields": ["employeeId"],
+        "references": {
+          "entity": "Employee",
+          "fields": ["id"]
+        },
+        "description": "Each notification must be associated with a valid employee"
+      }
+    ]
+  },
+
+  {
+    "name": "Feedback",
+    "label": "Employee Feedback",
+    "description": "Feedback submitted by employees",
+    "type": "entity",
+    "uniqueFields": ["id"],
+    "fields": [
+      {
+        "name": "id",
+        "label": "Feedback ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the feedback",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Feedback ID is required."
+          }
+        ]
+      },
+
+      {
+        "name": "feedbackDate",
+        "label": "Feedback Date",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Date when the feedback was given",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Feedback Date is required."
+          }
+        ]
+      },
+      {
+        "name": "feedbackType",
+        "label": "Feedback Type",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Type of feedback (positive, negative, etc.)",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Feedback Type is required."
+          }
+        ]
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Additional comments or details",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": true,
+        "defaultValue": "open",
+        "description": "Status of the feedback",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Open",
+                "value": "open"
+              },
+              {
+                "label": "Closed",
+                "value": "closed"
+              }
+            ],
+            "errorMessage": "Status must be either Open or Closed."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "feedbacks",
+        "fieldName": "employee",
+        "key": "employeeId",
+        "labelFields": ["firstName", "lastName"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "foreign-key",
+        "fields": ["employeeId"],
+        "references": {
+          "entity": "Employee",
+          "fields": ["id"]
+        },
+        "description": "Each feedback must be associated with a valid employee"
+      }
+    ]
+  },
+  {
+    "name": "ExitProcess",
+    "label": "Employee Exit Process",
+    "description": "Process details for employees leaving the organization",
+    "type": "entity",
+    "uniqueFields": ["id"],
+    "fields": [
+      {
+        "name": "id",
+        "label": "Exit Process ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the exit process",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Exit Process ID is required."
+          }
+        ]
+      },
+
+      {
+        "name": "exitDate",
+        "label": "Exit Date",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Date of employees exit",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Exit Date is required."
+          }
+        ]
+      },
+      {
+        "name": "reason",
+        "label": "Reason for Exit",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Reason for employees departure",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reason for exit is required."
+          }
+        ]
+      },
+      {
+        "name": "exitInterview",
+        "label": "Exit Interview",
+        "type": "boolean",
+        "componentType": "Checkbox",
+        "isOptional": true,
+        "description": "Whether an exit interview was conducted",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": true,
+        "defaultValue": "in-progress",
+        "description": "Status of the exit process",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "In Progress",
+                "value": "inrogress"
+              },
+              {
+                "label": "Completed",
+                "value": "completed"
+              },
+              {
+                "label": "Cancelled",
+                "value": "cancelled"
+              }
+            ],
+            "errorMessage": "Status must be either In Progress, Completed, or Cancelled."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "exitProcesses",
+        "fieldName": "employee",
+        "key": "employeeId",
+        "labelFields": ["firstName", "lastName"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "foreign-key",
+        "fields": ["employeeId"],
+        "references": {
+          "entity": "Employee",
+          "fields": ["id"]
+        },
+        "description": "Each exit process must be associated with a valid employee"
+      }
+    ]
+  },
+
+  {
+    "name": "Log",
+    "label": "Employee Log",
+    "description": "Log of employee activities and events",
+    "type": "entity",
+    "uniqueFields": ["employeeId", "logDate"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Log ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the log entry",
+        "isVisible": false
+      },
+
+      {
+        "name": "logDate",
+        "label": "Log Date",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Date of the log entry",
+        "isVisible": true
+      },
+      {
+        "name": "logType",
+        "label": "Log Type",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Type of log (e.g., Attendance, Performance)",
+        "isVisible": true
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Description of the log entry",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": true,
+        "defaultValue": "active",
+        "description": "Current status of the log",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "active"
+              },
+              {
+                "label": "Inactive",
+                "value": "inactive"
+              }
+            ],
+            "errorMessage": "Status must be either Active or Inactive."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "employee",
+        "fieldName": "employeeId",
+        "key": "employeeId",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Payroll",
+    "label": "Employee Payroll",
+    "description": "Payroll information for employees",
+    "type": "entity",
+    "uniqueFields": ["employeeId", "payDate"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Payroll ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the payroll record",
+        "isVisible": false
+      },
+
+      {
+        "name": "salary",
+        "label": "Salary",
+        "type": "decimal",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Employees salary",
+        "isVisible": true
+      },
+      {
+        "name": "bonus",
+        "label": "Bonus",
+        "type": "decimal",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "Bonus for the employee",
+        "isVisible": true
+      },
+      {
+        "name": "deductions",
+        "label": "Deductions",
+        "type": "decimal",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "Deductions from the salary",
+        "isVisible": true
+      },
+      {
+        "name": "payDate",
+        "label": "Pay Date",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Date when the payroll is processed",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": true,
+        "defaultValue": "processed",
+        "description": "Status of the payroll",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Processed",
+                "value": "processed"
+              },
+              {
+                "label": "Pending",
+                "value": "pending"
+              }
+            ],
+            "errorMessage": "Status must be either Processed or Pending."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "employee",
+        "fieldName": "employeeId",
+        "key": "id",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Training",
+    "label": "Employee Training",
+    "description": "Employee training information",
+    "type": "entity",
+    "uniqueFields": ["employeeId", "trainingDate"],
+    "isHistory": true,
+    "fields": [
+     
+
+      {
+        "name": "trainingName",
+        "label": "Training Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the training program",
+        "isVisible": true
+      },
+      {
+        "name": "trainer",
+        "label": "Trainer",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Trainers name",
+        "isVisible": true
+      },
+      {
+        "name": "trainingDate",
+        "label": "Training Date",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Date of the training",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": true,
+        "defaultValue": "completed",
+        "description": "Training completion status",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Completed",
+                "value": "completed"
+              },
+              {
+                "label": "Pending",
+                "value": "pending"
+              }
+            ],
+            "errorMessage": "Status must be either Completed or Pending."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "employee",
+        "fieldName": "employeeId",
+        "key": "id",
+        "labelFields": ["name"],
+        
+        "isOptional": false
+      }
+    ],
+    "constraints": []
+  }
+]

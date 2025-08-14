@@ -1,0 +1,298 @@
+{
+  "name": "GoodsReceiptLine",
+  "label": "GoodsReceiptLine",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "lineNo",
+      "label": "Lineno",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Lineno is required."
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "quantityReceived",
+      "label": "Quantityreceived",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Quantityreceived is required."
+        }
+      ]
+    },
+    {
+      "name": "unitCost",
+      "label": "Unitcost",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Unitcost is required."
+        }
+      ]
+    },
+    {
+      "name": "taxAmount",
+      "label": "Taxamount",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "lineTotal",
+      "label": "Linetotal",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Linetotal is required."
+        }
+      ]
+    },
+    {
+      "name": "batchNo",
+      "label": "Batchno",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "serialNumbers",
+      "label": "Serialnumbers",
+      "type": "array<string>",
+      "componentType": "TagField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Serialnumbers is required."
+        }
+      ]
+    },
+    {
+      "name": "expiryDate",
+      "label": "Expirydate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "location",
+      "label": "Location",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "qaStatus",
+      "label": "Qastatus",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "remarks",
+      "label": "Remarks",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "isAccepted",
+      "label": "Isaccepted",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Isaccepted is required."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "StatusField",
+      "isOptional": false,
+      "defaultValue": "ACTIVE",
+      "description": "Current status of the entity",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            {
+              "label": "Active",
+              "value": "ACTIVE"
+            },
+            {
+              "label": "Inactive",
+              "value": "INACTIVE"
+            }
+          ],
+          "errorMessage": "Please select a valid status."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "GoodsReceipt",
+      "relationshipName": "goodsreceipt_lines",
+      "fieldName": "grn",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "grnId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PurchaseOrderLine",
+      "relationshipName": "purchaseorderline_grnlines",
+      "fieldName": "poLine",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "poLineId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Item",
+      "relationshipName": "item_grnlines",
+      "fieldName": "item",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "itemId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "UnitOfMeasure",
+      "relationshipName": "goodsreceiptline_uom",
+      "fieldName": "uom",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "uomId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "TaxRate",
+      "relationshipName": "goodsreceiptline_taxrate",
+      "fieldName": "taxRate",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "taxRateId",
+      "fields": "id"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "InspectionLot",
+      "relationshipName": "goodsreceiptline_inspectionlots",
+      "fieldName": "inspectionLots",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ReturnLine",
+      "relationshipName": "goodsreceiptline_returnlines",
+      "fieldName": "returnLines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "NonConformanceReport",
+      "relationshipName": "goodsreceiptline_ncrreports",
+      "fieldName": "ncrReports",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "grnId",
+        "lineNo"
+      ],
+      "description": "Composite unique constraint on grnId, lineNo"
+    }
+  ]
+}

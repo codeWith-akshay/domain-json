@@ -1,0 +1,288 @@
+{
+  "name": "PaymentVoucher",
+  "label": "PaymentVoucher",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [
+    "voucherNumber"
+  ],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "organizationId",
+      "label": "Organizationid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Organizationid is required."
+        }
+      ]
+    },
+    {
+      "name": "voucherNumber",
+      "label": "Vouchernumber",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Vouchernumber is required."
+        }
+      ]
+    },
+    {
+      "name": "voucherDate",
+      "label": "Voucherdate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Voucherdate is required."
+        }
+      ]
+    },
+    {
+      "name": "exchangeRate",
+      "label": "Exchangerate",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "bankAccountId",
+      "label": "Bankaccountid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "totalAmount",
+      "label": "Totalamount",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Totalamount is required."
+        }
+      ]
+    },
+    {
+      "name": "discountTaken",
+      "label": "Discounttaken",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "taxWithheld",
+      "label": "Taxwithheld",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "netPayable",
+      "label": "Netpayable",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Netpayable is required."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    },
+    {
+      "name": "workflowStage",
+      "label": "Workflowstage",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "referenceInvoiceNumber",
+      "label": "Referenceinvoicenumber",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "postedToGL",
+      "label": "Postedtogl",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Postedtogl is required."
+        }
+      ]
+    },
+    {
+      "name": "postedDate",
+      "label": "Posteddate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "remarks",
+      "label": "Remarks",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Vendor",
+      "relationshipName": "vendor_paymentvouchers",
+      "fieldName": "vendor",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "vendorId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Currency",
+      "relationshipName": "paymentvoucher_currency",
+      "fieldName": "currency",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "currencyId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PaymentMethod",
+      "relationshipName": "paymentvoucher_paymentmethod",
+      "fieldName": "paymentMethod",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "paymentMethodId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PurchaseInvoice",
+      "relationshipName": "purchaseinvoice_paymentvouchers",
+      "fieldName": "referenceInvoice",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "referenceInvoiceId",
+      "fields": "id"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PaymentVoucherLine",
+      "relationshipName": "paymentvoucher_lines",
+      "fieldName": "lines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "WorkflowStatus",
+      "relationshipName": "paymentvoucher_workflowstatuses",
+      "fieldName": "workflowStatuses",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "RebateTransaction",
+      "relationshipName": "paymentvoucher_rebatetransactions",
+      "fieldName": "rebateTransactions",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "voucherNumber"
+      ],
+      "description": "voucherNumber must be unique"
+    }
+  ]
+}

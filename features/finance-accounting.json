@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "finance-accounting/domains.json",
+  "dashboardFilePath": "finance-accounting/dashboard.json",
+  "pagesFilePath": "finance-accounting/pages.json",
+  "workflowsFilePath": "finance-accounting/workflows.json"
+}

@@ -1,0 +1,396 @@
+{
+  "name": "Vendor",
+  "label": "Vendor",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [
+    "vendorCode"
+  ],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "organizationId",
+      "label": "Organizationid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Organizationid is required."
+        }
+      ]
+    },
+    {
+      "name": "vendorCode",
+      "label": "Vendorcode",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Vendorcode is required."
+        }
+      ]
+    },
+    {
+      "name": "vendorName",
+      "label": "Vendorname",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Vendorname is required."
+        }
+      ]
+    },
+    {
+      "name": "taxIdNumber",
+      "label": "Taxidnumber",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "regex",
+          "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+          "errorMessage": "Enter a valid email format like name@example.com"
+        }
+      ]
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "regex",
+          "value": "^(\\+91)?[6-9]\\d{9}$",
+          "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+        }
+      ]
+    },
+    {
+      "name": "website",
+      "label": "Website",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "addressLine1",
+      "label": "Addressline1",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "addressLine2",
+      "label": "Addressline2",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "city",
+      "label": "City",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "state",
+      "label": "State",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "postalCode",
+      "label": "Postalcode",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "creditLimit",
+      "label": "Creditlimit",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "rating",
+      "label": "Rating",
+      "type": "integer",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "isPreferred",
+      "label": "Ispreferred",
+      "type": "boolean",
+      "componentType": "CheckboxField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Ispreferred is required."
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "VendorCategory",
+      "relationshipName": "vendor_category",
+      "fieldName": "category",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "categoryId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Country",
+      "relationshipName": "vendor_country",
+      "fieldName": "country",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "countryId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Currency",
+      "relationshipName": "vendor_currency",
+      "fieldName": "currency",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "currencyId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PaymentTerm",
+      "relationshipName": "vendor_paymentterm",
+      "fieldName": "paymentTerm",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "paymentTermId",
+      "fields": "id"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseOrder",
+      "relationshipName": "vendor_purchaseorders",
+      "fieldName": "purchaseOrders",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseInvoice",
+      "relationshipName": "vendor_purchaseinvoices",
+      "fieldName": "purchaseInvoices",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PaymentVoucher",
+      "relationshipName": "vendor_paymentvouchers",
+      "fieldName": "paymentVouchers",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "SupplierScorecard",
+      "relationshipName": "vendor_supplierscorecards",
+      "fieldName": "supplierScorecards",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "RFQVendor",
+      "relationshipName": "vendor_rfqvendors",
+      "fieldName": "rfqVendors",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "BidResponse",
+      "relationshipName": "vendor_bidresponses",
+      "fieldName": "bidResponses",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseAgreement",
+      "relationshipName": "vendor_purchaseagreements",
+      "fieldName": "purchaseAgreements",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "VendorOnboarding",
+      "relationshipName": "vendor_onboardingrecords",
+      "fieldName": "onboardingRecords",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ComplianceDocument",
+      "relationshipName": "vendor_compliancedocuments",
+      "fieldName": "complianceDocuments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ComplianceReview",
+      "relationshipName": "vendor_compliancereviews",
+      "fieldName": "complianceReviews",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "CatalogVendor",
+      "relationshipName": "vendor_catalogvendors",
+      "fieldName": "catalogVendors",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ConsignmentStock",
+      "relationshipName": "vendor_consignmentstocks",
+      "fieldName": "consignmentStocks",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "SupplierRebateScheme",
+      "relationshipName": "vendor_rebateschemes",
+      "fieldName": "rebateSchemes",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ReturnAuthorization",
+      "relationshipName": "vendor_returnauthorizations",
+      "fieldName": "returnAuthorizations",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "DebitNote",
+      "relationshipName": "vendor_debitnotes",
+      "fieldName": "debitNotes",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "vendorCode"
+      ],
+      "description": "vendorCode must be unique"
+    }
+  ]
+}

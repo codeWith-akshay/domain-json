@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "project-service-management/domains.json",
+  "dashboardFilePath": "project-service-management/dashboard.json",
+  "pagesFilePath": "project-service-management/pages.json",
+  "workflowsFilePath": "project-service-management/workflows.json"
+}

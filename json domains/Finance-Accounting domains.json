@@ -1,0 +1,899 @@
+[
+  {
+    "name": "Account",
+    "label": "Account",
+    "description": "Financial accounts within the accounting system",
+    "type": "entity",
+    "uniqueFields": [
+      "code"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the account",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Account name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account name is required."
+          }
+        ]
+      },
+      {
+        "name": "code",
+        "label": "Account Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique reference code for the account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account code is required."
+          }
+        ]
+      },
+      {
+        "name": "type",
+        "label": "Account Type",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Type of account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account type is required."
+          },
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Asset",
+                "value": "Asset"
+              },
+              {
+                "label": "Liability",
+                "value": "Liability"
+              },
+              {
+                "label": "Equity",
+                "value": "Equity"
+              },
+              {
+                "label": "Revenue",
+                "value": "Revenue"
+              },
+              {
+                "label": "Expense",
+                "value": "Expense"
+              }
+            ],
+            "errorMessage": "Please select a valid account type."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current account status",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              },
+              {
+                "label": "Pending",
+                "value": "Pending"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "LedgerEntry",
+        "relationshipName": "ledgerEntries",
+        "fieldName": "ledgerEntries",
+        "key": "account_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "finance_and_accounting"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "code"
+        ],
+        "description": "Account code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "LedgerEntry",
+    "label": "Ledger Entry",
+    "description": "Individual financial transactions in the accounting ledger ",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the ledger entry",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "LedgerEntry",
+        "label": "Ledger Entry",
+        "description": "Individual financial transactions in the accounting ledger ",
+        "type": "entity",
+        "uniqueFields": [],
+        "isHistory": true,
+        "fields": [
+          {
+            "name": "id",
+            "label": "ID",
+            "type": "string",
+            "componentType": "TextField",
+            "isPrimaryKey": true,
+            "isOptional": false,
+            "description": "Unique identifier for the ledger entry",
+            "isVisible": false,
+            "validations": [
+              {
+                "rule": "required",
+                "errorMessage": "ID is required."
+              }
+            ]
+          },
+          {
+            "name": "amount",
+            "label": "Amount",
+            "type": "decimal",
+            "componentType": "CurrencyField",
+            "isPrimaryKey": false,
+            "isOptional": false,
+            "isUnique": false,
+            "description": "Transaction amounts",
+            "isVisible": true,
+            "validations": [
+              {
+                "rule": "required",
+                "errorMessage": "Amount is required."
+              }
+            ]
+          },
+          {
+            "name": "entry_date",
+            "label": "Entry Date",
+            "type": "date",
+            "componentType": "DateField",
+            "isOptional": false,
+            "description": "Date of the financial transaction",
+            "isVisible": true,
+            "validations": [
+              {
+                "rule": "required",
+                "errorMessage": "Entry date is required."
+              }
+            ]
+          },
+          {
+            "name": "description",
+            "label": "Description",
+            "type": "string",
+            "componentType": "TextArea",
+            "isOptional": true,
+            "description": "Description of the transaction",
+            "isVisible": true
+          },
+          {
+            "name": "status",
+            "label": "Status",
+            "type": "string",
+            "componentType": "Dropdown",
+            "isOptional": false,
+            "defaultValue": "Pending",
+            "description": "Current status of the ledger entry",
+            "isVisible": true,
+            "validations": [
+              {
+                "rule": "enum",
+                "items": [
+                  {
+                    "label": "Posted",
+                    "value": "Posted"
+                  },
+                  {
+                    "label": "Void",
+                    "value": "Void"
+                  },
+                  {
+                    "label": "Pending",
+                    "value": "Pending"
+                  }
+                ],
+                "errorMessage": "Please select a valid status."
+              }
+            ]
+          }
+        ],
+        "relationships": [
+          {
+            "type": "many-to-one",
+            "relatedEntity": "Account",
+            "relationshipName": "account",
+            "fieldName": "account",
+            "key": "account_id",
+            "fields": "id",
+            "labelFields": [
+              "name",
+              "code"
+            ],
+            "isOptional": false,
+            "feature": "finance_and_accounting"
+          }
+        ],
+        "constraints": []
+      },
+      {
+        "name": "entry_date",
+        "label": "Entry Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date of the financial transaction",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Entry date is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Description of the transaction",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Pending",
+        "description": "Current status of the ledger entry",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Posted",
+                "value": "Posted"
+              },
+              {
+                "label": "Void",
+                "value": "Void"
+              },
+              {
+                "label": "Pending",
+                "value": "Pending"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Account",
+        "relationshipName": "account",
+        "fieldName": "account",
+        "key": "account_id",
+        "fields": "id",
+        "labelFields": [
+          "name",
+          "code"
+        ],
+        "isOptional": false,
+        "feature": "finance_and_accounting"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Invoice",
+    "label": "Invoice",
+    "description": "Customer invoices for goods or services",
+    "type": "entity",
+    "uniqueFields": [
+      "invoice_number"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the invoice",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "customer_id",
+        "label": "Customer ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the customer",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Customer ID is required."
+          }
+        ]
+      },
+      {
+        "name": "invoice_number",
+        "label": "Invoice Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique reference number for the invoice",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Invoice number is required."
+          }
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Invoice Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date the invoice was created",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Invoice date is required."
+          }
+        ]
+      },
+      {
+        "name": "due_date",
+        "label": "Due Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date the invoice payment is due",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Due date is required."
+          }
+        ]
+      },
+      {
+        "name": "total_amount",
+        "label": "Total Amount",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": false,
+        "description": "Total invoice amount",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Total amount is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Draft",
+        "description": "Current status of the invoice",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Draft",
+                "value": "Draft"
+              },
+              {
+                "label": "Sent",
+                "value": "Sent"
+              },
+              {
+                "label": "Paid",
+                "value": "Paid"
+              },
+              {
+                "label": "Overdue",
+                "value": "Overdue"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Payment",
+        "relationshipName": "payments",
+        "fieldName": "payments",
+        "key": "invoice_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "finance_and_accounting"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "invoice_number"
+        ],
+        "description": "Invoice number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Payment",
+    "label": "Payment",
+    "description": "Payments received against invoices",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the payment",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "payment_date",
+        "label": "Payment Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date of the payment",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Payment date is required."
+          }
+        ]
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": false,
+        "description": "Payment amount",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "method",
+        "label": "Payment Method",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Method of payment",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Payment method is required."
+          },
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Bank Transfer",
+                "value": "Bank Transfer"
+              },
+              {
+                "label": "Credit Card",
+                "value": "Credit Card"
+              },
+              {
+                "label": "Cash",
+                "value": "Cash"
+              },
+              {
+                "label": "Check",
+                "value": "Check"
+              },
+              {
+                "label": "Online Payment",
+                "value": "Online Payment"
+              }
+            ],
+            "errorMessage": "Please select a valid payment method."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Pending",
+        "description": "Current status of the payment",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "Pending"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              },
+              {
+                "label": "Failed",
+                "value": "Failed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Invoice",
+        "relationshipName": "invoice",
+        "fieldName": "invoice",
+        "key": "invoice_id",
+        "fields": "id",
+        "labelFields": [
+          "invoice_number"
+        ],
+        "isOptional": false,
+        "feature": "finance_and_accounting"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Asset",
+    "label": "Asset",
+    "description": "Company assets and fixed property",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the asset",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Asset name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "acquisition_date",
+        "label": "Acquisition Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date when the asset was acquired",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Acquisition date is required."
+          }
+        ]
+      },
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": false,
+        "description": "Current value of the asset",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Value is required."
+          }
+        ]
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Physical location of the asset",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the asset",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Depreciating",
+                "value": "Depreciating"
+              },
+              {
+                "label": "Retired",
+                "value": "Retired"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DepreciationSchedule",
+        "relationshipName": "depreciationSchedules",
+        "fieldName": "depreciationSchedules",
+        "key": "asset_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "finance_and_accounting"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "DepreciationSchedule",
+    "label": "Depreciation Schedule",
+    "description": "Schedules for asset depreciation",
+    "type": "entity",
+    "uniqueFields": [
+      "asset_id",
+      "period"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the depreciation schedule",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "period",
+        "label": "Period",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Depreciation period (e.g., Q2-2025)",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Period is required."
+          }
+        ]
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": false,
+        "description": "Depreciation amount for the period",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Scheduled",
+        "description": "Current status of the depreciation",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Scheduled",
+                "value": "Scheduled"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Asset",
+        "relationshipName": "asset",
+        "fieldName": "asset",
+        "key": "asset_id",
+        "fields": "id",
+        "labelFields": [
+          "name"
+        ],
+        "isOptional": false,
+        "feature": "finance_and_accounting"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "asset_id",
+          "period"
+        ],
+        "description": "Each asset can have only one depreciation schedule per period"
+      }
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+{
+    "domainFilePath": "inventory-warehouse/domains.json",
+    "dashboardFilePath": "inventory-warehouse/dashboard.json",
+    "pagesFilePath": "inventory-warehouse/pages.json",
+    "workflowsFilePath": "inventory-warehouse/workflows.json"
+}
+  

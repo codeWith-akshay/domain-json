@@ -1,0 +1,89 @@
+
+// Shared Enums
+
+
+model Customer {
+  id              Int           @id @default(autoincrement())
+  customerNumber  String        @unique
+  name            String
+  categoryId      Int
+  status          Status
+
+  category        CustomerGroup @relation(fields: [categoryId], references: [id])
+  accounts        Account[]
+}
+
+model Account {
+  id           Int      @id @default(autoincrement())
+  customerId   Int
+  accountName  String
+  isDefault    Boolean
+  status       Status
+
+  customer     Customer @relation(fields: [customerId], references: [id])
+}
+
+model CustomerGroup {
+  id          Int        @id @default(autoincrement())
+  groupName   String
+  description String
+  status      Status
+
+  customers   Customer[]
+}
+
+model SalesOrg {
+  id       Int     @id @default(autoincrement())
+  orgCode  String  @unique
+  name     String
+  status   Status
+}
+
+model DistributionChannel {
+  id          Int     @id @default(autoincrement())
+  channelCode String  @unique
+  description String
+  status      Status
+}
+
+model Division {
+  id            Int     @id @default(autoincrement())
+  divisionCode  String  @unique
+  description   String
+  status        Status
+}
+
+model PriceList {
+  id            Int      @id @default(autoincrement())
+  listName      String
+  effectiveDate DateTime
+  status        Status
+}
+
+model PriceCondition {
+  id            Int     @id @default(autoincrement())
+  conditionType String
+  description   String
+  status        Status
+}
+
+model OrderBlock {
+  id          Int     @id @default(autoincrement())
+  blockCode   String  @unique
+  description String
+  status      Status
+}
+
+model ShippingCondition {
+  id          Int     @id @default(autoincrement())
+  code        String  @unique
+  description String
+  status      Status
+}
+
+model DeliverySchedule {
+  id           Int     @id @default(autoincrement())
+  scheduleCode String  @unique
+  description  String
+  status       Status
+}

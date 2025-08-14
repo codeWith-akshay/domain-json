@@ -1,0 +1,234 @@
+{
+  "name": "NonConformanceReport",
+  "label": "NonConformanceReport",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [
+    "reportNumber"
+  ],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "reportNumber",
+      "label": "Reportnumber",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Reportnumber is required."
+        }
+      ]
+    },
+    {
+      "name": "reportDate",
+      "label": "Reportdate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Reportdate is required."
+        }
+      ]
+    },
+    {
+      "name": "defectCode",
+      "label": "Defectcode",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Defectcode is required."
+        }
+      ]
+    },
+    {
+      "name": "defectDescription",
+      "label": "Defectdescription",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Defectdescription is required."
+        }
+      ]
+    },
+    {
+      "name": "quantityAffected",
+      "label": "Quantityaffected",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Quantityaffected is required."
+        }
+      ]
+    },
+    {
+      "name": "severityLevel",
+      "label": "Severitylevel",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Severitylevel is required."
+        }
+      ]
+    },
+    {
+      "name": "rootCause",
+      "label": "Rootcause",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "correctiveAction",
+      "label": "Correctiveaction",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "preventiveAction",
+      "label": "Preventiveaction",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "disposition",
+      "label": "Disposition",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "targetClosureDate",
+      "label": "Targetclosuredate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "closedDate",
+      "label": "Closeddate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    },
+    {
+      "name": "costOfQuality",
+      "label": "Costofquality",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "GoodsReceiptLine",
+      "relationshipName": "goodsreceiptline_ncrreports",
+      "fieldName": "grnLine",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "grnLineId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Employee",
+      "relationshipName": "nonconformancereport_responsibleparty",
+      "fieldName": "responsibleParty",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "responsiblePartyId",
+      "fields": "id"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "reportNumber"
+      ],
+      "description": "reportNumber must be unique"
+    }
+  ]
+}

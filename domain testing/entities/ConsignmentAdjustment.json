@@ -1,0 +1,189 @@
+{
+  "name": "ConsignmentAdjustment",
+  "label": "ConsignmentAdjustment",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "adjustmentDate",
+      "label": "Adjustmentdate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Adjustmentdate is required."
+        }
+      ]
+    },
+    {
+      "name": "quantityAdjusted",
+      "label": "Quantityadjusted",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Quantityadjusted is required."
+        }
+      ]
+    },
+    {
+      "name": "reasonCode",
+      "label": "Reasoncode",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Reasoncode is required."
+        }
+      ]
+    },
+    {
+      "name": "approvalStatus",
+      "label": "Approvalstatus",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Approvalstatus is required."
+        }
+      ]
+    },
+    {
+      "name": "approvedDate",
+      "label": "Approveddate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "newOnHandQty",
+      "label": "Newonhandqty",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Newonhandqty is required."
+        }
+      ]
+    },
+    {
+      "name": "remarks",
+      "label": "Remarks",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "referenceDoc",
+      "label": "Referencedoc",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "attachmentId",
+      "label": "Attachmentid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "ConsignmentStock",
+      "relationshipName": "consignmentstock_adjustments",
+      "fieldName": "consignmentStock",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "consignmentStockId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Employee",
+      "relationshipName": "consignmentadjustment_adjuster",
+      "fieldName": "adjuster",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "adjusterId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Employee",
+      "relationshipName": "consignmentadjustment_approver",
+      "fieldName": "approver",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "approverId",
+      "fields": "id"
+    }
+  ],
+  "constraints": []
+}

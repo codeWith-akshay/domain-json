@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "sales-order-management/domains.json",
+  "dashboardFilePath": "sales-order-management/dashboard.json",
+  "pagesFilePath": "sales-order-management/pages.json",
+  "workflowsFilePath": "sales-order-management/workflows.json"
+}

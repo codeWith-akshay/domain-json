@@ -1,0 +1,489 @@
+[
+  {
+    "name": "Asset",
+    "label": "Asset",
+    "description": "Company assets and equipment",
+    "type": "entity",
+    "uniqueFields": ["name"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the asset",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the asset",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "acquisition_date",
+        "label": "Acquisition Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date when the asset was acquired",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Acquisition date is required."
+          }
+        ]
+      },
+      {
+        "name": "value",
+        "label": "Value",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": false,
+        "description": "Current value of the asset",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Value is required."
+          }
+        ]
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Physical location of the asset",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the asset",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "In Maintenance",
+                "value": "In Maintenance"
+              },
+              {
+                "label": "Retired",
+                "value": "Retired"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "MaintenanceWorkOrder",
+        "relationshipName": "asset_maintenanceWorkOrders",
+        "fieldName": "maintenanceWorkOrders",
+        "key": "asset_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "asset-maintenance-management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ServiceContract",
+        "relationshipName": "asset_serviceContracts",
+        "fieldName": "serviceContracts",
+        "key": "asset_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "asset-maintenance-management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name"],
+        "description": "Asset name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "MaintenanceWorkOrder",
+    "label": "Maintenance Work Order",
+    "description": "Work orders for asset maintenance",
+    "type": "entity",
+    "uniqueFields": ["work_order_number"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the maintenance work order",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "work_order_number",
+        "label": "Work Order Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reference number for the work order",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Work order number is required."
+          }
+        ]
+      },
+      {
+        "name": "scheduled_date",
+        "label": "Scheduled Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date when maintenance is scheduled",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Scheduled date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Scheduled",
+        "description": "Current status of the work order",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Scheduled",
+                "value": "Scheduled"
+              },
+              {
+                "label": "In Progress",
+                "value": "In Progress"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              },
+              {
+                "label": "Closed",
+                "value": "Closed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Asset",
+        "relationshipName": "asset_maintenanceWorkOrders",
+        "fieldName": "asset",
+        "key": "asset_id",
+        "fields": "id",
+        "labelFields": ["name"],
+        "isOptional": false,
+        "feature": "asset-maintenance-management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SparePart",
+        "relationshipName": "sparePart_maintenanceWorkOrder",
+        "fieldName": "spareParts",
+        "key": "work_order_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "asset-maintenance-management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["work_order_number"],
+        "description": "Work order number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "SparePart",
+    "label": "Spare Part",
+    "description": "Spare parts used in maintenance work orders",
+    "type": "entity",
+    "uniqueFields": ["work_order_id", "stock_item_id"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the spare part record",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "stock_item_id",
+        "label": "Stock Item ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the stock item used as spare part",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Stock item ID is required."
+          }
+        ]
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Quantity of spare parts used",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          },
+          {
+            "rule": "min",
+            "value": 1,
+            "errorMessage": "Quantity must be at least 1."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Available",
+        "description": "Current status of the spare part",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Available",
+                "value": "Available"
+              },
+              {
+                "label": "Used",
+                "value": "Used"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "MaintenanceWorkOrder",
+        "relationshipName": "sparePart_maintenanceWorkOrder",
+        "fieldName": "maintenanceWorkOrder",
+        "key": "work_order_id",
+        "fields": "id",
+        "labelFields": ["work_order_number"],
+        "isOptional": false,
+        "feature": "asset-maintenance-management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["work_order_id", "stock_item_id"],
+        "description": "Each stock item can appear only once per work order"
+      }
+    ]
+  },
+  {
+    "name": "ServiceContract",
+    "label": "Service Contract",
+    "description": "Maintenance service contracts for assets",
+    "type": "entity",
+    "uniqueFields": ["contract_number"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the service contract",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "contract_number",
+        "label": "Contract Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reference number for the contract",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Contract number is required."
+          }
+        ]
+      },
+      {
+        "name": "start_date",
+        "label": "Start Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Contract start date",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Start date is required."
+          }
+        ]
+      },
+      {
+        "name": "end_date",
+        "label": "End Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Contract end date",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "End date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the service contract",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Expired",
+                "value": "Expired"
+              },
+              {
+                "label": "Pending Renewal",
+                "value": "Pending Renewal"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Asset",
+        "relationshipName": "asset_serviceContracts",
+        "fieldName": "asset",
+        "key": "asset_id",
+        "fields": "id",
+        "labelFields": ["name"],
+        "isOptional": false,
+        "feature": "asset-maintenance-management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["contract_number"],
+        "description": "Contract number must be unique"
+      }
+    ]
+  }
+]

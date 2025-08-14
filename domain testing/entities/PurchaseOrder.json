@@ -1,0 +1,377 @@
+{
+  "name": "PurchaseOrder",
+  "label": "PurchaseOrder",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [
+    "poNumber"
+  ],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "organizationId",
+      "label": "Organizationid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Organizationid is required."
+        }
+      ]
+    },
+    {
+      "name": "poNumber",
+      "label": "Ponumber",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Ponumber is required."
+        }
+      ]
+    },
+    {
+      "name": "poDate",
+      "label": "Podate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Podate is required."
+        }
+      ]
+    },
+    {
+      "name": "contactPerson",
+      "label": "Contactperson",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "regex",
+          "value": "^(\\+91)?[6-9]\\d{9}$",
+          "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+        }
+      ]
+    },
+    {
+      "name": "vendorEmail",
+      "label": "Vendoremail",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "exchangeRate",
+      "label": "Exchangerate",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "expectedDeliveryDate",
+      "label": "Expecteddeliverydate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "subtotal",
+      "label": "Subtotal",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "discountTotal",
+      "label": "Discounttotal",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "taxTotal",
+      "label": "Taxtotal",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "shippingFee",
+      "label": "Shippingfee",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "otherCharges",
+      "label": "Othercharges",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "grandTotal",
+      "label": "Grandtotal",
+      "type": "decimal",
+      "componentType": "NumberField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    },
+    {
+      "name": "workflowStage",
+      "label": "Workflowstage",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "referencePrNumber",
+      "label": "Referenceprnumber",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "approvedBy",
+      "label": "Approvedby",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "approvedDate",
+      "label": "Approveddate",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Vendor",
+      "relationshipName": "vendor_purchaseorders",
+      "fieldName": "vendor",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "vendorId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Currency",
+      "relationshipName": "purchaseorder_currency",
+      "fieldName": "currency",
+      "isOptional": false,
+      "feature": "Purchase Management",
+      "key": "currencyId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "PaymentTerm",
+      "relationshipName": "paymentterm_purchaseorders",
+      "fieldName": "paymentTerm",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "paymentTermId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "ShippingMethod",
+      "relationshipName": "purchaseorder_shippingmethod",
+      "fieldName": "shippingMethod",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "shippingMethodId",
+      "fields": "id"
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Warehouse",
+      "relationshipName": "warehouse_purchaseorders",
+      "fieldName": "shipToWarehouse",
+      "isOptional": true,
+      "feature": "Purchase Management",
+      "key": "shipToWarehouseId",
+      "fields": "id"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseOrderLine",
+      "relationshipName": "purchaseorder_lines",
+      "fieldName": "lines",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "GoodsReceipt",
+      "relationshipName": "purchaseorder_goodsreceipts",
+      "fieldName": "goodsReceipts",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseInvoice",
+      "relationshipName": "purchaseorder_purchaseinvoices",
+      "fieldName": "purchaseInvoices",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProcurementApproval",
+      "relationshipName": "purchaseorder_approvals",
+      "fieldName": "approvals",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "WorkflowStatus",
+      "relationshipName": "purchaseorder_workflowstatuses",
+      "fieldName": "workflowStatuses",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProcurementAttachment",
+      "relationshipName": "purchaseorder_attachments",
+      "fieldName": "attachments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProcurementComment",
+      "relationshipName": "purchaseorder_comments",
+      "fieldName": "comments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "AgreementRelease",
+      "relationshipName": "purchaseorder_agreementreleases",
+      "fieldName": "agreementReleases",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Commitment",
+      "relationshipName": "purchaseorder_commitments",
+      "fieldName": "commitments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "poNumber"
+      ],
+      "description": "poNumber must be unique"
+    }
+  ]
+}

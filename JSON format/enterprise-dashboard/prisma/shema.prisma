@@ -1,0 +1,165 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TrendType {
+  UP
+  DOWN
+  STABLE
+  NEUTRAL
+}
+
+enum ProductCategory {
+  ELECTRONICS
+  CLOTHING
+  GROCERY
+  BOOKS
+}
+
+enum CampaignStatus {
+  ACTIVE
+  ENDED
+}
+
+model Campaign {
+  id          String         @id @default(cuid())
+  name        String
+  description String?
+  startDate   DateTime
+  endDate     DateTime
+  budget      Float
+  status      CampaignStatus // Use the enum for status
+  performance Json // clicks, conversions, and other stats saved here
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+}
+
+model Role {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  description String?
+  permissions Json
+  users       User[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model User {
+  id             String         @id @default(cuid())
+  firstName      String
+  lastName       String
+  email          String         @unique
+  emailVerified  DateTime?
+  avatarUrl      String?
+  password       String?
+  role           Role           @relation(fields: [roleId], references: [id])
+  roleId         String
+  activities     ActivityLog[]
+  notifications  Notification[]
+  lastLogin      DateTime?
+  totalTimeSpent Float          @default(0)
+  status         UserStatus     @default(active)
+  phoneNumber    String?
+  bio            String?
+  timezone       String?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  sales          Sales[]
+}
+
+enum UserStatus {
+  active
+  inactive
+  suspended
+  pending
+}
+
+model ActivityLog {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  action    String
+  details   Json?
+  
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  user      User     @relation(fields: [userId], references: [id])
+  userId    String
+  title     String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+
+
+
+
+model Sales {
+  id            String     @id @default(cuid())
+  product       Product    @relation(fields: [productId], references: [id])
+  productId     String
+  quantity      Int
+  totalAmount   Float
+  saleDate      DateTime   @default(now())
+  profitMargin  Float
+  customerId    String
+  customer      User       @relation(fields: [customerId], references: [id])
+  paymentMethod String // "Credit", "Cash", etc.
+  discount      Float // Discount amount
+  tax           Float // Tax amount
+  status        SaleStatus // "PENDING", "COMPLETED", "REFUNDED"
+
+  @@index([productId, saleDate]) // Optimized query for productId and saleDate
+}
+
+enum SaleStatus {
+  PENDING
+  COMPLETED
+  REFUNDED
+}
+
+model StockMovement {
+  id           String   @id @default(cuid())
+  product      Product  @relation(fields: [productId], references: [id])
+  productId    String
+  quantity     Int
+  movementType String // 'in' or 'out'
+  reason       String?
+  createdAt    DateTime @default(now())
+}
+
+model ProductPerformance {
+  id         String   @id @default(cuid())
+  product    Product  @relation(fields: [productId], references: [id])
+  productId  String   @unique
+  totalSales Int
+  rating     Float
+  trend      String // 'up', 'down', 'stable'
+  createdAt  DateTime @default(now())
+}
+
+model Product {
+  id             String              @id @default(cuid())
+  name           String
+  description    String?
+  price          Float
+  stock          Int
+  category       ProductCategory
+  image          String?
+  sales          Sales[]
+  performance    ProductPerformance?
+  stockMovements StockMovement[]
+  trend          TrendType           @default(NEUTRAL)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+  deletedAt      DateTime?
+}
+

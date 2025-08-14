@@ -1,0 +1,205 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  admin 
+  manager
+  employee
+}
+
+enum EmployeeStatus {
+  Active
+  On_Leave
+  Terminated
+  Probation
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum TrainingStatus {
+  COMPLETED
+  IN_PROGRESS
+}
+
+enum FeedbackType {
+  POSITIVE
+  CONSTRUCTIVE
+}
+
+enum AttendanceStatus {
+  Present
+  Absent
+  Late
+  HalfDay
+}
+
+model Employee {
+  id                 String               @id @default(uuid())
+  firstName          String
+  lastName           String
+  email              String               @unique
+  password           String                     
+  status             EmployeeStatus       @default(Active)
+  position           String?
+  hireDate           DateTime?
+  departmentId       String?
+  department         Department?          @relation(fields: [departmentId], references: [id])
+  avatarUrl          String               @default("")
+  phone              String               @default("")
+  address            String               @default("")
+  role               Role                 @default(employee)  
+  performanceReviews PerformanceReview[]
+  leaveRequests      LeaveRequest[]
+  payroll            Payroll[]
+  training           Training[]
+  leaveBalances      LeaveBalance[]
+  attendances        Attendance[]
+  notifications      Notification[]
+  feedbacks          Feedback[]
+  exitProcesses      ExitProcess[]
+  logs               Log[]
+
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
+  deletedAt          DateTime?
+}
+
+model Department {
+  id         String     @id @default(uuid())
+  name       String
+  employees  Employee[]
+
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  deletedAt  DateTime?
+}
+
+model PerformanceReview {
+  id         String     @id @default(uuid())
+  employeeId String
+  employee   Employee   @relation(fields: [employeeId], references: [id])
+  reviewDate DateTime
+  reviewer   String
+  rating     Int
+  comments   String?
+
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  deletedAt  DateTime?
+}
+
+model LeaveRequest {
+  id         String       @id @default(uuid())
+  employeeId String
+  employee   Employee     @relation(fields: [employeeId], references: [id])
+  startDate  DateTime
+  endDate    DateTime
+  leaveType  String
+  status     LeaveStatus
+
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+  deletedAt  DateTime?
+}
+
+model Log {
+  id         String     @id @default(uuid())
+  employeeId String
+  employee   Employee   @relation(fields: [employeeId], references: [id])
+  logDate    DateTime
+  logType    String
+  description String?
+
+ 
+}
+
+model Payroll {
+  id          String   @id @default(uuid())
+  employeeId  String
+  employee    Employee @relation(fields: [employeeId], references: [id])
+  salary     Decimal   @db.Decimal(10, 2)
+  bonus      Decimal?  @db.Decimal(10, 2)
+  deductions Decimal?  @db.Decimal(10, 2)
+  payDate     DateTime 
+ 
+}
+
+model Training {
+  id           String         @id @default(uuid())
+  employeeId   String
+  employee     Employee       @relation(fields: [employeeId], references: [id])
+  trainingName String
+  trainer      String
+  trainingDate DateTime
+  status       TrainingStatus
+
+  
+}
+
+
+
+model Attendance {
+  id           String     @id @default(uuid())
+  employeeId   String
+  employee     Employee   @relation(fields: [employeeId], references: [id])
+  date         DateTime
+  status       AttendanceStatus
+  checkInTime  DateTime?
+  checkOutTime DateTime?
+
+  workHours    Float?     
+  notes        String?    
+
+}
+model LeaveBalance {
+  id         String     @id @default(uuid())
+  employeeId String
+  employee   Employee   @relation(fields: [employeeId], references: [id])
+  leaveType  String
+  balance    Float
+
+  
+}
+
+
+model Notification {
+  id           String    @id @default(uuid())
+  employeeId   String
+  employee     Employee  @relation(fields: [employeeId], references: [id])
+  message      String
+  status       String
+
+  
+}
+
+model Feedback {
+  id           String       @id @default(uuid())
+  employeeId   String
+  employee     Employee     @relation(fields: [employeeId], references: [id])
+  feedbackDate DateTime
+  feedbackType FeedbackType
+  comments     String?
+
+ 
+}
+
+model ExitProcess {
+  id            String    @id @default(uuid())
+  employeeId    String
+  employee      Employee  @relation(fields: [employeeId], references: [id])
+  exitDate      DateTime
+  reason        String
+  exitInterview Boolean
+
+ 
+}

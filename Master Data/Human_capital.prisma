@@ -1,0 +1,51 @@
+enum Status {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+}
+
+model Employee {
+  id             Int        @id @default(autoincrement())
+  employeeNumber String     @unique
+  firstName      String
+  lastName       String
+  positionId     Int?
+  departmentId   Int?
+  status         Status
+
+  position       Position?   @relation(fields: [positionId], references: [id])
+  department     Department? @relation(fields: [departmentId], references: [id])
+
+  // If you wanna track departments where employee manages
+  managesDepartment Department? @relation("ManagerDept", fields: [id], references: [managerId])
+}
+
+model Position {
+  id           Int       @id @default(autoincrement())
+  positionCode String    @unique
+  title        String
+  jobId        Int?
+  status       Status
+
+  job          Job?      @relation(fields: [jobId], references: [id])
+  employees    Employee[]
+}
+
+model Job {
+  id          Int       @id @default(autoincrement())
+  jobCode     String    @unique
+  description String
+  status      Status
+
+  positions   Position[]
+}
+
+model Department {
+  id         Int        @id @default(autoincrement())
+  name       String
+  managerId  Int?       // Employee who manages this dept
+  status     Status
+
+  manager    Employee?  @relation("ManagerDept", fields: [managerId], references: [id])
+  employees  Employee[]
+}

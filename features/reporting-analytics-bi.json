@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "reporting-analytics-bi/domains.json",
+  "dashboardFilePath": "reporting-analytics-bi/dashboard.json",
+  "pagesFilePath": "reporting-analytics-bi/pages.json",
+  "workflowsFilePath": "reporting-analytics-bi/workflows.json"
+}

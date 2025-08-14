@@ -1,0 +1,46 @@
+{
+  "domain": "User",
+  "description": "User management and activity tracking",
+  "queries": [
+    {
+      "title": "User Status Count",
+      "sql": "SELECT status, COUNT(*) as count FROM users GROUP BY status",
+      "dto": {
+        "name": "UserStatusDTO",
+        "fields": [
+          { "name": "status", "type": "string" },
+          { "name": "count", "type": "number" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/api/users/status",
+      "roles": ["admin", "manager"],
+      "refreshRate": "1h",
+      "visualizations": {
+        "recommendedCharts": ["barChart"],
+        "functionalSuggestions": ["filterByStatus"]
+      }
+    },
+    {
+      "title": "User Activity",
+      "sql": "SELECT user_id, COUNT(*) as activity_count FROM user_activity GROUP BY user_id",
+      "dto": {
+        "name": "UserActivityDTO",
+        "fields": [
+          { "name": "user_id", "type": "string" },
+          { "name": "activity_count", "type": "number" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/api/users/activity",
+      "roles": ["admin", "manager"],
+      "refreshRate": "1d",
+      "visualizations": {
+        "recommendedCharts": ["lineChart"],
+        "functionalSuggestions": ["sortByActivity"]
+      }
+    }
+  ]
+}

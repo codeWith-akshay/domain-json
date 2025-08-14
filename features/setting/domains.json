@@ -1,0 +1,181 @@
+[
+  {
+    "name": "EmailConfig",
+    "label": "Email Configuration",
+    "description": "Email Configuration domain",
+    "type": "entity",
+    "uniqueFields": ["emailAddress"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the email configuration",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "emailAddress",
+        "label": "Email Address",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Email address for the configuration",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Email Address is required."
+          },
+          {
+            "rule": "email",
+            "errorMessage": "Email Address must be a valid email address."
+          }
+        ]
+      },
+      {
+        "name": "smtpServer",
+        "label": "SMTP Server",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "SMTP server address",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "SMTP Server is required."
+          }
+        ]
+      },
+      {
+        "name": "port",
+        "label": "Port",
+        "type": "number",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Port number for the SMTP server",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Port is required."
+          }
+        ]
+      },
+      {
+        "name": "username",
+        "label": "Username",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Username for the SMTP server",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Username is required."
+          }
+        ]
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "type": "string",
+        "componentType": "PasswordField",
+        "isOptional": false,
+        "description": "Password for the SMTP server",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Password is required."
+          }
+        ]
+      },
+      {
+        "name": "useSSL",
+        "label": "Use SSL",
+        "type": "boolean",
+        "componentType": "Checkbox",
+        "isOptional": true,
+        "description": "Whether to use SSL for the SMTP server",
+        "isVisible": true
+      },
+      {
+        "name": "userId",
+        "label": "user Id",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "User id",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "user Id is required."
+          }
+        ]
+      },
+      {
+        "name": "hostProvider",
+        "label": "Host Provider",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "host Provider",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "hostProvider is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Status of the email configuration",
+        "isVisible": true,
+        "defaultValue": "ACTIVE",
+        "validations": [
+          {
+            "rule": "enum",
+            "errorMessage": "Status must be one of 'active', 'inactive'",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["emailAddress"],
+        "description": "Email Address must be unique"
+      }
+    ],
+    "actions": [{ "fields": ["userId"], "operation": "And" }]
+  }
+]

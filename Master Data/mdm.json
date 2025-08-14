@@ -1,0 +1,525 @@
+[
+  
+  {
+    "name": "MdmEntity",
+    "label": "MDM Entity",
+    "description": "Master Data Management entity definitions",
+    "type": "entity",
+    "uniqueFields": ["entityName"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the MDM entity",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "entityName",
+        "label": "Entity Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the MDM entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Entity name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the MDM entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the MDM entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "MdmAttribute",
+        "relationshipName": "mdmEntity_attributes",
+        "fieldName": "mdmAttributes",
+        "key": "entityId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "mdm"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "MdmWorkflow",
+        "relationshipName": "mdmEntity_workflows",
+        "fieldName": "mdmWorkflows",
+        "key": "entityId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "mdm"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DynamicForm",
+        "relationshipName": "mdmEntity_dynamicForms",
+        "fieldName": "dynamicForms",
+        "key": "entityId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "mdm"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["entityName"],
+        "description": "Entity name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "MdmAttribute",
+    "label": "MDM Attribute",
+    "description": "Attributes for MDM entities",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the MDM attribute",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "attributeName",
+        "label": "Attribute Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the attribute",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attribute name is required."
+          }
+        ]
+      },
+      {
+        "name": "dataType",
+        "label": "Data Type",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Data type of the attribute",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Data type is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the MDM attribute",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "MdmEntity",
+        "relationshipName": "mdmEntity_attributes",
+        "fieldName": "entity",
+        "key": "entityId",
+        "fields": "id",
+        "labelFields": ["entityName"],
+        "isOptional": false,
+        "feature": "mdm"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DynamicForm",
+        "relationshipName": "mdmAttribute_dynamicForms",
+        "fieldName": "dynamicForms",
+        "key": "attributeId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "mdm"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Integration",
+        "relationshipName": "mdmAttribute_integrations",
+        "fieldName": "integrations",
+        "key": "attributeId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "mdm"
+      }
+    ]
+  },
+  {
+    "name": "MdmWorkflow",
+    "label": "MDM Workflow",
+    "description": "Workflows for MDM entities",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the MDM workflow",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the workflow",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the workflow",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the MDM workflow",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "MdmEntity",
+        "relationshipName": "mdmEntity_workflows",
+        "fieldName": "entity",
+        "key": "entityId",
+        "fields": "id",
+        "labelFields": ["entityName"],
+        "isOptional": false,
+        "feature": "mdm"
+      }
+    ]
+  },
+  {
+    "name": "DynamicForm",
+    "label": "Dynamic Form",
+    "description": "Dynamic forms for MDM entities and attributes",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the dynamic form",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "formName",
+        "label": "Form Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the dynamic form",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Form name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the dynamic form",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "MdmEntity",
+        "relationshipName": "mdmEntity_dynamicForms",
+        "fieldName": "entity",
+        "key": "entityId",
+        "fields": "id",
+        "labelFields": ["entityName"],
+        "isOptional": true,
+        "feature": "mdm"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "MdmAttribute",
+        "relationshipName": "mdmAttribute_dynamicForms",
+        "fieldName": "attribute",
+        "key": "attributeId",
+        "fields": "id",
+        "labelFields": ["attributeName"],
+        "isOptional": true,
+        "feature": "mdm"
+      }
+    ]
+  },
+  {
+    "name": "Integration",
+    "label": "Integration",
+    "description": "Integrations for MDM attributes",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the integration",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "integrationKey",
+        "label": "Integration Key",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Key for the integration",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Integration key is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the integration",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "MdmAttribute",
+        "relationshipName": "mdmAttribute_integrations",
+        "fieldName": "attribute",
+        "key": "attributeId",
+        "fields": "id",
+        "labelFields": ["attributeName"],
+        "isOptional": false,
+        "feature": "mdm"
+      }
+    ]
+  }
+]

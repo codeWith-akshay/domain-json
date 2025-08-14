@@ -1,0 +1,131 @@
+[
+  {
+    "name": "Campaign",
+    "label": "Campaign",
+    "description": "Campaign domain",
+    "type": "entity",
+    "uniqueFields": [
+      "name",
+      "code"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the campaign",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the campaign",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "code",
+        "label": "Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Code of the campaign",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Code is required."
+          }
+        ]
+      },
+      {
+        "name": "budget",
+        "label": "Budget",
+        "type": "number",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Budget of the campaign",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Budget is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Description of the campaign",
+        "isVisible": true
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Category of the campaign",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": true,
+        "description": "Status of the campaign",
+        "defaultValue": "ACTIVE",
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Status must be either Active or Inactive."
+          }
+        ],
+        "isVisible": true
+      }
+    ],
+    "relationships": [],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "name",
+          "code"
+        ],
+        "description": "Combination of name and code must be unique"
+      }
+    ]
+  }
+]

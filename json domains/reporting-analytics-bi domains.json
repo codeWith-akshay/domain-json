@@ -1,0 +1,515 @@
+[
+  {
+    "name": "ReportDefinition",
+    "label": "Report Definition",
+    "description": "Definitions and templates for reports",
+    "type": "entity",
+    "uniqueFields": [
+      "name"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the report definition",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the report",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Description of the report",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the report definition",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ReportSchedule",
+        "relationshipName": "reportDefinition_reportSchedule",
+        "fieldName": "reportSchedules",
+        "key": "report_definition_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "reporting-analytics-bi"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "name"
+        ],
+        "description": "Report name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Dashboard",
+    "label": "Dashboard",
+    "description": "Visual analytics dashboards",
+    "type": "entity",
+    "uniqueFields": [
+      "name"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the dashboard",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the dashboard",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "layout",
+        "label": "Layout",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "JSON layout definition of the dashboard",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the dashboard",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "name"
+        ],
+        "description": "Dashboard name must be unique"
+      }
+    ],
+    "relationships": []
+  },
+  {
+    "name": "DataSource",
+    "label": "Data Source",
+    "description": "Sources of data for reports and analytics",
+    "type": "entity",
+    "uniqueFields": [
+      "name"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the data source",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the data source",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "type",
+        "label": "Type",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Type of data source",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Type is required."
+          },
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Database",
+                "value": "Database"
+              },
+              {
+                "label": "API",
+                "value": "API"
+              },
+              {
+                "label": "File",
+                "value": "File"
+              },
+              {
+                "label": "Service",
+                "value": "Service"
+              }
+            ],
+            "errorMessage": "Please select a valid data source type."
+          }
+        ]
+      },
+      {
+        "name": "connection_string",
+        "label": "Connection String",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Connection details for the data source",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the data source",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "name"
+        ],
+        "description": "Data source name must be unique"
+      }
+    ],
+    "relationships": []
+  },
+  {
+    "name": "KPI",
+    "label": "KPI",
+    "description": "Key Performance Indicators for business analytics",
+    "type": "entity",
+    "uniqueFields": [
+      "name"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the KPI",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the KPI",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Description of the KPI",
+        "isVisible": true
+      },
+      {
+        "name": "target_value",
+        "label": "Target Value",
+        "type": "decimal",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "Target value for the KPI",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the KPI",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "name"
+        ],
+        "description": "KPI name must be unique"
+      }
+    ],
+    "relationships": []
+  },
+  {
+    "name": "ReportSchedule",
+    "label": "Report Schedule",
+    "description": "Schedules for automated report generation",
+    "type": "entity",
+    "uniqueFields": [
+      "report_definition_id",
+      "schedule"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the report schedule",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "schedule",
+        "label": "Schedule",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Cron expression or schedule definition",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Schedule is required."
+          }
+        ]
+      },
+      {
+        "name": "next_run",
+        "label": "Next Run",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "Next scheduled run date/time",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the schedule",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Paused",
+                "value": "Paused"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ReportDefinition",
+        "relationshipName": "reportDefinition_reportSchedule",
+        "fieldName": "reportDefinition",
+        "key": "report_definition_id",
+        "fields": "id",
+        "labelFields": [
+          "name"
+        ],
+        "isOptional": false,
+        "feature": "reporting-analytics-bi"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "report_definition_id",
+          "schedule"
+        ],
+        "description": "Each schedule must be unique per report definition"
+      }
+    ]
+  }
+]

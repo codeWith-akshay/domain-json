@@ -1,0 +1,158 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  SALES_REP
+  SUPPORT_AGENT
+}
+
+enum LeadSource {
+  WEBSITE
+  REFERRAL
+  SOCIAL_MEDIA
+  EMAIL
+  PHONE
+  OTHER
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  QUALIFIED
+  PROPOSAL_SENT
+  NEGOTIATION
+  WON
+  LOST
+}
+
+enum LeadPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum DealStage {
+  QUALIFICATION
+  MEETING_SCHEDULED
+  PROPOSAL_SENT
+  NEGOTIATION
+  CLOSED_WON
+  CLOSED_LOST
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_ON_CUSTOMER
+  RESOLVED
+  CLOSED
+}
+
+model User {
+  id        String          @id @default(cuid())
+  name      String
+  email     String          @unique
+  password  String
+  role      UserRole        @default(SALES_REP)
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  deals     Deal[]
+  leads     Lead[]
+  tickets   SupportTicket[]
+}
+
+model Customer {
+  id        String          @id @default(cuid())
+  name      String
+  email     String          @unique
+  phone     String?
+  company   String?
+  notes     String?
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  deals     Deal[]
+  leads     Lead[]
+  tickets   SupportTicket[]
+  tags      Tag[]           @relation("CustomerToTag")
+}
+
+model Lead {
+  id           String       @id @default(cuid())
+  name         String
+  email        String
+  phone        String?
+  company      String?
+  source       LeadSource   @default(WEBSITE)
+  status       LeadStatus   @default(NEW)
+  priority     LeadPriority @default(MEDIUM)
+  notes        String?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  assignedToId String?
+  customerId   String?
+  deals        Deal[]
+  assignedTo   User?        @relation(fields: [assignedToId], references: [id])
+  customer     Customer?    @relation(fields: [customerId], references: [id])
+  tags         Tag[]        @relation("LeadToTag")
+}
+
+model Deal {
+  id            String    @id @default(cuid())
+  name          String
+  amount        Float
+  stage         DealStage @default(QUALIFICATION)
+  expectedClose DateTime?
+  notes         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  assignedToId  String?
+  customerId    String?
+  leadId        String?
+  assignedTo    User?     @relation(fields: [assignedToId], references: [id])
+  customer      Customer? @relation(fields: [customerId], references: [id])
+  lead          Lead?     @relation(fields: [leadId], references: [id])
+  tags          Tag[]     @relation("DealToTag")
+}
+
+model SupportTicket {
+  id           String         @id @default(cuid())
+  subject      String
+  description  String
+  priority     TicketPriority @default(MEDIUM)
+  status       TicketStatus   @default(OPEN)
+  notes        String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  assignedToId String?
+  customerId   String?
+  assignedTo   User?          @relation(fields: [assignedToId], references: [id])
+  customer     Customer?      @relation(fields: [customerId], references: [id])
+  tags         Tag[]          @relation("SupportTicketToTag")
+}
+
+model Tag {
+  id        String          @id @default(cuid())
+  name      String          @unique
+  color     String          @default("#000000")
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+  customers Customer[]      @relation("CustomerToTag")
+  deals     Deal[]          @relation("DealToTag")
+  leads     Lead[]          @relation("LeadToTag")
+  tickets   SupportTicket[] @relation("SupportTicketToTag")
+}

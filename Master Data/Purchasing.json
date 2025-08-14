@@ -1,0 +1,1192 @@
+
+[
+  {
+    "name": "Supplier",
+    "label": "Supplier",
+    "description": "Supplier information and details",
+    "type": "entity",
+    "uniqueFields": ["supplierNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the supplier",
+        "isVisible": false
+      },
+      {
+        "name": "supplierNumber",
+        "label": "Supplier Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique supplier number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Supplier number is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Supplier name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the supplier",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "VendorGroup",
+        "relationshipName": "supplier_vendor_group",
+        "fieldName": "vendorGroup",
+        "key": "vendorGroupId",
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplierSite",
+        "relationshipName": "supplier_sites",
+        "fieldName": "sites",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplierPerson",
+        "relationshipName": "supplier_contacts",
+        "fieldName": "contacts",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplierBankAccount",
+        "relationshipName": "supplier_bank_accounts",
+        "fieldName": "bankAccounts",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchInfoRecord",
+        "relationshipName": "supplier_info_records",
+        "fieldName": "infoRecords",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "QuotaArrangement",
+        "relationshipName": "supplier_quotas",
+        "fieldName": "quotas",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SourceList",
+        "relationshipName": "supplier_sources",
+        "fieldName": "sources",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["supplierNumber"],
+        "description": "Supplier number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "SupplierSite",
+    "label": "Supplier Site",
+    "description": "Supplier site information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the supplier site",
+        "isVisible": false
+      },
+      {
+        "name": "siteCode",
+        "label": "Site Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Site code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Site code is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the supplier site",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Supplier",
+        "relationshipName": "supplier_sites",
+        "fieldName": "supplier",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Address",
+        "relationshipName": "site_address",
+        "fieldName": "address",
+        "key": "addressId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ]
+  },
+  {
+    "name": "SupplierPerson",
+    "label": "Supplier Person",
+    "description": "Supplier contact person information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the supplier person",
+        "isVisible": false
+      },
+      {
+        "name": "firstName",
+        "label": "First Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "First name of the contact person",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "First name is required."
+          }
+        ]
+      },
+      {
+        "name": "lastName",
+        "label": "Last Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Last name of the contact person",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Last name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the supplier person",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Supplier",
+        "relationshipName": "supplier_contacts",
+        "fieldName": "supplier",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ]
+  },
+  {
+    "name": "SupplierBankAccount",
+    "label": "Supplier Bank Account",
+    "description": "Supplier bank account information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the supplier bank account",
+        "isVisible": false
+      },
+      {
+        "name": "accountNumber",
+        "label": "Account Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Bank account number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Account number is required."
+          }
+        ]
+      },
+      {
+        "name": "bankName",
+        "label": "Bank Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the bank",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Bank name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the supplier bank account",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Supplier",
+        "relationshipName": "supplier_bank_accounts",
+        "fieldName": "supplier",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ]
+  },
+  {
+    "name": "VendorGroup",
+    "label": "Vendor Group",
+    "description": "Vendor group information",
+    "type": "entity",
+    "uniqueFields": ["groupName"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the vendor group",
+        "isVisible": false
+      },
+      {
+        "name": "groupName",
+        "label": "Group Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the vendor group",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Group name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the vendor group",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the vendor group",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Supplier",
+        "relationshipName": "supplier_vendor_group",
+        "fieldName": "suppliers",
+        "key": "vendorGroupId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["groupName"],
+        "description": "Group name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "PurchasingOrg",
+    "label": "Purchasing Organization",
+    "description": "Purchasing organization information",
+    "type": "entity",
+    "uniqueFields": ["orgCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the purchasing organization",
+        "isVisible": false
+      },
+      {
+        "name": "orgCode",
+        "label": "Organization Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique organization code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Organization code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the purchasing organization",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the purchasing organization",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["orgCode"],
+        "description": "Organization code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "PurchInfoRecord",
+    "label": "Purchase Info Record",
+    "description": "Purchase information record",
+    "type": "entity",
+    "uniqueFields": ["materialId", "supplierId"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the purchase info record",
+        "isVisible": false
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the purchase info record",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Supplier",
+        "relationshipName": "supplier_info_records",
+        "fieldName": "supplier",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Material",
+        "relationshipName": "material_info_records",
+        "fieldName": "material",
+        "key": "materialId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["materialId", "supplierId"],
+        "description": "Material and supplier combination must be unique"
+      }
+    ]
+  },
+  {
+    "name": "ReleaseStrategy",
+    "label": "Release Strategy",
+    "description": "Release strategy information",
+    "type": "entity",
+    "uniqueFields": ["strategyCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the release strategy",
+        "isVisible": false
+      },
+      {
+        "name": "strategyCode",
+        "label": "Strategy Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique strategy code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Strategy code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the release strategy",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the release strategy",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["strategyCode"],
+        "description": "Strategy code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "QuotaArrangement",
+    "label": "Quota Arrangement",
+    "description": "Quota arrangement information",
+    "type": "entity",
+    "uniqueFields": ["materialId", "supplierId"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the quota arrangement",
+        "isVisible": false
+      },
+      {
+        "name": "quota",
+        "label": "Quota",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Quota value",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quota is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the quota arrangement",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Supplier",
+        "relationshipName": "supplier_quotas",
+        "fieldName": "supplier",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Material",
+        "relationshipName": "material_quotas",
+        "fieldName": "material",
+        "key": "materialId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["materialId", "supplierId"],
+        "description": "Material and supplier combination must be unique"
+      }
+    ]
+  },
+  {
+    "name": "SourceList",
+    "label": "Source List",
+    "description": "Source list information",
+    "type": "entity",
+    "uniqueFields": ["materialId", "supplierId"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the source list",
+        "isVisible": false
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the source list",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Supplier",
+        "relationshipName": "supplier_sources",
+        "fieldName": "supplier",
+        "key": "supplierId",
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Material",
+        "relationshipName": "material_sources",
+        "fieldName": "material",
+        "key": "materialId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["materialId", "supplierId"],
+        "description": "Material and supplier combination must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Material",
+    "label": "Material",
+    "description": "Material information",
+    "type": "entity",
+    "uniqueFields": ["materialCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the material",
+        "isVisible": false
+      },
+      {
+        "name": "materialCode",
+        "label": "Material Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique material code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Material code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the material",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the material",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchInfoRecord",
+        "relationshipName": "material_info_records",
+        "fieldName": "infoRecords",
+        "key": "materialId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "QuotaArrangement",
+        "relationshipName": "material_quotas",
+        "fieldName": "quotas",
+        "key": "materialId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SourceList",
+        "relationshipName": "material_sources",
+        "fieldName": "sources",
+        "key": "materialId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["materialCode"],
+        "description": "Material code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Address",
+    "label": "Address",
+    "description": "Address information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the address",
+        "isVisible": false
+      },
+      {
+        "name": "street",
+        "label": "Street",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Street address",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Street is required."
+          }
+        ]
+      },
+      {
+        "name": "city",
+        "label": "City",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "City name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "City is required."
+          }
+        ]
+      },
+      {
+        "name": "state",
+        "label": "State",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "State or province",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "State is required."
+          }
+        ]
+      },
+      {
+        "name": "postalCode",
+        "label": "Postal Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Postal or ZIP code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Postal code is required."
+          }
+        ]
+      },
+      {
+        "name": "country",
+        "label": "Country",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Country name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Country is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the address",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplierSite",
+        "relationshipName": "site_address",
+        "fieldName": "supplierSites",
+        "key": "addressId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ]
+  }
+]

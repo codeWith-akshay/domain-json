@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "procurement-sourcing/domains.json",
+  "dashboardFilePath": "procurement-sourcing/dashboard.json",
+  "pagesFilePath": "procurement-sourcing/pages.json",
+  "workflowsFilePath": "procurement-sourcing/workflows.json"
+}

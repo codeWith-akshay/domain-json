@@ -1,0 +1,950 @@
+[
+  {
+    "name": "Material",
+    "label": "Material",
+    "description": "Material information and details",
+    "type": "entity",
+    "uniqueFields": ["materialNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the material",
+        "isVisible": false
+      },
+      {
+        "name": "materialNumber",
+        "label": "Material Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique material number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Material number is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Material description",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the material",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "MaterialGroup",
+        "relationshipName": "material_group",
+        "fieldName": "group",
+        "key": "groupId",
+        "fields": "id",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "LotMaster",
+        "relationshipName": "material_lots",
+        "fieldName": "lots",
+        "key": "materialId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["materialNumber"],
+        "description": "Material number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "MaterialGroup",
+    "label": "Material Group",
+    "description": "Material group information",
+    "type": "entity",
+    "uniqueFields": ["groupName"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the material group",
+        "isVisible": false
+      },
+      {
+        "name": "groupName",
+        "label": "Group Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the material group",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Group name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the material group",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Material",
+        "relationshipName": "material_group",
+        "fieldName": "materials",
+        "key": "groupId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["groupName"],
+        "description": "Group name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "UnitOfMeasure",
+    "label": "Unit of Measure",
+    "description": "Unit of measure information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the unit of measure",
+        "isVisible": false
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the unit of measure",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "abbreviation",
+        "label": "Abbreviation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Abbreviation of the unit of measure",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Abbreviation is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the unit of measure",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Plant",
+    "label": "Plant",
+    "description": "Plant information",
+    "type": "entity",
+    "uniqueFields": ["plantCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the plant",
+        "isVisible": false
+      },
+      {
+        "name": "plantCode",
+        "label": "Plant Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique plant code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Plant code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the plant",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the plant",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StorageLocation",
+        "relationshipName": "plant_storage_locations",
+        "fieldName": "storageLocations",
+        "key": "plantId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["plantCode"],
+        "description": "Plant code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "StorageLocation",
+    "label": "Storage Location",
+    "description": "Storage location information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the storage location",
+        "isVisible": false
+      },
+      {
+        "name": "locationCode",
+        "label": "Location Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Location code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Location code is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the storage location",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Plant",
+        "relationshipName": "plant_storage_locations",
+        "fieldName": "plant",
+        "key": "plantId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ]
+  },
+  {
+    "name": "Warehouse",
+    "label": "Warehouse",
+    "description": "Warehouse information",
+    "type": "entity",
+    "uniqueFields": ["warehouseCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the warehouse",
+        "isVisible": false
+      },
+      {
+        "name": "warehouseCode",
+        "label": "Warehouse Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique warehouse code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Warehouse code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the warehouse",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the warehouse",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "WarehouseBin",
+        "relationshipName": "warehouse_bins",
+        "fieldName": "bins",
+        "key": "warehouseId",
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["warehouseCode"],
+        "description": "Warehouse code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "WarehouseBin",
+    "label": "Warehouse Bin",
+    "description": "Warehouse bin information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the warehouse bin",
+        "isVisible": false
+      },
+      {
+        "name": "binCode",
+        "label": "Bin Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Bin code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Bin code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the warehouse bin",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the warehouse bin",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Warehouse",
+        "relationshipName": "warehouse_bins",
+        "fieldName": "warehouse",
+        "key": "warehouseId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ]
+  },
+  {
+    "name": "LotMaster",
+    "label": "Lot Master",
+    "description": "Lot master information",
+    "type": "entity",
+    "uniqueFields": ["lotNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the lot",
+        "isVisible": false
+      },
+      {
+        "name": "lotNumber",
+        "label": "Lot Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique lot number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lot number is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the lot",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Material",
+        "relationshipName": "material_lots",
+        "fieldName": "material",
+        "key": "materialId",
+        "fields": "id",
+        "isOptional": false
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["lotNumber"],
+        "description": "Lot number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "SerialProfile",
+    "label": "Serial Profile",
+    "description": "Serial profile information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the serial profile",
+        "isVisible": false
+      },
+      {
+        "name": "profileName",
+        "label": "Profile Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the serial profile",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Profile name is required."
+          }
+        ]
+      },
+      {
+        "name": "format",
+        "label": "Format",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Format of the serial profile",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Format is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the serial profile",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "InventoryAdjustReason",
+    "label": "Inventory Adjustment Reason",
+    "description": "Inventory adjustment reason information",
+    "type": "entity",
+    "uniqueFields": ["reasonCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the inventory adjustment reason",
+        "isVisible": false
+      },
+      {
+        "name": "reasonCode",
+        "label": "Reason Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reason code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reason code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the inventory adjustment reason",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the inventory adjustment reason",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["reasonCode"],
+        "description": "Reason code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "StockReconciliation",
+    "label": "Stock Reconciliation",
+    "description": "Stock reconciliation information",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "integer",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the stock reconciliation",
+        "isVisible": false
+      },
+      {
+        "name": "reconciliationDate",
+        "label": "Reconciliation Date",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Date of reconciliation",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reconciliation date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the stock reconciliation",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ]
+  }
+]

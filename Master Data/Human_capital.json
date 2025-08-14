@@ -1,0 +1,460 @@
+[
+  {
+    "name": "Employee",
+    "label": "Employee",
+    "description": "Employee information and management",
+    "type": "entity",
+    "uniqueFields": ["employeeNumber"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the employee",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "employeeNumber",
+        "label": "Employee Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique employee number",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Employee number is required."
+          }
+        ]
+      },
+      {
+        "name": "firstName",
+        "label": "First Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Employee's first name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "First name is required."
+          }
+        ]
+      },
+      {
+        "name": "lastName",
+        "label": "Last Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Employee's last name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Last name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the employee",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Position",
+        "relationshipName": "employee_position",
+        "fieldName": "position",
+        "key": "positionId",
+        "fields": "id",
+        "labelFields": ["title"],
+        "isOptional": true,
+        "feature": "hr"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "employee_department",
+        "fieldName": "department",
+        "key": "departmentId",
+        "fields": "id",
+        "labelFields": ["name"],
+        "isOptional": true,
+        "feature": "hr"
+      },
+      {
+        "type": "one-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "manager_department",
+        "fieldName": "managesDepartment",
+        "key": "id",
+        "fields": "managerId",
+        "labelFields": ["name"],
+        "isOptional": true,
+        "feature": "hr"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["employeeNumber"],
+        "description": "Employee number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Position",
+    "label": "Position",
+    "description": "Job positions within the organization",
+    "type": "entity",
+    "uniqueFields": ["positionCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the position",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "positionCode",
+        "label": "Position Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique position code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Position code is required."
+          }
+        ]
+      },
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Position title",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the position",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Job",
+        "relationshipName": "position_job",
+        "fieldName": "job",
+        "key": "jobId",
+        "fields": "id",
+        "labelFields": ["jobCode"],
+        "isOptional": true,
+        "feature": "hr"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Employee",
+        "relationshipName": "employee_position",
+        "fieldName": "employees",
+        "key": "positionId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "hr"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["positionCode"],
+        "description": "Position code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Job",
+    "label": "Job",
+    "description": "Job definitions and descriptions",
+    "type": "entity",
+    "uniqueFields": ["jobCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the job",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "jobCode",
+        "label": "Job Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique job code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Job code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Job description",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the job",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Position",
+        "relationshipName": "position_job",
+        "fieldName": "positions",
+        "key": "jobId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "hr"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["jobCode"],
+        "description": "Job code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Department",
+    "label": "Department",
+    "description": "Organizational departments",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the department",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Department name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the department",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "manager_department",
+        "fieldName": "manager",
+        "key": "managerId",
+        "fields": "id",
+        "labelFields": ["firstName", "lastName"],
+        "isOptional": true,
+        "feature": "hr"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Employee",
+        "relationshipName": "employee_department",
+        "fieldName": "employees",
+        "key": "departmentId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "hr"
+      }
+    ]
+  }
+]

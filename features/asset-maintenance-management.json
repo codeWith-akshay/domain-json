@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "asset-maintenance-management/domains.json",
+  "dashboardFilePath": "asset-maintenance-management/dashboard.json",
+  "pagesFilePath": "asset-maintenance-management/pages.json",
+  "workflowsFilePath": "asset-maintenance-management/workflows.json"
+}

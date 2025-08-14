@@ -1,0 +1,787 @@
+[
+  {
+    "name": "LeadSource",
+    "label": "Lead Source",
+    "description": "Sources of potential leads",
+    "type": "entity",
+    "uniqueFields": ["sourceName"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the lead source",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "sourceName",
+        "label": "Source Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the lead source",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Source name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the lead source",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the lead source",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Lead",
+        "relationshipName": "leadSource_leads",
+        "fieldName": "leads",
+        "key": "leadSourceId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "crm"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["sourceName"],
+        "description": "Source name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Campaign",
+    "label": "Campaign",
+    "description": "Marketing and sales campaigns",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the campaign",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "campaignName",
+        "label": "Campaign Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the campaign",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Campaign name is required."
+          }
+        ]
+      },
+      {
+        "name": "startDate",
+        "label": "Start Date",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "Campaign start date",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Start date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the campaign",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Lead",
+        "relationshipName": "campaign_leads",
+        "fieldName": "leads",
+        "key": "campaignId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "crm"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Opportunity",
+        "relationshipName": "campaign_opportunities",
+        "fieldName": "opportunities",
+        "key": "campaignId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "crm"
+      }
+    ]
+  },
+  {
+    "name": "Contact",
+    "label": "Contact",
+    "description": "Customer and client contacts",
+    "type": "entity",
+    "uniqueFields": ["email"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the contact",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "firstName",
+        "label": "First Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Contact's first name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "First name is required."
+          }
+        ]
+      },
+      {
+        "name": "lastName",
+        "label": "Last Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Contact's last name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Last name is required."
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Contact's email address",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Email is required."
+          },
+          {
+            "rule": "email",
+            "errorMessage": "Must be a valid email address."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the contact",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Opportunity",
+        "relationshipName": "contact_opportunities",
+        "fieldName": "opportunities",
+        "key": "contactId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "crm"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Case",
+        "relationshipName": "contact_cases",
+        "fieldName": "cases",
+        "key": "contactId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "crm"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["email"],
+        "description": "Email address must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Territory",
+    "label": "Territory",
+    "description": "Sales territories",
+    "type": "entity",
+    "uniqueFields": ["territoryCode"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the territory",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "territoryCode",
+        "label": "Territory Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique territory code",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Territory code is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Territory description",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the territory",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Opportunity",
+        "relationshipName": "territory_opportunities",
+        "fieldName": "opportunities",
+        "key": "territoryId",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "crm"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["territoryCode"],
+        "description": "Territory code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "AccountSegment",
+    "label": "Account Segment",
+    "description": "Customer account segments",
+    "type": "entity",
+    "uniqueFields": ["segmentName"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the account segment",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "segmentName",
+        "label": "Segment Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the account segment",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Segment name is required."
+          }
+        ]
+      },
+      {
+        "name": "criteria",
+        "label": "Criteria",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Segment criteria",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Criteria is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the account segment",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["segmentName"],
+        "description": "Segment name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Lead",
+    "label": "Lead",
+    "description": "Sales leads",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the lead",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the lead",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "LeadSource",
+        "relationshipName": "leadSource_leads",
+        "fieldName": "leadSource",
+        "key": "leadSourceId",
+        "fields": "id",
+        "labelFields": ["sourceName"],
+        "isOptional": false,
+        "feature": "crm"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Campaign",
+        "relationshipName": "campaign_leads",
+        "fieldName": "campaign",
+        "key": "campaignId",
+        "fields": "id",
+        "labelFields": ["campaignName"],
+        "isOptional": true,
+        "feature": "crm"
+      }
+    ]
+  },
+  {
+    "name": "Opportunity",
+    "label": "Opportunity",
+    "description": "Sales opportunities",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the opportunity",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the opportunity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Campaign",
+        "relationshipName": "campaign_opportunities",
+        "fieldName": "campaign",
+        "key": "campaignId",
+        "fields": "id",
+        "labelFields": ["campaignName"],
+        "isOptional": false,
+        "feature": "crm"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Contact",
+        "relationshipName": "contact_opportunities",
+        "fieldName": "contact",
+        "key": "contactId",
+        "fields": "id",
+        "labelFields": ["firstName", "lastName"],
+        "isOptional": false,
+        "feature": "crm"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Territory",
+        "relationshipName": "territory_opportunities",
+        "fieldName": "territory",
+        "key": "territoryId",
+        "fields": "id",
+        "labelFields": ["territoryCode"],
+        "isOptional": false,
+        "feature": "crm"
+      }
+    ]
+  },
+  {
+    "name": "Case",
+    "label": "Case",
+    "description": "Customer support cases",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the case",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the case",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              },
+              {
+                "label": "Blocked",
+                "value": "BLOCKED"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Contact",
+        "relationshipName": "contact_cases",
+        "fieldName": "contact",
+        "key": "contactId",
+        "fields": "id",
+        "labelFields": ["firstName", "lastName"],
+        "isOptional": false,
+        "feature": "crm"
+      }
+    ]
+  }
+]

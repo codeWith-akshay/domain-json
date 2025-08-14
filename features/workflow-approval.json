@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "workflow-approval/domains.json",
+  "dashboardFilePath": "workflow-approval/dashboard.json",
+  "pagesFilePath": "workflow-approval/pages.json",
+  "workflowsFilePath": "workflow-approval/workflows.json"
+}

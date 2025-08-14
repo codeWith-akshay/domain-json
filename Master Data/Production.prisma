@@ -1,0 +1,45 @@
+enum Status {
+  ACTIVE
+  INACTIVE
+  BLOCKED
+}
+
+model BillOfMaterials {
+  id          Int      @id @default(autoincrement())
+  bomNumber   String   @unique
+  materialId  Int
+  version     String
+  status      Status
+
+  material    Material @relation(fields: [materialId], references: [id])
+}
+
+model Routing {
+  id           Int      @id @default(autoincrement())
+  routingNumber String   @unique
+  operation    String
+  workCenterId Int
+  status       Status
+
+  workCenter   WorkCenter @relation(fields: [workCenterId], references: [id])
+}
+
+model WorkCenter {
+  id          Int       @id @default(autoincrement())
+  centerCode  String    @unique
+  description String
+  status      Status
+
+  routings    Routing[]
+}
+
+model ProductionVersion {
+  id          Int      @id @default(autoincrement())
+  materialId  Int
+  version     String
+  status      Status
+
+  material    Material @relation(fields: [materialId], references: [id])
+
+  @@unique([materialId, version])
+}

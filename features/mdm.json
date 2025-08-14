@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "mdm/domains.json",
+  "dashboardFilePath": "mdm/dashboard.json",
+  "pagesFilePath": "mdm/pages.json",
+  "workflowsFilePath": "mdm/workflows.json"
+}

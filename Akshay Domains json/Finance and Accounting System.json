@@ -1,0 +1,7214 @@
+[
+  {
+    "name": "Company",
+    "label": "Company",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "country",
+        "label": "Country",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Country is required."
+          }
+        ]
+      },
+      {
+        "name": "taxId",
+        "label": "Taxid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "User",
+        "relationshipName": "user_company",
+        "fieldName": "users",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "GLAccount",
+        "relationshipName": "glaccount_company",
+        "fieldName": "glAccounts",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "APInvoice",
+        "relationshipName": "apinvoice_company",
+        "fieldName": "apInvoices",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ARInvoice",
+        "relationshipName": "arinvoice_company",
+        "fieldName": "arInvoices",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "FixedAsset",
+        "relationshipName": "fixedasset_company",
+        "fieldName": "fixedAssets",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Budget",
+        "relationshipName": "budget_company",
+        "fieldName": "budgets",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BankAccount",
+        "relationshipName": "bankaccount_company",
+        "fieldName": "bankAccounts",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CashAccount",
+        "relationshipName": "cashaccount_company",
+        "fieldName": "cashAccounts",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TaxSetting",
+        "relationshipName": "taxsetting_company",
+        "fieldName": "taxSettings",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "costcenter_company",
+        "fieldName": "costCenters",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BankReconciliation",
+        "relationshipName": "bankreconciliation_company",
+        "fieldName": "bankReconciliations",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Vendor",
+        "relationshipName": "vendor_company",
+        "fieldName": "vendors",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Customer",
+        "relationshipName": "customer_company",
+        "fieldName": "customers",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExpenseReport",
+        "relationshipName": "expensereport_company",
+        "fieldName": "expenseReports",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TaxFiling",
+        "relationshipName": "taxfiling_company",
+        "fieldName": "taxFilings",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "FinancialReport",
+        "relationshipName": "financialreport_company",
+        "fieldName": "financialReports",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "purchaseorder_company",
+        "fieldName": "purchaseOrders",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Loan",
+        "relationshipName": "loan_company",
+        "fieldName": "loans",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "FinancialClose",
+        "relationshipName": "financialclose_company",
+        "fieldName": "financialCloses",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "IntercompanyTransaction",
+        "relationshipName": "FormCompany",
+        "fieldName": "intercompanyTransactionsFrom",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "IntercompanyTransaction",
+        "relationshipName": "ToCompany",
+        "fieldName": "intercompanyTransactionsTo",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Project",
+        "relationshipName": "project_company",
+        "fieldName": "projects",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "User",
+    "label": "User",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "email"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Email is required."
+          },
+          {
+            "rule": "regex",
+            "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "errorMessage": "Enter a valid email format like name@example.com"
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "role",
+        "label": "Role",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Role is required."
+          }
+        ]
+      },
+      {
+        "name": "phoneNumber",
+        "label": "Phonenumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "department",
+        "label": "Department",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "designation",
+        "label": "Designation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "managerId",
+        "label": "Managerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "employeeCode",
+        "label": "Employeecode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "user_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Payment",
+        "relationshipName": "payment_user",
+        "fieldName": "payments",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Approval",
+        "relationshipName": "approval_user",
+        "fieldName": "approvals",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "AuditTrail",
+        "relationshipName": "PerformedByUser",
+        "fieldName": "auditTrails",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "employee_detalis",
+        "fieldName": "employeeDetails",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExpenseReport",
+        "relationshipName": "expensereport_user",
+        "fieldName": "expenseReports",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "UploadedByUser",
+        "fieldName": "uploadedDocuments",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Project",
+        "relationshipName": "ProjectManager",
+        "fieldName": "managedProjects",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "email"
+        ],
+        "description": "email must be unique"
+      }
+    ]
+  },
+  {
+    "name": "GLAccount",
+    "label": "GLAccount",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "accountNumber",
+        "label": "Accountnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accountnumber is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "type",
+        "label": "Type",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Type is required."
+          }
+        ]
+      },
+      {
+        "name": "balance",
+        "label": "Balance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Balance is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "accountCategory",
+        "label": "Accountcategory",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "accountLevel",
+        "label": "Accountlevel",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "normalBalanceSide",
+        "label": "Normalbalanceside",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "openingBalance",
+        "label": "Openingbalance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "closingBalance",
+        "label": "Closingbalance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "glaccount_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "GLAccount",
+        "relationshipName": "AccountHierarchy",
+        "fieldName": "parentAccount",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "parentAccountId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "GLAccount",
+        "relationshipName": "AccountHierarchy",
+        "fieldName": "childAccounts",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "GLTransaction",
+        "relationshipName": "gltransaction_glaccount",
+        "fieldName": "transactions",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CostTransaction",
+        "relationshipName": "costtransaction_glaccount",
+        "fieldName": "costTransactions",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "GLTransaction",
+    "label": "GLTransaction",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Date is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "debit",
+        "label": "Debit",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Debit is required."
+          }
+        ]
+      },
+      {
+        "name": "credit",
+        "label": "Credit",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Credit is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "exchangeRate",
+        "label": "Exchangerate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reference",
+        "label": "Reference",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "transactionType",
+        "label": "Transactiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Transactiontype is required."
+          }
+        ]
+      },
+      {
+        "name": "documentNumber",
+        "label": "Documentnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "postingPeriod",
+        "label": "Postingperiod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "GLAccount",
+        "relationshipName": "gltransaction_glaccount",
+        "fieldName": "glAccount",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "glAccountId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "gltransaction_costcenter",
+        "fieldName": "costCenter",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "costCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Project",
+        "relationshipName": "gltransaction_project",
+        "fieldName": "project",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "projectId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "APInvoice",
+    "label": "APInvoice",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "vendorName",
+        "label": "Vendorname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Vendorname is required."
+          }
+        ]
+      },
+      {
+        "name": "invoiceNumber",
+        "label": "Invoicenumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Invoicenumber is required."
+          }
+        ]
+      },
+      {
+        "name": "invoiceDate",
+        "label": "Invoicedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Invoicedate is required."
+          }
+        ]
+      },
+      {
+        "name": "dueDate",
+        "label": "Duedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Duedate is required."
+          }
+        ]
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "paymentTerms",
+        "label": "Paymentterms",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "taxAmount",
+        "label": "Taxamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "discountAmount",
+        "label": "Discountamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "totalAmount",
+        "label": "Totalamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Totalamount is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "apinvoice_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "apinvoice_purchaseorder",
+        "fieldName": "purchaseOrder",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "purchaseOrderId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Payment",
+        "relationshipName": "APInvoicePayments",
+        "fieldName": "payments",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CostTransaction",
+        "relationshipName": "costtransaction_apinvoice",
+        "fieldName": "costTransactions",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ARInvoice",
+    "label": "ARInvoice",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "customerName",
+        "label": "Customername",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Customername is required."
+          }
+        ]
+      },
+      {
+        "name": "invoiceNumber",
+        "label": "Invoicenumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Invoicenumber is required."
+          }
+        ]
+      },
+      {
+        "name": "invoiceDate",
+        "label": "Invoicedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Invoicedate is required."
+          }
+        ]
+      },
+      {
+        "name": "dueDate",
+        "label": "Duedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Duedate is required."
+          }
+        ]
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "paymentTerms",
+        "label": "Paymentterms",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "taxAmount",
+        "label": "Taxamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "discountAmount",
+        "label": "Discountamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "totalAmount",
+        "label": "Totalamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Totalamount is required."
+          }
+        ]
+      },
+      {
+        "name": "salesOrderId",
+        "label": "Salesorderid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "arinvoice_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Payment",
+        "relationshipName": "ARInvoicePayments",
+        "fieldName": "payments",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Payment",
+    "label": "Payment",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "paymentDate",
+        "label": "Paymentdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Paymentdate is required."
+          }
+        ]
+      },
+      {
+        "name": "paymentMethod",
+        "label": "Paymentmethod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Paymentmethod is required."
+          }
+        ]
+      },
+      {
+        "name": "reference",
+        "label": "Reference",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "exchangeRate",
+        "label": "Exchangerate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "clearedDate",
+        "label": "Cleareddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "checkNumber",
+        "label": "Checknumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "paymentReference",
+        "label": "Paymentreference",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BankAccount",
+        "relationshipName": "payment_bankaccount",
+        "fieldName": "bankAccount",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "bankAccountId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "payment_user",
+        "fieldName": "user",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "userId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "APInvoice",
+        "relationshipName": "APInvoicePayments",
+        "fieldName": "apInvoice",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "apInvoiceId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ARInvoice",
+        "relationshipName": "ARInvoicePayments",
+        "fieldName": "arInvoice",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "arInvoiceId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExpenseReport",
+        "relationshipName": "expensereport_payment",
+        "fieldName": "expenseReports",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "FixedAsset",
+    "label": "FixedAsset",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "assetTag",
+        "label": "Assettag",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Assettag is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "purchaseDate",
+        "label": "Purchasedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Purchasedate is required."
+          }
+        ]
+      },
+      {
+        "name": "purchasePrice",
+        "label": "Purchaseprice",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Purchaseprice is required."
+          }
+        ]
+      },
+      {
+        "name": "accumulatedDepreciation",
+        "label": "Accumulateddepreciation",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accumulateddepreciation is required."
+          }
+        ]
+      },
+      {
+        "name": "netBookValue",
+        "label": "Netbookvalue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Netbookvalue is required."
+          }
+        ]
+      },
+      {
+        "name": "usefulLifeYears",
+        "label": "Usefullifeyears",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Usefullifeyears is required."
+          }
+        ]
+      },
+      {
+        "name": "depreciationMethod",
+        "label": "Depreciationmethod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Depreciationmethod is required."
+          }
+        ]
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Location is required."
+          }
+        ]
+      },
+      {
+        "name": "assetCategory",
+        "label": "Assetcategory",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "serialNumber",
+        "label": "Serialnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "warrantyExpiryDate",
+        "label": "Warrantyexpirydate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "fixedasset_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Budget",
+    "label": "Budget",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "fiscalYear",
+        "label": "Fiscalyear",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Fiscalyear is required."
+          }
+        ]
+      },
+      {
+        "name": "department",
+        "label": "Department",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Department is required."
+          }
+        ]
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "budgetType",
+        "label": "Budgettype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "budgetStatus",
+        "label": "Budgetstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvedBy",
+        "label": "Approvedby",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalDate",
+        "label": "Approvaldate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "revisionNumber",
+        "label": "Revisionnumber",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "budgetCategory",
+        "label": "Budgetcategory",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "budget_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "budget_costcenter",
+        "fieldName": "costCenter",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "costCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Project",
+        "relationshipName": "budget_project",
+        "fieldName": "project",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "projectId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BudgetVariance",
+        "relationshipName": "budgetvariance_budget",
+        "fieldName": "budgetVariances",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BankAccount",
+    "label": "BankAccount",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "bankName",
+        "label": "Bankname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Bankname is required."
+          }
+        ]
+      },
+      {
+        "name": "accountNumber",
+        "label": "Accountnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accountnumber is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "balance",
+        "label": "Balance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Balance is required."
+          }
+        ]
+      },
+      {
+        "name": "branchName",
+        "label": "Branchname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "accountType",
+        "label": "Accounttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "swiftCode",
+        "label": "Swiftcode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "iban",
+        "label": "Iban",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "openingDate",
+        "label": "Openingdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "overdraftLimit",
+        "label": "Overdraftlimit",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reconciliationStatus",
+        "label": "Reconciliationstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "bankaccount_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-one",
+        "relatedEntity": "CashAccount",
+        "relationshipName": "bankaccount_cashaccounts",
+        "fieldName": "linkedCashAccount",
+        "key": "linkedCashAccountId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Payment",
+        "relationshipName": "payment_bankaccount",
+        "fieldName": "payments",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BankReconciliation",
+        "relationshipName": "bankreconciliation_bankaccount",
+        "fieldName": "bankReconciliations",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Vendor",
+        "relationshipName": "vendor_bankaccount",
+        "fieldName": "vendors",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PayrollRecord",
+        "relationshipName": "payrollrecord_bankaccount",
+        "fieldName": "payrollRecords",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "CashAccount",
+    "label": "CashAccount",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "accountName",
+        "label": "Accountname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accountname is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "balance",
+        "label": "Balance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Balance is required."
+          }
+        ]
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "accountNumber",
+        "label": "Accountnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "accountType",
+        "label": "Accounttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "openingBalance",
+        "label": "Openingbalance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "cashLimit",
+        "label": "Cashlimit",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "linkedBankAccountId",
+        "label": "Linkedbankaccountid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reconciliationStatus",
+        "label": "Reconciliationstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "cashaccount_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-one",
+        "relatedEntity": "BankAccount",
+        "relationshipName": "bankaccount_cashaccounts",
+        "fieldName": "linkedBankAccount",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "TaxSetting",
+    "label": "TaxSetting",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "taxType",
+        "label": "Taxtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Taxtype is required."
+          }
+        ]
+      },
+      {
+        "name": "taxCode",
+        "label": "Taxcode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Taxcode is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "rate",
+        "label": "Rate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Rate is required."
+          }
+        ]
+      },
+      {
+        "name": "effectiveFrom",
+        "label": "Effectivefrom",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Effectivefrom is required."
+          }
+        ]
+      },
+      {
+        "name": "effectiveTo",
+        "label": "Effectiveto",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "jurisdiction",
+        "label": "Jurisdiction",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "taxCategory",
+        "label": "Taxcategory",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "filingFrequency",
+        "label": "Filingfrequency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "taxAuthority",
+        "label": "Taxauthority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "penaltyRate",
+        "label": "Penaltyrate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "exemptionThreshold",
+        "label": "Exemptionthreshold",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "taxAccountId",
+        "label": "Taxaccountid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "taxsetting_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "CostCenter",
+    "label": "CostCenter",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "managerId",
+        "label": "Managerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "budgetAllocated",
+        "label": "Budgetallocated",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "budgetUsed",
+        "label": "Budgetused",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "department",
+        "label": "Department",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "costCenterCode",
+        "label": "Costcentercode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "costCenterType",
+        "label": "Costcentertype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "costcenter_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "CostCenterHierarchy",
+        "fieldName": "parentCostCenter",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "parentCostCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "CostCenterHierarchy",
+        "fieldName": "childCostCenters",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "GLTransaction",
+        "relationshipName": "gltransaction_costcenter",
+        "fieldName": "glTransactions",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Budget",
+        "relationshipName": "budget_costcenter",
+        "fieldName": "budgets",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExpenseReport",
+        "relationshipName": "expensereport_costcenter",
+        "fieldName": "expenseReports",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExpenseItem",
+        "relationshipName": "expenseitem_costcenter",
+        "fieldName": "expenseItems",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CostTransaction",
+        "relationshipName": "costtransaction_costcenter",
+        "fieldName": "costTransactions",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BudgetVariance",
+        "relationshipName": "budgetvariance_costcenter",
+        "fieldName": "budgetVariances",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "CostTransaction",
+    "label": "CostTransaction",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "transactionDate",
+        "label": "Transactiondate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Transactiondate is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "exchangeRate",
+        "label": "Exchangerate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "transactionType",
+        "label": "Transactiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "paymentStatus",
+        "label": "Paymentstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "costtransaction_costcenter",
+        "fieldName": "costCenter",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "costCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "GLAccount",
+        "relationshipName": "costtransaction_glaccount",
+        "fieldName": "glAccount",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "glAccountId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Project",
+        "relationshipName": "costtransaction_project",
+        "fieldName": "project",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "projectId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Vendor",
+        "relationshipName": "costtransaction_vendor",
+        "fieldName": "vendor",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "vendorId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "APInvoice",
+        "relationshipName": "costtransaction_apinvoice",
+        "fieldName": "invoice",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "invoiceId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BankReconciliation",
+    "label": "BankReconciliation",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "statementDate",
+        "label": "Statementdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Statementdate is required."
+          }
+        ]
+      },
+      {
+        "name": "statementBalance",
+        "label": "Statementbalance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Statementbalance is required."
+          }
+        ]
+      },
+      {
+        "name": "reconciledBalance",
+        "label": "Reconciledbalance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reconciledbalance is required."
+          }
+        ]
+      },
+      {
+        "name": "unreconciledItems",
+        "label": "Unreconcileditems",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "clearedItems",
+        "label": "Cleareditems",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reconciliationDate",
+        "label": "Reconciliationdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "preparedBy",
+        "label": "Preparedby",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvedBy",
+        "label": "Approvedby",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "exchangeRate",
+        "label": "Exchangerate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "bankreconciliation_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BankAccount",
+        "relationshipName": "bankreconciliation_bankaccount",
+        "fieldName": "bankAccount",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "bankAccountId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "AuditTrail",
+    "label": "AuditTrail",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "entityType",
+        "label": "Entitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Entitytype is required."
+          }
+        ]
+      },
+      {
+        "name": "entityId",
+        "label": "Entityid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Entityid is required."
+          }
+        ]
+      },
+      {
+        "name": "action",
+        "label": "Action",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Action is required."
+          }
+        ]
+      },
+      {
+        "name": "timestamp",
+        "label": "Timestamp",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Timestamp is required."
+          }
+        ]
+      },
+      {
+        "name": "changes",
+        "label": "Changes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Changes is required."
+          }
+        ]
+      },
+      {
+        "name": "ipAddress",
+        "label": "Ipaddress",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "deviceInfo",
+        "label": "Deviceinfo",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "sessionId",
+        "label": "Sessionid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reason",
+        "label": "Reason",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityId",
+        "label": "Relatedentityid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "PerformedByUser",
+        "fieldName": "performedByUser",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "performedByUserId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ExpenseReport",
+    "label": "ExpenseReport",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "reportDate",
+        "label": "Reportdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reportdate is required."
+          }
+        ]
+      },
+      {
+        "name": "totalAmount",
+        "label": "Totalamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Totalamount is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "exchangeRate",
+        "label": "Exchangerate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reimbursementStatus",
+        "label": "Reimbursementstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "expensereport_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "expensereport_user",
+        "fieldName": "user",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "userId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExpenseItem",
+        "relationshipName": "expenseitem_expensereport",
+        "fieldName": "expenseItems",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Project",
+        "relationshipName": "expensereport_project",
+        "fieldName": "project",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "projectId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "expensereport_costcenter",
+        "fieldName": "costCenter",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "costCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Payment",
+        "relationshipName": "expensereport_payment",
+        "fieldName": "payment",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "paymentId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ExpenseItem",
+    "label": "ExpenseItem",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Category is required."
+          }
+        ]
+      },
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Date is required."
+          }
+        ]
+      },
+      {
+        "name": "receiptUrl",
+        "label": "Receipturl",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "paymentMethod",
+        "label": "Paymentmethod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "vendorName",
+        "label": "Vendorname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "taxAmount",
+        "label": "Taxamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ExpenseReport",
+        "relationshipName": "expenseitem_expensereport",
+        "fieldName": "expenseReport",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "expenseReportId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Project",
+        "relationshipName": "expenseitem_project",
+        "fieldName": "project",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "projectId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "expenseitem_costcenter",
+        "fieldName": "costCenter",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "costCenterId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "PayrollRecord",
+    "label": "PayrollRecord",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "payPeriodStart",
+        "label": "Payperiodstart",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Payperiodstart is required."
+          }
+        ]
+      },
+      {
+        "name": "payPeriodEnd",
+        "label": "Payperiodend",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Payperiodend is required."
+          }
+        ]
+      },
+      {
+        "name": "grossPay",
+        "label": "Grosspay",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Grosspay is required."
+          }
+        ]
+      },
+      {
+        "name": "netPay",
+        "label": "Netpay",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Netpay is required."
+          }
+        ]
+      },
+      {
+        "name": "deductions",
+        "label": "Deductions",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Deductions is required."
+          }
+        ]
+      },
+      {
+        "name": "taxes",
+        "label": "Taxes",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Taxes is required."
+          }
+        ]
+      },
+      {
+        "name": "benefits",
+        "label": "Benefits",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Benefits is required."
+          }
+        ]
+      },
+      {
+        "name": "taxWithheld",
+        "label": "Taxwithheld",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Taxwithheld is required."
+          }
+        ]
+      },
+      {
+        "name": "paymentMethod",
+        "label": "Paymentmethod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Paymentmethod is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "payStatus",
+        "label": "Paystatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Paystatus is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "payrollrecord_employee",
+        "fieldName": "employee",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "employeeId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BankAccount",
+        "relationshipName": "payrollrecord_bankaccount",
+        "fieldName": "bankAccount",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "bankAccountId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "TaxFiling",
+    "label": "TaxFiling",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "taxType",
+        "label": "Taxtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Taxtype is required."
+          }
+        ]
+      },
+      {
+        "name": "filingPeriodStart",
+        "label": "Filingperiodstart",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filingperiodstart is required."
+          }
+        ]
+      },
+      {
+        "name": "filingPeriodEnd",
+        "label": "Filingperiodend",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filingperiodend is required."
+          }
+        ]
+      },
+      {
+        "name": "amountDue",
+        "label": "Amountdue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amountdue is required."
+          }
+        ]
+      },
+      {
+        "name": "filingDate",
+        "label": "Filingdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filingdate is required."
+          }
+        ]
+      },
+      {
+        "name": "penaltyAmount",
+        "label": "Penaltyamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "interestAmount",
+        "label": "Interestamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "taxReturnNumber",
+        "label": "Taxreturnnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "taxAuthority",
+        "label": "Taxauthority",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "taxfiling_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "FinancialReport",
+    "label": "FinancialReport",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "reportType",
+        "label": "Reporttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reporttype is required."
+          }
+        ]
+      },
+      {
+        "name": "periodStart",
+        "label": "Periodstart",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Periodstart is required."
+          }
+        ]
+      },
+      {
+        "name": "periodEnd",
+        "label": "Periodend",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Periodend is required."
+          }
+        ]
+      },
+      {
+        "name": "generatedAt",
+        "label": "Generatedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Generatedat is required."
+          }
+        ]
+      },
+      {
+        "name": "dataJson",
+        "label": "Datajson",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Datajson is required."
+          }
+        ]
+      },
+      {
+        "name": "reportName",
+        "label": "Reportname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "format",
+        "label": "Format",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "filters",
+        "label": "Filters",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvedBy",
+        "label": "Approvedby",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalDate",
+        "label": "Approvaldate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "financialreport_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Vendor",
+    "label": "Vendor",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "contactInfo",
+        "label": "Contactinfo",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "paymentTerms",
+        "label": "Paymentterms",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "taxId",
+        "label": "Taxid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "creditLimit",
+        "label": "Creditlimit",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "vendorCategory",
+        "label": "Vendorcategory",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "rating",
+        "label": "Rating",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "preferredVendor",
+        "label": "Preferredvendor",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "vendor_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "purchaseorder_vendor",
+        "fieldName": "purchaseOrders",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BankAccount",
+        "relationshipName": "vendor_bankaccount",
+        "fieldName": "bankAccount",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "bankAccountId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CostTransaction",
+        "relationshipName": "costtransaction_vendor",
+        "fieldName": "costTransactions",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "PurchaseOrder",
+    "label": "PurchaseOrder",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "orderNumber",
+        "label": "Ordernumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ordernumber is required."
+          }
+        ]
+      },
+      {
+        "name": "orderDate",
+        "label": "Orderdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Orderdate is required."
+          }
+        ]
+      },
+      {
+        "name": "deliveryDate",
+        "label": "Deliverydate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "totalAmount",
+        "label": "Totalamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Totalamount is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "paymentStatus",
+        "label": "Paymentstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "receivedDate",
+        "label": "Receiveddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "purchaseorder_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Vendor",
+        "relationshipName": "purchaseorder_vendor",
+        "fieldName": "vendor",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "vendorId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchaseOrderItem",
+        "relationshipName": "purchaseorderitem_purchaseorder",
+        "fieldName": "purchaseOrderItems",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "APInvoice",
+        "relationshipName": "apinvoice_purchaseorder",
+        "fieldName": "apInvoices",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Project",
+        "relationshipName": "purchaseorder_project",
+        "fieldName": "project",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "projectId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "PurchaseOrderItem",
+    "label": "PurchaseOrderItem",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "itemName",
+        "label": "Itemname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Itemname is required."
+          }
+        ]
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          }
+        ]
+      },
+      {
+        "name": "unitPrice",
+        "label": "Unitprice",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Unitprice is required."
+          }
+        ]
+      },
+      {
+        "name": "totalPrice",
+        "label": "Totalprice",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Totalprice is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "purchaseorderitem_purchaseorder",
+        "fieldName": "purchaseOrder",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "purchaseOrderId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "IntercompanyTransaction",
+    "label": "IntercompanyTransaction",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "amount",
+        "label": "Amount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Amount is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "transactionDate",
+        "label": "Transactiondate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Transactiondate is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "transactionType",
+        "label": "Transactiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Transactiontype is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "paymentStatus",
+        "label": "Paymentstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "referenceNumber",
+        "label": "Referencenumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "exchangeRate",
+        "label": "Exchangerate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "FormCompany",
+        "fieldName": "fromCompany",
+        "key": "fromCompanyId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "ToCompany",
+        "fieldName": "toCompany",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "toCompanyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Project",
+        "relationshipName": "intercompanytransaction_project",
+        "fieldName": "project",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "projectId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ForeignExchangeRate",
+    "label": "ForeignExchangeRate",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "currencyFrom",
+        "label": "Currencyfrom",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currencyfrom is required."
+          }
+        ]
+      },
+      {
+        "name": "currencyTo",
+        "label": "Currencyto",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currencyto is required."
+          }
+        ]
+      },
+      {
+        "name": "rate",
+        "label": "Rate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Rate is required."
+          }
+        ]
+      },
+      {
+        "name": "effectiveDate",
+        "label": "Effectivedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Effectivedate is required."
+          }
+        ]
+      },
+      {
+        "name": "source",
+        "label": "Source",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "validFrom",
+        "label": "Validfrom",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "validTo",
+        "label": "Validto",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "exchangeType",
+        "label": "Exchangetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "market",
+        "label": "Market",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "constraints": []
+  },
+  {
+    "name": "Loan",
+    "label": "Loan",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "lenderName",
+        "label": "Lendername",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lendername is required."
+          }
+        ]
+      },
+      {
+        "name": "principalAmount",
+        "label": "Principalamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Principalamount is required."
+          }
+        ]
+      },
+      {
+        "name": "interestRate",
+        "label": "Interestrate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Interestrate is required."
+          }
+        ]
+      },
+      {
+        "name": "startDate",
+        "label": "Startdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Startdate is required."
+          }
+        ]
+      },
+      {
+        "name": "endDate",
+        "label": "Enddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Enddate is required."
+          }
+        ]
+      },
+      {
+        "name": "loanType",
+        "label": "Loantype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "paymentSchedule",
+        "label": "Paymentschedule",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "collateralDetails",
+        "label": "Collateraldetails",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "outstandingBalance",
+        "label": "Outstandingbalance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Outstandingbalance is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "loan_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "FinancialClose",
+    "label": "FinancialClose",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "periodStart",
+        "label": "Periodstart",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Periodstart is required."
+          }
+        ]
+      },
+      {
+        "name": "periodEnd",
+        "label": "Periodend",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Periodend is required."
+          }
+        ]
+      },
+      {
+        "name": "closedBy",
+        "label": "Closedby",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Closedby is required."
+          }
+        ]
+      },
+      {
+        "name": "closedAt",
+        "label": "Closedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Closedat is required."
+          }
+        ]
+      },
+      {
+        "name": "closingNotes",
+        "label": "Closingnotes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "adjustmentEntries",
+        "label": "Adjustmententries",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "fiscalYear",
+        "label": "Fiscalyear",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Fiscalyear is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "financialclose_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BudgetVariance",
+    "label": "BudgetVariance",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "actualAmount",
+        "label": "Actualamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Actualamount is required."
+          }
+        ]
+      },
+      {
+        "name": "varianceAmount",
+        "label": "Varianceamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Varianceamount is required."
+          }
+        ]
+      },
+      {
+        "name": "variancePercent",
+        "label": "Variancepercent",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Variancepercent is required."
+          }
+        ]
+      },
+      {
+        "name": "period",
+        "label": "Period",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Period is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "varianceReason",
+        "label": "Variancereason",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "correctiveAction",
+        "label": "Correctiveaction",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Budget",
+        "relationshipName": "budgetvariance_budget",
+        "fieldName": "budget",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "budgetId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "budgetvariance_costcenter",
+        "fieldName": "costCenter",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "costCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Project",
+        "relationshipName": "budgetvariance_project",
+        "fieldName": "project",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "projectId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Document",
+    "label": "Document",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "entityType",
+        "label": "Entitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Entitytype is required."
+          }
+        ]
+      },
+      {
+        "name": "entityId",
+        "label": "Entityid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Entityid is required."
+          }
+        ]
+      },
+      {
+        "name": "fileUrl",
+        "label": "Fileurl",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Fileurl is required."
+          }
+        ]
+      },
+      {
+        "name": "fileType",
+        "label": "Filetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filetype is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "accessLevel",
+        "label": "Accesslevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accesslevel is required."
+          }
+        ]
+      },
+      {
+        "name": "expirationDate",
+        "label": "Expirationdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "metadata",
+        "label": "Metadata",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "UploadedByUser",
+        "fieldName": "uploadedByUser",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "uploadedByUserId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Customer",
+    "label": "Customer",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "errorMessage": "Enter a valid email format like name@example.com"
+          }
+        ]
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "contactPerson",
+        "label": "Contactperson",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "paymentTerms",
+        "label": "Paymentterms",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "creditLimit",
+        "label": "Creditlimit",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "taxId",
+        "label": "Taxid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "customer_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Employee",
+    "label": "Employee",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "employeeCode",
+        "label": "Employeecode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Employeecode is required."
+          }
+        ]
+      },
+      {
+        "name": "department",
+        "label": "Department",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "designation",
+        "label": "Designation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "salary",
+        "label": "Salary",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "hireDate",
+        "label": "Hiredate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Hiredate is required."
+          }
+        ]
+      },
+      {
+        "name": "terminationDate",
+        "label": "Terminationdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "employee_detalis",
+        "fieldName": "user",
+        "key": "userId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "ManagerEmployee",
+        "fieldName": "manager",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "managerId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Employee",
+        "relationshipName": "ManagerEmployee",
+        "fieldName": "subordinates",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PayrollRecord",
+        "relationshipName": "payrollrecord_employee",
+        "fieldName": "payrollRecords",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Project",
+    "label": "Project",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "startDate",
+        "label": "Startdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Startdate is required."
+          }
+        ]
+      },
+      {
+        "name": "endDate",
+        "label": "Enddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "budget",
+        "label": "Budget",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "actualCost",
+        "label": "Actualcost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Company",
+        "relationshipName": "project_company",
+        "fieldName": "company",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "companyId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ProjectManager",
+        "fieldName": "manager",
+        "isOptional": true,
+        "feature": "Finance And Accounting System",
+        "key": "managerId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "GLTransaction",
+        "relationshipName": "gltransaction_project",
+        "fieldName": "glTransactions",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Budget",
+        "relationshipName": "budget_project",
+        "fieldName": "budgets",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExpenseReport",
+        "relationshipName": "expensereport_project",
+        "fieldName": "expenseReports",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExpenseItem",
+        "relationshipName": "expenseitem_project",
+        "fieldName": "expenseItems",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CostTransaction",
+        "relationshipName": "costtransaction_project",
+        "fieldName": "costTransactions",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BudgetVariance",
+        "relationshipName": "budgetvariance_project",
+        "fieldName": "budgetVariances",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "purchaseorder_project",
+        "fieldName": "purchaseOrders",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "IntercompanyTransaction",
+        "relationshipName": "intercompanytransaction_project",
+        "fieldName": "intercompanyTransactions",
+        "isOptional": false,
+        "feature": "Finance And Accounting System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Approval",
+    "label": "Approval",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "entityType",
+        "label": "Entitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Entitytype is required."
+          }
+        ]
+      },
+      {
+        "name": "entityId",
+        "label": "Entityid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Entityid is required."
+          }
+        ]
+      },
+      {
+        "name": "approvedAt",
+        "label": "Approvedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "rejectedAt",
+        "label": "Rejectedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalLevel",
+        "label": "Approvallevel",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "approval_user",
+        "fieldName": "user",
+        "isOptional": false,
+        "feature": "Finance And Accounting System",
+        "key": "userId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  }
+]

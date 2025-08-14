@@ -1,0 +1,579 @@
+[{
+        "name": "Lead",
+        "label": "Lead",
+        "description": "Potential sales prospects that have not yet qualified",
+        "type": "entity",
+        "uniqueFields": ["email"],
+        "isHistory": true,
+        "fields": [{
+                "name": "id",
+                "label": "ID",
+                "type": "string",
+                "componentType": "TextField",
+                "isPrimaryKey": true,
+                "isOptional": false,
+                "description": "Unique identifier for the lead",
+                "isVisible": false,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "ID is required."
+                }]
+            },
+            {
+                "name": "first_name",
+                "label": "First Name",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": false,
+                "description": "Lead first name",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "First name is required."
+                }]
+            },
+            {
+                "name": "last_name",
+                "label": "Last Name",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": false,
+                "description": "Lead last name",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "Last name is required."
+                }]
+            },
+            {
+                "name": "email",
+                "label": "Email",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": false,
+                "description": "Lead email address",
+                "isVisible": true,
+                "validations": [{
+                        "rule": "required",
+                        "errorMessage": "Email is required."
+                    },
+                    {
+                        "rule": "email",
+                        "errorMessage": "Must be a valid email address."
+                    }
+                ]
+            },
+            {
+                "name": "phone",
+                "label": "Phone",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": true,
+                "description": "Lead phone number",
+                "isVisible": true
+            },
+            {
+                "name": "status",
+                "label": "Status",
+                "type": "string",
+                "componentType": "Dropdown",
+                "isOptional": false,
+                "defaultValue": "New",
+                "description": "Current status of the lead",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "enum",
+                    "items": [{
+                            "label": "New",
+                            "value": "New"
+                        },
+                        {
+                            "label": "Contacted",
+                            "value": "Contacted"
+                        },
+                        {
+                            "label": "Qualified",
+                            "value": "Qualified"
+                        },
+                        {
+                            "label": "Disqualified",
+                            "value": "Disqualified"
+                        }
+                    ],
+                    "errorMessage": "Please select a valid status."
+                }]
+            }
+        ],
+        "relationships": [{
+            "type": "one-to-many",
+            "relatedEntity": "Opportunity",
+            "relationshipName": "lead_opportunities",
+            "fieldName": "opportunities",
+            "key": "lead_id",
+            "fields": "id",
+            "isOptional": true,
+            "feature": "crm"
+        }],
+        "constraints": [{
+            "type": "unique",
+            "fields": ["email"],
+            "description": "Email address must be unique"
+        }]
+    },
+    {
+        "name": "Opportunity",
+        "label": "Opportunity",
+        "description": "Potential sales deals in the pipeline",
+        "type": "entity",
+        "uniqueFields": [],
+        "isHistory": true,
+        "fields": [{
+                "name": "id",
+                "label": "ID",
+                "type": "string",
+                "componentType": "TextField",
+                "isPrimaryKey": true,
+                "isOptional": false,
+                "description": "Unique identifier for the opportunity",
+                "isVisible": false,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "ID is required."
+                }]
+            },
+            {
+                "name": "name",
+                "label": "Name",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": false,
+                "description": "Name of the opportunity",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "Name is required."
+                }]
+            },
+            {
+                "name": "amount",
+                "label": "Amount",
+                "type": "decimal",
+                "componentType": "CurrencyField",
+                "isOptional": false,
+                "description": "Potential deal value",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "Amount is required."
+                }]
+            },
+            {
+                "name": "close_date",
+                "label": "Close Date",
+                "type": "date",
+                "componentType": "DateField",
+                "isOptional": false,
+                "description": "Expected closing date",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "Close date is required."
+                }]
+            },
+            {
+                "name": "status",
+                "label": "Status",
+                "type": "string",
+                "componentType": "Dropdown",
+                "isOptional": false,
+                "defaultValue": "Open",
+                "description": "Current status of the opportunity",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "enum",
+                    "items": [{
+                            "label": "Open",
+                            "value": "Open"
+                        },
+                        {
+                            "label": "Won",
+                            "value": "Won"
+                        },
+                        {
+                            "label": "Lost",
+                            "value": "Lost"
+                        }
+                    ],
+                    "errorMessage": "Please select a valid status."
+                }]
+            }
+        ],
+        "relationships": [{
+            "type": "many-to-one",
+            "relatedEntity": "Lead",
+            "relationshipName": "lead_opportunities",
+            "fieldName": "lead",
+            "key": "lead_id",
+            "fields": "id",
+            "labelFields": ["first_name", "last_name"],
+            "isOptional": false,
+            "feature": "crm"
+        }]
+    },
+    {
+        "name": "Contact",
+        "label": "Contact",
+        "description": "Customer and client contacts",
+        "type": "entity",
+        "uniqueFields": ["email"],
+        "isHistory": true,
+        "fields": [{
+                "name": "id",
+                "label": "ID",
+                "type": "string",
+                "componentType": "TextField",
+                "isPrimaryKey": true,
+                "isOptional": false,
+                "description": "Unique identifier for the contact",
+                "isVisible": false,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "ID is required."
+                }]
+            },
+            {
+                "name": "first_name",
+                "label": "First Name",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": false,
+                "description": "Contact first name",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "First name is required."
+                }]
+            },
+            {
+                "name": "last_name",
+                "label": "Last Name",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": false,
+                "description": "Contact last name",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "Last name is required."
+                }]
+            },
+            {
+                "name": "email",
+                "label": "Email",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": false,
+                "description": "Contact email address",
+                "isVisible": true,
+                "validations": [{
+                        "rule": "required",
+                        "errorMessage": "Email is required."
+                    },
+                    {
+                        "rule": "email",
+                        "errorMessage": "Must be a valid email address."
+                    }
+                ]
+            },
+            {
+                "name": "phone",
+                "label": "Phone",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": true,
+                "description": "Contact phone number",
+                "isVisible": true
+            },
+            {
+                "name": "status",
+                "label": "Status",
+                "type": "string",
+                "componentType": "Dropdown",
+                "isOptional": false,
+                "defaultValue": "Active",
+                "description": "Current status of the contact",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "enum",
+                    "items": [{
+                            "label": "Active",
+                            "value": "Active"
+                        },
+                        {
+                            "label": "Inactive",
+                            "value": "Inactive"
+                        },
+                        {
+                            "label": "Prospect",
+                            "value": "Prospect"
+                        }
+                    ],
+                    "errorMessage": "Please select a valid status."
+                }]
+            }
+        ],
+        "relationships": [{
+                "type": "one-to-many",
+                "relatedEntity": "Activity",
+                "relationshipName": "contact_activities",
+                "fieldName": "activities",
+                "key": "contact_id",
+                "fields": "id",
+                "isOptional": true,
+                "feature": "crm"
+            },
+            {
+                "type": "one-to-many",
+                "relatedEntity": "SupportCase",
+                "relationshipName": "contact_supportCases",
+                "fieldName": "supportCases",
+                "key": "contact_id",
+                "fields": "id",
+                "isOptional": true,
+                "feature": "crm"
+            }
+        ],
+        "constraints": [{
+            "type": "unique",
+            "fields": ["email"],
+            "description": "Email address must be unique"
+        }]
+    },
+    {
+        "name": "Activity",
+        "label": "Activity",
+        "description": "Sales and marketing activities related to contacts",
+        "type": "entity",
+        "uniqueFields": [],
+        "isHistory": true,
+        "fields": [{
+                "name": "id",
+                "label": "ID",
+                "type": "string",
+                "componentType": "TextField",
+                "isPrimaryKey": true,
+                "isOptional": false,
+                "description": "Unique identifier for the activity",
+                "isVisible": false,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "ID is required."
+                }]
+            },
+            {
+                "name": "type",
+                "label": "Type",
+                "type": "string",
+                "componentType": "Dropdown",
+                "isOptional": false,
+                "description": "Type of activity",
+                "isVisible": true,
+                "validations": [{
+                        "rule": "required",
+                        "errorMessage": "Type is required."
+                    },
+                    {
+                        "rule": "enum",
+                        "items": [{
+                                "label": "Call",
+                                "value": "Call"
+                            },
+                            {
+                                "label": "Email",
+                                "value": "Email"
+                            },
+                            {
+                                "label": "Meeting",
+                                "value": "Meeting"
+                            },
+                            {
+                                "label": "Task",
+                                "value": "Task"
+                            }
+                        ],
+                        "errorMessage": "Please select a valid activity type."
+                    }
+                ]
+            },
+            {
+                "name": "subject",
+                "label": "Subject",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": false,
+                "description": "Subject of the activity",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "Subject is required."
+                }]
+            },
+            {
+                "name": "activity_date",
+                "label": "Activity Date",
+                "type": "dateTime",
+                "componentType": "DateTimeField",
+                "isOptional": false,
+                "description": "Date and time of the activity",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "Activity date is required."
+                }]
+            },
+            {
+                "name": "status",
+                "label": "Status",
+                "type": "string",
+                "componentType": "Dropdown",
+                "isOptional": false,
+                "defaultValue": "Scheduled",
+                "description": "Current status of the activity",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "enum",
+                    "items": [{
+                            "label": "Scheduled",
+                            "value": "Scheduled"
+                        },
+                        {
+                            "label": "Completed",
+                            "value": "Completed"
+                        },
+                        {
+                            "label": "Cancelled",
+                            "value": "Cancelled"
+                        }
+                    ],
+                    "errorMessage": "Please select a valid status."
+                }]
+            }
+        ],
+        "relationships": [{
+            "type": "many-to-one",
+            "relatedEntity": "Contact",
+            "relationshipName": "contact_activities",
+            "fieldName": "contact",
+            "key": "contact_id",
+            "fields": "id",
+            "labelFields": ["first_name", "last_name"],
+            "isOptional": false,
+            "feature": "crm"
+        }]
+    },
+    {
+        "name": "SupportCase",
+        "label": "Support Case",
+        "description": "Customer support cases and tickets",
+        "type": "entity",
+        "uniqueFields": ["case_number"],
+        "isHistory": true,
+        "fields": [{
+                "name": "id",
+                "label": "ID",
+                "type": "string",
+                "componentType": "TextField",
+                "isPrimaryKey": true,
+                "isOptional": false,
+                "description": "Unique identifier for the support case",
+                "isVisible": false,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "ID is required."
+                }]
+            },
+            {
+                "name": "case_number",
+                "label": "Case Number",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": false,
+                "description": "Unique reference number for the case",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "Case number is required."
+                }]
+            },
+            {
+                "name": "subject",
+                "label": "Subject",
+                "type": "string",
+                "componentType": "TextField",
+                "isOptional": false,
+                "description": "Subject of the support case",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "required",
+                    "errorMessage": "Subject is required."
+                }]
+            },
+            {
+                "name": "description",
+                "label": "Description",
+                "type": "string",
+                "componentType": "TextArea",
+                "isOptional": true,
+                "description": "Detailed description of the case",
+                "isVisible": true
+            },
+            {
+                "name": "status",
+                "label": "Status",
+                "type": "string",
+                "componentType": "Dropdown",
+                "isOptional": false,
+                "defaultValue": "Open",
+                "description": "Current status of the support case",
+                "isVisible": true,
+                "validations": [{
+                    "rule": "enum",
+                    "items": [{
+                            "label": "Open",
+                            "value": "Open"
+                        },
+                        {
+                            "label": "In Progress",
+                            "value": "In Progress"
+                        },
+                        {
+                            "label": "Resolved",
+                            "value": "Resolved"
+                        },
+                        {
+                            "label": "Closed",
+                            "value": "Closed"
+                        }
+                    ],
+                    "errorMessage": "Please select a valid status."
+                }]
+            }
+        ],
+        "relationships": [{
+            "type": "many-to-one",
+            "relatedEntity": "Contact",
+            "relationshipName": "contact_supportCases",
+            "fieldName": "contact",
+            "key": "contact_id",
+            "fields": "id",
+            "labelFields": ["first_name", "last_name"],
+            "isOptional": false,
+            "feature": "crm"
+        }],
+        "constraints": [{
+            "type": "unique",
+            "fields": ["case_number"],
+            "description": "Case number must be unique"
+        }]
+    }
+]

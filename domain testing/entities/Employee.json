@@ -1,0 +1,411 @@
+{
+  "name": "Employee",
+  "label": "Employee",
+  "description": "",
+  "type": "entity",
+  "uniqueFields": [
+    "employeeCode",
+    "email"
+  ],
+  "isHistory": true,
+  "publish": false,
+  "publishSettings": {
+    "domain": false,
+    "action": false,
+    "model": false,
+    "page": {
+      "component": [],
+      "isCreate": false,
+      "isUpdate": false,
+      "isDetail": false,
+      "isDelete": false,
+      "isSearch": false,
+      "views": []
+    }
+  },
+  "isRecommendationEnabled": false,
+  "fields": [
+    {
+      "name": "employeeCode",
+      "label": "Employeecode",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Employeecode is required."
+        }
+      ]
+    },
+    {
+      "name": "firstName",
+      "label": "Firstname",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Firstname is required."
+        }
+      ]
+    },
+    {
+      "name": "lastName",
+      "label": "Lastname",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Lastname is required."
+        }
+      ]
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Email is required."
+        },
+        {
+          "rule": "regex",
+          "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+          "errorMessage": "Enter a valid email format like name@example.com"
+        }
+      ]
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "regex",
+          "value": "^(\\+91)?[6-9]\\d{9}$",
+          "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+        }
+      ]
+    },
+    {
+      "name": "departmentId",
+      "label": "Departmentid",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "designation",
+      "label": "Designation",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "",
+      "isVisible": true,
+      "validations": []
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Status is required."
+        }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Warehouse",
+      "relationshipName": "warehouse_manager",
+      "fieldName": "managedWarehouses",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PurchaseRequisition",
+      "relationshipName": "purchaserequisition_requester",
+      "fieldName": "purchaseRequisitions",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProcurementApproval",
+      "relationshipName": "employee_procurementapprovals",
+      "fieldName": "procurementApprovals",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProcurementApproval",
+      "relationshipName": "employee_delegatedapprovals",
+      "fieldName": "delegatedApprovals",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "WorkflowStatus",
+      "relationshipName": "workflowstatus_changedbyuser",
+      "fieldName": "workflowStatuses",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProcurementAttachment",
+      "relationshipName": "procurementattachment_uploadedbyuser",
+      "fieldName": "procurementAttachments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProcurementComment",
+      "relationshipName": "employee_commentedcomments",
+      "fieldName": "commentedComments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProcurementComment",
+      "relationshipName": "employee_editedcomments",
+      "fieldName": "editedComments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "RFQ",
+      "relationshipName": "rfq_requester",
+      "fieldName": "rfqs",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "AgreementRelease",
+      "relationshipName": "agreementrelease_requester",
+      "fieldName": "agreementReleases",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "VendorOnboarding",
+      "relationshipName": "employee_assignedonboarding",
+      "fieldName": "assignedOnboarding",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "VendorOnboarding",
+      "relationshipName": "employee_approvedonboarding",
+      "fieldName": "approvedOnboarding",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ComplianceDocument",
+      "relationshipName": "compliancedocument_verifier",
+      "fieldName": "complianceDocuments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ComplianceReview",
+      "relationshipName": "employee_compliancereviews",
+      "fieldName": "complianceReviews",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ComplianceReview",
+      "relationshipName": "employee_approvedcompliancereviews",
+      "fieldName": "approvedComplianceReviews",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "SupplierScorecard",
+      "relationshipName": "supplierscorecard_approver",
+      "fieldName": "supplierScorecards",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ScorecardMetric",
+      "relationshipName": "scorecardmetric_owner",
+      "fieldName": "scorecardMetrics",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "NonConformanceReport",
+      "relationshipName": "nonconformancereport_responsibleparty",
+      "fieldName": "ncrReports",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "InspectionLot",
+      "relationshipName": "employee_inspectionlots",
+      "fieldName": "inspectionLots",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "InspectionLot",
+      "relationshipName": "employee_qaapprovals",
+      "fieldName": "qaApprovals",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "InspectionResult",
+      "relationshipName": "employee_inspectionrecords",
+      "fieldName": "inspectionRecords",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "InspectionResult",
+      "relationshipName": "employee_inspectionapprovals",
+      "fieldName": "inspectionApprovals",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ReturnAuthorization",
+      "relationshipName": "employee_rmarequests",
+      "fieldName": "rmaRequests",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ReturnAuthorization",
+      "relationshipName": "employee_rmaapprovals",
+      "fieldName": "rmaApprovals",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "DebitNote",
+      "relationshipName": "debitnote_approver",
+      "fieldName": "debitNotes",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Budget",
+      "relationshipName": "budget_approver",
+      "fieldName": "budgets",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "BudgetAdjustment",
+      "relationshipName": "budgetadjustment_approver",
+      "fieldName": "budgetAdjustments",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "PunchoutSession",
+      "relationshipName": "punchoutsession_user",
+      "fieldName": "punchoutSessions",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ConsignmentAdjustment",
+      "relationshipName": "employee_consignmentadjusters",
+      "fieldName": "consignmentAdjusters",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ConsignmentAdjustment",
+      "relationshipName": "employee_consignmentapprovers",
+      "fieldName": "consignmentApprovers",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "SupplierRebateScheme",
+      "relationshipName": "employee_rebateschemes",
+      "fieldName": "rebateSchemes",
+      "isOptional": false,
+      "feature": "Purchase Management"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": [
+        "employeeCode"
+      ],
+      "description": "employeeCode must be unique"
+    },
+    {
+      "type": "unique",
+      "fields": [
+        "email"
+      ],
+      "description": "email must be unique"
+    }
+  ]
+}

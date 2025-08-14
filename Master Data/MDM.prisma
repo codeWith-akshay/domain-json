@@ -1,0 +1,56 @@
+
+
+
+
+model MdmEntity {
+  id            Int            @id @default(autoincrement())
+  entityName    String         @unique
+  description   String
+  status        Status
+
+  mdmAttributes MdmAttribute[]
+  mdmWorkflows  MdmWorkflow[]
+  dynamicForms  DynamicForm[]
+}
+
+model MdmAttribute {
+  id            Int            @id @default(autoincrement())
+  entityId      Int
+  attributeName String
+  dataType      String
+  status        Status
+
+  entity        MdmEntity      @relation(fields: [entityId], references: [id])
+  dynamicForms  DynamicForm[]
+  integrations  Integration[]
+}
+
+model MdmWorkflow {
+  id          Int        @id @default(autoincrement())
+  entityId    Int
+  name        String
+  description String
+  status      Status
+
+  entity      MdmEntity  @relation(fields: [entityId], references: [id])
+}
+
+model DynamicForm {
+  id             Int          @id @default(autoincrement())
+  entityId       Int?
+  attributeId    Int?
+  formName       String
+  status         Status
+
+  entity         MdmEntity?     @relation(fields: [entityId], references: [id])
+  attribute      MdmAttribute?  @relation(fields: [attributeId], references: [id])
+}
+
+model Integration {
+  id             Int           @id @default(autoincrement())
+  attributeId    Int
+  integrationKey String
+  status         Status
+
+  attribute      MdmAttribute  @relation(fields: [attributeId], references: [id])
+}

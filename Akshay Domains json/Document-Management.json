@@ -1,0 +1,3349 @@
+[
+  {
+    "name": "User",
+    "label": "User",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "user_uploadedDocuments",
+        "fieldName": "uploadedDocuments",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "user_createdDocuments",
+        "fieldName": "createdDocuments",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DocumentVersion",
+        "relationshipName": "user_approvedVersions",
+        "fieldName": "approvedVersions",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DocumentVersion",
+        "relationshipName": "user_versionCreated",
+        "fieldName": "versionCreated",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DocumentPermission",
+        "relationshipName": "user_documentPermissions",
+        "fieldName": "documentPermissions",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DocumentPermission",
+        "relationshipName": "user_delegatedPermissions",
+        "fieldName": "delegatedPermissions",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Comment",
+        "relationshipName": "User_Comments",
+        "fieldName": "comments",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Comment",
+        "relationshipName": "ResolvedBy",
+        "fieldName": "resolvedComments",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExternalSharing",
+        "relationshipName": "SharedBy",
+        "fieldName": "sharedDocuments",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "OCRMetadata",
+        "relationshipName": "ProcessedBy",
+        "fieldName": "ocrProcessed",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Attachment",
+        "relationshipName": "UploadedBy",
+        "fieldName": "attachmentsUploaded",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DmsCategory",
+        "relationshipName": "CategoryCreatedBy",
+        "fieldName": "createdCategories",
+        "isOptional": false,
+        "feature": "Document Management System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Organization",
+    "label": "Organization",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "document_organization",
+        "fieldName": "documents",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DmsCategory",
+        "relationshipName": "dmscategory_organization",
+        "fieldName": "categories",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DocumentPermission",
+        "relationshipName": "documentpermission_permissions",
+        "fieldName": "permissions",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Workflow",
+        "relationshipName": "workflow_organization",
+        "fieldName": "workflows",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ApprovalChain",
+        "relationshipName": "approvalchain_organization",
+        "fieldName": "approvalChains",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Attachment",
+        "relationshipName": "attachment_organization",
+        "fieldName": "attachments",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Tag",
+        "relationshipName": "tag_organization",
+        "fieldName": "tags",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExternalSharing",
+        "relationshipName": "externalsharing_organization",
+        "fieldName": "externalSharings",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "OCRMetadata",
+        "relationshipName": "ocrmetadata_organization",
+        "fieldName": "ocrMetadata",
+        "isOptional": false,
+        "feature": "Document Management System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Document",
+    "label": "Document",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "slug",
+        "label": "Slug",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Slug is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "fileName",
+        "label": "Filename",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filename is required."
+          }
+        ]
+      },
+      {
+        "name": "filePath",
+        "label": "Filepath",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filepath is required."
+          }
+        ]
+      },
+      {
+        "name": "mimeType",
+        "label": "Mimetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Mimetype is required."
+          }
+        ]
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Size is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "checksum",
+        "label": "Checksum",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Checksum is required."
+          }
+        ]
+      },
+      {
+        "name": "isArchived",
+        "label": "Isarchived",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isarchived is required."
+          }
+        ]
+      },
+      {
+        "name": "accessLevel",
+        "label": "Accesslevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accesslevel is required."
+          }
+        ]
+      },
+      {
+        "name": "externalSharingEnabled",
+        "label": "Externalsharingenabled",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Externalsharingenabled is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "user_uploadedDocuments",
+        "fieldName": "uploadedBy",
+        "key": "uploadedById",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Organization",
+        "relationshipName": "document_organization",
+        "fieldName": "organization",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "organizationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "DmsCategory",
+        "relationshipName": "document_dmscategory",
+        "fieldName": "category",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "categoryId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Document",
+        "relationshipName": "DocumentHirachy",
+        "fieldName": "parentDocument",
+        "key": "parentDocument_id",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "DocumentHirachy",
+        "fieldName": "childrenDocuments",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "user_createdDocuments",
+        "fieldName": "creator",
+        "key": "creatorId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DocumentVersion",
+        "relationshipName": "documentversion_document",
+        "fieldName": "documentVersions",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DocumentPermission",
+        "relationshipName": "documentpermission_document",
+        "fieldName": "documentPermissions",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Comment",
+        "relationshipName": "comment_document",
+        "fieldName": "comments",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Attachment",
+        "relationshipName": "attachment_document",
+        "fieldName": "attachments",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ExternalSharing",
+        "relationshipName": "externalsharing_document",
+        "fieldName": "externalSharings",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "OCRMetadata",
+        "relationshipName": "ocrmetadata_document",
+        "fieldName": "ocrMetadata",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ApprovalChain",
+        "relationshipName": "document_approvalchain",
+        "fieldName": "approvalChain",
+        "isOptional": true,
+        "feature": "Document Management System",
+        "key": "approvalChainId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "DmsCategory",
+    "label": "DmsCategory",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "slug",
+        "label": "Slug",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Slug is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "categoryType",
+        "label": "Categorytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Categorytype is required."
+          }
+        ]
+      },
+      {
+        "name": "accessLevel",
+        "label": "Accesslevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accesslevel is required."
+          }
+        ]
+      },
+      {
+        "name": "isArchived",
+        "label": "Isarchived",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isarchived is required."
+          }
+        ]
+      },
+      {
+        "name": "externalSharingAllowed",
+        "label": "Externalsharingallowed",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Externalsharingallowed is required."
+          }
+        ]
+      },
+      {
+        "name": "categoryIcon",
+        "label": "Categoryicon",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "categoryColor",
+        "label": "Categorycolor",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "DmsCategory",
+        "relationshipName": "CategoryHierarchy",
+        "fieldName": "parentCategory",
+        "key": "parentCategoryId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DmsCategory",
+        "relationshipName": "CategoryHierarchy",
+        "fieldName": "childrenCategories",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Organization",
+        "relationshipName": "dmscategory_organization",
+        "fieldName": "organization",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "organizationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "CategoryCreatedBy",
+        "fieldName": "creator",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "creatorId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Attachment",
+        "relationshipName": "attachment_dmscategory",
+        "fieldName": "attachments",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "document_dmscategory",
+        "fieldName": "documents",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Tag",
+        "relationshipName": "tag_dmscategory",
+        "fieldName": "tagRelations",
+        "isOptional": false,
+        "feature": "Document Management System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "DocumentVersion",
+    "label": "DocumentVersion",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "versionNo",
+        "label": "Versionno",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Versionno is required."
+          }
+        ]
+      },
+      {
+        "name": "fileUrl",
+        "label": "Fileurl",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Fileurl is required."
+          }
+        ]
+      },
+      {
+        "name": "fileSize",
+        "label": "Filesize",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filesize is required."
+          }
+        ]
+      },
+      {
+        "name": "checksum",
+        "label": "Checksum",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Checksum is required."
+          }
+        ]
+      },
+      {
+        "name": "changeLog",
+        "label": "Changelog",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isCurrentVersion",
+        "label": "Iscurrentversion",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Iscurrentversion is required."
+          }
+        ]
+      },
+      {
+        "name": "mimeType",
+        "label": "Mimetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Mimetype is required."
+          }
+        ]
+      },
+      {
+        "name": "storageLocation",
+        "label": "Storagelocation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Storagelocation is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Approvalstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "approvedAt",
+        "label": "Approvedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "versionTags",
+        "label": "Versiontags",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Versiontags is required."
+          }
+        ]
+      },
+      {
+        "name": "versionCreatedAt",
+        "label": "Versioncreatedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Versioncreatedat is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Document",
+        "relationshipName": "documentversion_document",
+        "fieldName": "document",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "documentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "user_approvedVersions",
+        "fieldName": "approvedBy",
+        "key": "approvedById",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "user_versionCreated",
+        "fieldName": "versionCreatedBy",
+        "key": "versionCreatedById",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Attachment",
+        "relationshipName": "attachment_documentversion",
+        "fieldName": "attachments",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "OCRMetadata",
+        "relationshipName": "ocrmetadata_documentversion",
+        "fieldName": "ocrMetadata",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ApprovalChain",
+        "relationshipName": "documentversion_approvalchain",
+        "fieldName": "approvalChain",
+        "isOptional": true,
+        "feature": "Document Management System",
+        "key": "approvalChainId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "DocumentPermission",
+    "label": "DocumentPermission",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "permissionLevel",
+        "label": "Permissionlevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Permissionlevel is required."
+          }
+        ]
+      },
+      {
+        "name": "grantedAt",
+        "label": "Grantedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Grantedat is required."
+          }
+        ]
+      },
+      {
+        "name": "expiresAt",
+        "label": "Expiresat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "accessType",
+        "label": "Accesstype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accesstype is required."
+          }
+        ]
+      },
+      {
+        "name": "isInherited",
+        "label": "Isinherited",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isinherited is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "permissionScope",
+        "label": "Permissionscope",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Permissionscope is required."
+          }
+        ]
+      },
+      {
+        "name": "delegationExpiresAt",
+        "label": "Delegationexpiresat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "permissionSource",
+        "label": "Permissionsource",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Permissionsource is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Document",
+        "relationshipName": "documentpermission_document",
+        "fieldName": "document",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "documentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "user_documentPermissions",
+        "fieldName": "userPermissions",
+        "key": "userPermissionsId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Role",
+        "relationshipName": "documentpermission_role",
+        "fieldName": "role",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "roleId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Organization",
+        "relationshipName": "documentpermission_permissions",
+        "fieldName": "organization",
+        "key": "organizationId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "user_delegatedPermissions",
+        "fieldName": "userDelegated",
+        "key": "userDelegatedId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Document Management System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Comment",
+    "label": "Comment",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "content",
+        "label": "Content",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Content is required."
+          }
+        ]
+      },
+      {
+        "name": "isResolved",
+        "label": "Isresolved",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isresolved is required."
+          }
+        ]
+      },
+      {
+        "name": "resolvedAt",
+        "label": "Resolvedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "attachments",
+        "label": "Attachments",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attachments is required."
+          }
+        ]
+      },
+      {
+        "name": "mentions",
+        "label": "Mentions",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Mentions is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Priority is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "commentType",
+        "label": "Commenttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Commenttype is required."
+          }
+        ]
+      },
+      {
+        "name": "editedAt",
+        "label": "Editedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "editReason",
+        "label": "Editreason",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Document",
+        "relationshipName": "comment_document",
+        "fieldName": "document",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "documentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "User_Comments",
+        "fieldName": "user",
+        "key": "userId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Comment",
+        "relationshipName": "CommentHirachy",
+        "fieldName": "parentComment",
+        "key": "parentCommentId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Comment",
+        "relationshipName": "CommentHirachy",
+        "fieldName": "childrenComments",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ResolvedBy",
+        "fieldName": "resolvedBy",
+        "isOptional": true,
+        "feature": "Document Management System",
+        "key": "resolvedById",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Workflow",
+    "label": "Workflow",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "steps",
+        "label": "Steps",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Steps is required."
+          }
+        ]
+      },
+      {
+        "name": "triggers",
+        "label": "Triggers",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Triggers is required."
+          }
+        ]
+      },
+      {
+        "name": "conditions",
+        "label": "Conditions",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Conditions is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "notificationSettings",
+        "label": "Notificationsettings",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Notificationsettings is required."
+          }
+        ]
+      },
+      {
+        "name": "escalationPolicy",
+        "label": "Escalationpolicy",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Escalationpolicy is required."
+          }
+        ]
+      },
+      {
+        "name": "maxRetries",
+        "label": "Maxretries",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Maxretries is required."
+          }
+        ]
+      },
+      {
+        "name": "retryInterval",
+        "label": "Retryinterval",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Retryinterval is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Organization",
+        "relationshipName": "workflow_organization",
+        "fieldName": "organization",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "organizationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ApprovalChain",
+        "relationshipName": "workflow_approvalchain",
+        "fieldName": "approvalChain",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "approvalChainId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ApprovalChain",
+    "label": "ApprovalChain",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "steps",
+        "label": "Steps",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": false,
+        "isOptional": false,
+        "isUnique": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Steps is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "escalationPolicy",
+        "label": "Escalationpolicy",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": false,
+        "isOptional": false,
+        "isUnique": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Escalationpolicy is required."
+          }
+        ]
+      },
+      {
+        "name": "notificationSettings",
+        "label": "Notificationsettings",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": false,
+        "isOptional": false,
+        "isUnique": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Notificationsettings is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalType",
+        "label": "Approvaltype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Approvaltype is required."
+          }
+        ]
+      },
+      {
+        "name": "maxApprovers",
+        "label": "Maxapprovers",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Maxapprovers is required."
+          }
+        ]
+      },
+      {
+        "name": "minApprovers",
+        "label": "Minapprovers",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Minapprovers is required."
+          }
+        ]
+      },
+      {
+        "name": "timeoutDuration",
+        "label": "Timeoutduration",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Timeoutduration is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Priority is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Organization",
+        "relationshipName": "approvalchain_organization",
+        "fieldName": "organization",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "organizationId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "document_approvalchain",
+        "fieldName": "documents",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DocumentVersion",
+        "relationshipName": "documentversion_approvalchain",
+        "fieldName": "documentVersions",
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Workflow",
+        "relationshipName": "workflow_approvalchain",
+        "fieldName": "workflows",
+        "isOptional": false,
+        "feature": "Document Management System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Attachment",
+    "label": "Attachment",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "fileName",
+        "label": "Filename",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filename is required."
+          }
+        ]
+      },
+      {
+        "name": "filePath",
+        "label": "Filepath",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filepath is required."
+          }
+        ]
+      },
+      {
+        "name": "mimeType",
+        "label": "Mimetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Mimetype is required."
+          }
+        ]
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Size is required."
+          }
+        ]
+      },
+      {
+        "name": "uploadedAt",
+        "label": "Uploadedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Uploadedat is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "checksum",
+        "label": "Checksum",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Checksum is required."
+          }
+        ]
+      },
+      {
+        "name": "storageLocation",
+        "label": "Storagelocation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Storagelocation is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "attachmentType",
+        "label": "Attachmenttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Attachmenttype is required."
+          }
+        ]
+      },
+      {
+        "name": "externalUrl",
+        "label": "Externalurl",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Document",
+        "relationshipName": "attachment_document",
+        "fieldName": "document",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "documentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "UploadedBy",
+        "fieldName": "uploadedBy",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "uploadedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "DocumentVersion",
+        "relationshipName": "attachment_documentversion",
+        "fieldName": "version",
+        "isOptional": true,
+        "feature": "Document Management System",
+        "key": "versionId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Organization",
+        "relationshipName": "attachment_organization",
+        "fieldName": "organization",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "organizationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "DmsCategory",
+        "relationshipName": "attachment_dmscategory",
+        "fieldName": "category",
+        "isOptional": true,
+        "feature": "Document Management System",
+        "key": "categoryId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Tag",
+        "relationshipName": "tag_attachment",
+        "fieldName": "parentTag",
+        "key": "parentTagId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Document Management System"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Tag",
+    "label": "Tag",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "colorCode",
+        "label": "Colorcode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "usageCount",
+        "label": "Usagecount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Usagecount is required."
+          }
+        ]
+      },
+      {
+        "name": "slug",
+        "label": "Slug",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Slug is required."
+          }
+        ]
+      },
+      {
+        "name": "isSystemTag",
+        "label": "Issystemtag",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Issystemtag is required."
+          }
+        ]
+      },
+      {
+        "name": "isArchived",
+        "label": "Isarchived",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isarchived is required."
+          }
+        ]
+      },
+      {
+        "name": "accessLevel",
+        "label": "Accesslevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accesslevel is required."
+          }
+        ]
+      },
+      {
+        "name": "tagType",
+        "label": "Tagtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tagtype is required."
+          }
+        ]
+      },
+      {
+        "name": "tagScope",
+        "label": "Tagscope",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tagscope is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Organization",
+        "relationshipName": "tag_organization",
+        "fieldName": "organization",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "organizationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "DmsCategory",
+        "relationshipName": "tag_dmscategory",
+        "fieldName": "category",
+        "isOptional": true,
+        "feature": "Document Management System",
+        "key": "categoryId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Attachment",
+        "relationshipName": "tag_attachment",
+        "fieldName": "attachment",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Document Management System"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "user",
+        "relationshipName": "user_tagsCreatedBy",
+        "fieldName": "userCreatedBy",
+        "key": "userCreatedBy_Id",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": ""
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "user",
+        "relationshipName": "user_tagsUpdatedBy",
+        "fieldName": "userUpdatedBy",
+        "key": "userUpdatedBy_id",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": ""
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ExternalSharing",
+    "label": "ExternalSharing",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "sharedWithEmail",
+        "label": "Sharedwithemail",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sharedwithemail is required."
+          }
+        ]
+      },
+      {
+        "name": "sharedAt",
+        "label": "Sharedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sharedat is required."
+          }
+        ]
+      },
+      {
+        "name": "expiresAt",
+        "label": "Expiresat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "accessLevel",
+        "label": "Accesslevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accesslevel is required."
+          }
+        ]
+      },
+      {
+        "name": "token",
+        "label": "Token",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Token is required."
+          }
+        ]
+      },
+      {
+        "name": "isRevoked",
+        "label": "Isrevoked",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isrevoked is required."
+          }
+        ]
+      },
+      {
+        "name": "revokedAt",
+        "label": "Revokedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notificationSent",
+        "label": "Notificationsent",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Notificationsent is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "sharingPurpose",
+        "label": "Sharingpurpose",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sharingpurpose is required."
+          }
+        ]
+      },
+      {
+        "name": "sharingPlatform",
+        "label": "Sharingplatform",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sharingplatform is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Document",
+        "relationshipName": "externalsharing_document",
+        "fieldName": "document",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "documentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "SharedBy",
+        "fieldName": "sharedBy",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "sharedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Organization",
+        "relationshipName": "externalsharing_organization",
+        "fieldName": "organization",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "organizationId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "OCRMetadata",
+    "label": "OCRMetadata",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "extractedText",
+        "label": "Extractedtext",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Extractedtext is required."
+          }
+        ]
+      },
+      {
+        "name": "confidenceScore",
+        "label": "Confidencescore",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Confidencescore is required."
+          }
+        ]
+      },
+      {
+        "name": "language",
+        "label": "Language",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Language is required."
+          }
+        ]
+      },
+      {
+        "name": "processedAt",
+        "label": "Processedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Processedat is required."
+          }
+        ]
+      },
+      {
+        "name": "rawDataUrl",
+        "label": "Rawdataurl",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Rawdataurl is required."
+          }
+        ]
+      },
+      {
+        "name": "jsonData",
+        "label": "Jsondata",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Jsondata is required."
+          }
+        ]
+      },
+      {
+        "name": "errorDetails",
+        "label": "Errordetails",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "processingTime",
+        "label": "Processingtime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Processingtime is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "ocrEngine",
+        "label": "Ocrengine",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ocrengine is required."
+          }
+        ]
+      },
+      {
+        "name": "ocrVersion",
+        "label": "Ocrversion",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ocrversion is required."
+          }
+        ]
+      },
+      {
+        "name": "ocrStatus",
+        "label": "Ocrstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ocrstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Document",
+        "relationshipName": "ocrmetadata_document",
+        "fieldName": "document",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "documentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "ProcessedBy",
+        "fieldName": "processedBy",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "processedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "DocumentVersion",
+        "relationshipName": "ocrmetadata_documentversion",
+        "fieldName": "version",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "versionId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Organization",
+        "relationshipName": "ocrmetadata_organization",
+        "fieldName": "organization",
+        "isOptional": false,
+        "feature": "Document Management System",
+        "key": "organizationId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Role",
+    "label": "Role",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DocumentPermission",
+        "relationshipName": "documentpermission_role",
+        "fieldName": "documentPermissions",
+        "isOptional": false,
+        "feature": "Document Management System"
+      }
+    ],
+    "constraints": []
+  }
+]

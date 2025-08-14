@@ -1,0 +1,602 @@
+[
+  {
+    "name": "InspectionPlan",
+    "label": "Inspection Plan",
+    "description": "Plans for quality inspections and checks",
+    "type": "entity",
+    "uniqueFields": ["name"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the inspection plan",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the inspection plan",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "frequency",
+        "label": "Frequency",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "How often inspections should occur",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Frequency is required."
+          },
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Daily",
+                "value": "Daily"
+              },
+              {
+                "label": "Weekly",
+                "value": "Weekly"
+              },
+              {
+                "label": "Monthly",
+                "value": "Monthly"
+              },
+              {
+                "label": "Quarterly",
+                "value": "Quarterly"
+              },
+              {
+                "label": "Annually",
+                "value": "Annually"
+              }
+            ],
+            "errorMessage": "Please select a valid frequency."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the inspection plan",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "InspectionRecord",
+        "relationshipName": "inspectionPlan_inspectionRecords",
+        "fieldName": "inspectionRecords",
+        "key": "inspection_plan_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature":"quality-compliance"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name"],
+        "description": "Inspection plan name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "InspectionRecord",
+    "label": "Inspection Record",
+    "description": "Results of quality inspections",
+    "type": "entity",
+    "uniqueFields": ["inspection_plan_id", "date"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the inspection record",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date of the inspection",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Inspection date is required."
+          }
+        ]
+      },
+      {
+        "name": "result",
+        "label": "Result",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Results of the inspection",
+        "isVisible": true
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Additional remarks or comments",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Passed",
+        "description": "Current status of the inspection record",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Passed",
+                "value": "Passed"
+              },
+              {
+                "label": "Failed",
+                "value": "Failed"
+              },
+              {
+                "label": "Deferred",
+                "value": "Deferred"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "InspectionPlan",
+        "relationshipName": "inspectionPlan_inspectionRecords",
+        "fieldName": "inspectionPlan",
+        "key": "inspection_plan_id",
+        "fields": "id",
+        "labelFields": ["name"],
+        "isOptional": false,
+        "feature":"quality-compliance"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["inspection_plan_id", "date"],
+        "description": "Only one inspection record per plan per date"
+      }
+    ]
+  },
+  {
+    "name": "NonConformance",
+    "label": "Non-Conformance",
+    "description": "Records of quality deviations and non-conformance issues",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the non-conformance record",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "document_id",
+        "label": "Document ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "ID of the related document",
+        "isVisible": true
+      },
+      {
+        "name": "date_reported",
+        "label": "Date Reported",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date when the non-conformance was reported",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Date reported is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Description of the non-conformance issue",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Description is required."
+          }
+        ]
+      },
+      {
+        "name": "severity",
+        "label": "Severity",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "description": "Severity level of the non-conformance",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Severity is required."
+          },
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Low",
+                "value": "Low"
+              },
+              {
+                "label": "Medium",
+                "value": "Medium"
+              },
+              {
+                "label": "High",
+                "value": "High"
+              },
+              {
+                "label": "Critical",
+                "value": "Critical"
+              }
+            ],
+            "errorMessage": "Please select a valid severity level."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Open",
+        "description": "Current status of the non-conformance",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Open",
+                "value": "Open"
+              },
+              {
+                "label": "Investigating",
+                "value": "Investigating"
+              },
+              {
+                "label": "Resolved",
+                "value": "Resolved"
+              },
+              {
+                "label": "Closed",
+                "value": "Closed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Audit",
+        "relationshipName": "nonConformance_audits",
+        "fieldName": "audits",
+        "key": "non_conformance_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature":"quality-compliance"
+      }
+    ]
+  },
+  {
+    "name": "Audit",
+    "label": "Audit",
+    "description": "Quality and compliance audits",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the audit",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "audit_date",
+        "label": "Audit Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date of the audit",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Audit date is required."
+          }
+        ]
+      },
+      {
+        "name": "auditor",
+        "label": "Auditor",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the person conducting the audit",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Auditor is required."
+          }
+        ]
+      },
+      {
+        "name": "findings",
+        "label": "Findings",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Audit findings and observations",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Planned",
+        "description": "Current status of the audit",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Planned",
+                "value": "Planned"
+              },
+              {
+                "label": "In Progress",
+                "value": "In Progress"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "NonConformance",
+        "relationshipName": "nonConformance_audits",
+        "fieldName": "nonConformance",
+        "key": "non_conformance_id",
+        "fields": "id",
+        "labelFields": ["description"],
+        "isOptional": false,
+        "feature":"quality-compliance"
+      }
+    ]
+  },
+  {
+    "name": "Document",
+    "label": "Document",
+    "description": "Quality and compliance documentation",
+    "type": "entity",
+    "uniqueFields": ["name", "version"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the document",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the document",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Version of the document",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "file_path",
+        "label": "File Path",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Path to the document file",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "File path is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Draft",
+        "description": "Current status of the document",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Draft",
+                "value": "Draft"
+              },
+              {
+                "label": "Approved",
+                "value": "Approved"
+              },
+              {
+                "label": "Archived",
+                "value": "Archived"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["name", "version"],
+        "description": "Name and version combination must be unique"
+      }
+    ]
+  }
+]

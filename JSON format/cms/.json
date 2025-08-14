@@ -1,0 +1,287 @@
+[
+  {
+    "name": "User",
+    "label": "User",
+    "description": "User information including authentication details, role, and posts",
+    "type": "entity",
+    "uniqueFields": ["email"],
+    "isHistory": false,
+    "fields": [
+      {
+        "name": "id",
+        "label": "User ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the user",
+        "isVisible": false
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "User's full name",
+        "isVisible": true
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "isUnique": true,
+        "description": "User's email address",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Email is required."
+          },
+          {
+            "rule": "email",
+            "errorMessage": "Please enter a valid email address."
+          }
+        ]
+      },
+      {
+        "name": "emailVerified",
+        "label": "Email Verified",
+        "type": "date",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "Date and time the email was verified",
+        "isVisible": false
+      },
+      {
+        "name": "image",
+        "label": "Image",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "URL of the user's profile image",
+        "isVisible": false
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "type": "string",
+        "componentType": "PasswordField",
+        "isOptional": true,
+        "description": "User's password for authentication",
+        "isVisible": false
+      },
+      {
+        "name": "role",
+        "label": "Role",
+        "type": "enum",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "USER",
+        "description": "Role of the user within the system",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "User",
+                "value": "USER"
+              },
+              {
+                "label": "Admin",
+                "value": "ADMIN"
+              },
+              {
+                "label": "Editor",
+                "value": "EDITOR"
+              }
+            ],
+            "errorMessage": "Invalid role selection."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Post",
+        "relationshipName": "posts",
+        "fieldName": "authorId",
+        "key": "id",
+        "labelFields": ["title"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Post",
+    "label": "Post",
+    "description": "Blog post containing content, categories, and author information",
+    "type": "entity",
+    "uniqueFields": ["slug"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Post ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the post",
+        "isVisible": false
+      },
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Title of the post",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "slug",
+        "label": "Slug",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "isUnique": true,
+        "description": "URL-friendly version of the title",
+        "isVisible": false
+      },
+      {
+        "name": "content",
+        "label": "Content",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "Main content of the post",
+        "isVisible": true
+      },
+      {
+        "name": "excerpt",
+        "label": "Excerpt",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Short summary or introduction of the post",
+        "isVisible": true
+      },
+      {
+        "name": "published",
+        "label": "Published",
+        "type": "boolean",
+        "componentType": "Checkbox",
+        "isOptional": true,
+        "defaultValue": false,
+        "description": "Indicates whether the post is published or not",
+        "isVisible": true
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "User",
+        "relationshipName": "author",
+        "fieldName": "authorId",
+        "key": "id",
+        "labelFields": ["email"],
+        "fields": "id",
+        "isOptional": false
+      },
+      {
+        "type": "many-to-many",
+        "relatedEntity": "Category",
+        "relationshipName": "categories",
+        "fieldName": "categoryIds",
+        "key": "id",
+        "labelFields": ["name"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Category",
+    "label": "Category",
+    "description": "Category for blog posts, helps in organizing content",
+    "type": "entity",
+    "uniqueFields": ["slug"],
+    "isHistory": false,
+    "fields": [
+      {
+        "name": "id",
+        "label": "Category ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the category",
+        "isVisible": false
+      },
+      {
+        "name": "name",
+        "label": "Category Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the category",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Category name is required."
+          }
+        ]
+      },
+      {
+        "name": "slug",
+        "label": "Slug",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "isUnique": true,
+        "description": "URL-friendly version of the category name",
+        "isVisible": false
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Brief description of the category",
+        "isVisible": true
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Post",
+        "relationshipName": "posts",
+        "fieldName": "categoryIds",
+        "key": "id",
+        "labelFields": ["title"],
+        "fields": "id",
+        "isOptional": true
+      }
+    ],
+    "constraints": []
+  }
+]

@@ -1,0 +1,504 @@
+[
+  {
+    "name": "WorkflowDefinition",
+    "label": "Workflow Definition",
+    "description": "Definitions and templates for approval workflows",
+    "type": "entity",
+    "uniqueFields": [
+      "name"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the workflow definition",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Name of the workflow",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Description of the workflow",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Draft",
+        "description": "Current status of the workflow definition",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Draft",
+                "value": "Draft"
+              },
+              {
+                "label": "Published",
+                "value": "Published"
+              },
+              {
+                "label": "Disabled",
+                "value": "Disabled"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "WorkflowInstance",
+        "relationshipName": "workflowDefinition_WorkflowInstance",
+        "fieldName": "workflowInstances",
+        "key": "definition_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "workflow-approval"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ApprovalRule",
+        "relationshipName": "workflowDefinition_approvalRules",
+        "fieldName": "approvalRules",
+        "key": "workflow_definition_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "workflow-approval"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "name"
+        ],
+        "description": "Workflow name must be unique"
+      }
+    ]
+  },
+  {
+    "name": "WorkflowInstance",
+    "label": "Workflow Instance",
+    "description": "Running instances of workflow definitions",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the workflow instance",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "entity_type",
+        "label": "Entity Type",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Type of entity this workflow applies to",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Entity type is required."
+          }
+        ]
+      },
+      {
+        "name": "entity_id",
+        "label": "Entity ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the entity this workflow applies to",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Entity ID is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the workflow instance",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Completed",
+                "value": "Completed"
+              },
+              {
+                "label": "Cancelled",
+                "value": "Cancelled"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      },
+      {
+        "name": "started_at",
+        "label": "Started At",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "defaultValue": "2025-05-20 11:26:44",
+        "description": "When the workflow instance was started",
+        "isVisible": true
+      },
+      {
+        "name": "completed_at",
+        "label": "Completed At",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "When the workflow instance was completed",
+        "isVisible": true
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkflowDefinition",
+        "relationshipName": "workflowDefinition_WorkflowInstance",
+        "fieldName": "workflowDefinition",
+        "key": "definition_id",
+        "fields": "id",
+        "labelFields": [
+          "name"
+        ],
+        "isOptional": false,
+        "feature": "workflow-approval"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ApprovalTask",
+        "relationshipName": "workflowInstance_approvalTasks",
+        "fieldName": "approvalTasks",
+        "key": "instance_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "workflow-approval"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ApprovalRule",
+    "label": "Approval Rule",
+    "description": "Rules defining approval steps in workflows",
+    "type": "entity",
+    "uniqueFields": [
+      "workflow_definition_id",
+      "sequence"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the approval rule",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "approver_role_id",
+        "label": "Approver Role ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the role that can approve",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Approver role ID is required."
+          }
+        ]
+      },
+      {
+        "name": "condition",
+        "label": "Condition",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Condition for when this rule applies",
+        "isVisible": true
+      },
+      {
+        "name": "sequence",
+        "label": "Sequence",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Order of execution for this rule",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sequence is required."
+          },
+          {
+            "rule": "min",
+            "value": 1,
+            "errorMessage": "Sequence must be at least 1."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the approval rule",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkflowDefinition",
+        "relationshipName": "workflowDefinition_approvalRules",
+        "fieldName": "workflowDefinition",
+        "key": "workflow_definition_id",
+        "fields": "id",
+        "labelFields": [
+          "name"
+        ],
+        "isOptional": false,
+        "feature": "workflow-approval"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ApprovalTask",
+        "relationshipName": "approvalRules_approvalTasks",
+        "fieldName": "approvalTasks",
+        "key": "rule_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "workflow-approval"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "workflow_definition_id",
+          "sequence"
+        ],
+        "description": "Sequence must be unique for each workflow definition"
+      }
+    ]
+  },
+  {
+    "name": "ApprovalTask",
+    "label": "Approval Task",
+    "description": "Individual approval tasks within workflow instances",
+    "type": "entity",
+    "uniqueFields": [
+      "instance_id",
+      "rule_id"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the approval task",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "approver_id",
+        "label": "Approver ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the user who needs to approve",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Approver ID is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Pending",
+        "description": "Current status of the approval task",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "Pending"
+              },
+              {
+                "label": "Approved",
+                "value": "Approved"
+              },
+              {
+                "label": "Rejected",
+                "value": "Rejected"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      },
+      {
+        "name": "action_date",
+        "label": "Action Date",
+        "type": "dateTime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "Date and time when action was taken",
+        "isVisible": true
+      },
+      {
+        "name": "comments",
+        "label": "Comments",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Comments from the approver",
+        "isVisible": true
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkflowInstance",
+        "relationshipName": "workflowInstance_approvalTasks",
+        "fieldName": "workflowInstance",
+        "key": "instance_id",
+        "fields": "id",
+        "isOptional": false,
+        "feature": "workflow-approval"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ApprovalRule",
+        "relationshipName": "approvalRules_approvalTasks",
+        "fieldName": "approvalRule",
+        "key": "rule_id",
+        "fields": "id",
+        "isOptional": false,
+        "feature": "workflow-approval"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "instance_id",
+          "rule_id"
+        ],
+        "description": "Only one approval task per rule per workflow instance"
+      }
+    ]
+  }
+]

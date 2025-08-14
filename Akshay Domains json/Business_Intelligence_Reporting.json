@@ -1,0 +1,3786 @@
+[
+  {
+    "name": "BI_Dashboard",
+    "label": "BI_Dashboard",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "ownerId",
+        "label": "Ownerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ownerid is required."
+          }
+        ]
+      },
+      {
+        "name": "isPublic",
+        "label": "Ispublic",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ispublic is required."
+          }
+        ]
+      },
+      {
+        "name": "filters",
+        "label": "Filters",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "layoutConfig",
+        "label": "Layoutconfig",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "accessRoles",
+        "label": "Accessroles",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accessroles is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "lastAccessedAt",
+        "label": "Lastaccessedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "favoriteCount",
+        "label": "Favoritecount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Favoritecount is required."
+          }
+        ]
+      },
+      {
+        "name": "sharedWith",
+        "label": "Sharedwith",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sharedwith is required."
+          }
+        ]
+      },
+      {
+        "name": "colorTheme",
+        "label": "Colortheme",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "icon",
+        "label": "Icon",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "dashboardType",
+        "label": "Dashboardtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isArchived",
+        "label": "Isarchived",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isarchived is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_Widget",
+        "relationshipName": "bi_widget_bi_dashboard",
+        "fieldName": "widgets",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BI_Widget",
+    "label": "BI_Widget",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "type",
+        "label": "Type",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Type is required."
+          }
+        ]
+      },
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "config",
+        "label": "Config",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "positionX",
+        "label": "Positionx",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Positionx is required."
+          }
+        ]
+      },
+      {
+        "name": "positionY",
+        "label": "Positiony",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Positiony is required."
+          }
+        ]
+      },
+      {
+        "name": "width",
+        "label": "Width",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Width is required."
+          }
+        ]
+      },
+      {
+        "name": "height",
+        "label": "Height",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Height is required."
+          }
+        ]
+      },
+      {
+        "name": "refreshInterval",
+        "label": "Refreshinterval",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "chartType",
+        "label": "Charttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "colorScheme",
+        "label": "Colorscheme",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "drilldownConfig",
+        "label": "Drilldownconfig",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isVisible",
+        "label": "Isvisible",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isvisible is required."
+          }
+        ]
+      },
+      {
+        "name": "order",
+        "label": "Order",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Order is required."
+          }
+        ]
+      },
+      {
+        "name": "aggregationType",
+        "label": "Aggregationtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "valueFormat",
+        "label": "Valueformat",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "filterOverrides",
+        "label": "Filteroverrides",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_Dashboard",
+        "relationshipName": "bi_widget_bi_dashboard",
+        "fieldName": "dashboard",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting",
+        "key": "dashboardId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_DataSource",
+        "relationshipName": "bi_widget_bi_datasource",
+        "fieldName": "dataSource",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting",
+        "key": "dataSourceId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_KPI",
+        "relationshipName": "bi_widget_bi_kpi",
+        "fieldName": "kpi",
+        "isOptional": true,
+        "feature": "Business Intelligence Reporting",
+        "key": "kpiId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_Report",
+        "relationshipName": "WidgetReports",
+        "fieldName": "reports",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BI_Report",
+    "label": "BI_Report",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "ownerId",
+        "label": "Ownerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ownerid is required."
+          }
+        ]
+      },
+      {
+        "name": "query",
+        "label": "Query",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Query is required."
+          }
+        ]
+      },
+      {
+        "name": "parameters",
+        "label": "Parameters",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "format",
+        "label": "Format",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Format is required."
+          }
+        ]
+      },
+      {
+        "name": "scheduleId",
+        "label": "Scheduleid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "accessRoles",
+        "label": "Accessroles",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accessroles is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "lastRunAt",
+        "label": "Lastrunat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "outputLocation",
+        "label": "Outputlocation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isScheduled",
+        "label": "Isscheduled",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isscheduled is required."
+          }
+        ]
+      },
+      {
+        "name": "isPublic",
+        "label": "Ispublic",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ispublic is required."
+          }
+        ]
+      },
+      {
+        "name": "reportType",
+        "label": "Reporttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "favoriteCount",
+        "label": "Favoritecount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Favoritecount is required."
+          }
+        ]
+      },
+      {
+        "name": "isArchived",
+        "label": "Isarchived",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isarchived is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_DataSource",
+        "relationshipName": "bi_report_bi_datasource",
+        "fieldName": "dataSource",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting",
+        "key": "dataSourceId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-one",
+        "relatedEntity": "BI_ReportSchedule",
+        "relationshipName": "bi_report_bi_reportschedule",
+        "fieldName": "schedule",
+        "isOptional": true,
+        "feature": "Business Intelligence Reporting"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_Widget",
+        "relationshipName": "WidgetReports",
+        "fieldName": "widgets",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_Alert",
+        "relationshipName": "bi_alert_bi_report",
+        "fieldName": "alerts",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BI_ReportSchedule",
+    "label": "BI_ReportSchedule",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "cronExpression",
+        "label": "Cronexpression",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Cronexpression is required."
+          }
+        ]
+      },
+      {
+        "name": "timezone",
+        "label": "Timezone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Timezone is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "lastRunAt",
+        "label": "Lastrunat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "nextRunAt",
+        "label": "Nextrunat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "startDate",
+        "label": "Startdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "endDate",
+        "label": "Enddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "runHistory",
+        "label": "Runhistory",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notificationEmails",
+        "label": "Notificationemails",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Notificationemails is required."
+          }
+        ]
+      },
+      {
+        "name": "retryCount",
+        "label": "Retrycount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Retrycount is required."
+          }
+        ]
+      },
+      {
+        "name": "maxRetries",
+        "label": "Maxretries",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Maxretries is required."
+          }
+        ]
+      },
+      {
+        "name": "lastError",
+        "label": "Lasterror",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "scheduleType",
+        "label": "Scheduletype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Scheduletype is required."
+          }
+        ]
+      },
+      {
+        "name": "isPaused",
+        "label": "Ispaused",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ispaused is required."
+          }
+        ]
+      },
+      {
+        "name": "escalationPolicy",
+        "label": "Escalationpolicy",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-one",
+        "relatedEntity": "BI_Report",
+        "relationshipName": "bi_report_bi_reportschedule",
+        "fieldName": "report",
+        "key": "reportId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BI_DataSource",
+    "label": "BI_DataSource",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "type",
+        "label": "Type",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Type is required."
+          }
+        ]
+      },
+      {
+        "name": "connectionDetails",
+        "label": "Connectiondetails",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Connectiondetails is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "ownerId",
+        "label": "Ownerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ownerid is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "lastTestedAt",
+        "label": "Lasttestedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "usageCount",
+        "label": "Usagecount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Usagecount is required."
+          }
+        ]
+      },
+      {
+        "name": "sourceSystem",
+        "label": "Sourcesystem",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "schemaName",
+        "label": "Schemaname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tableName",
+        "label": "Tablename",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "authenticationType",
+        "label": "Authenticationtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "apiEndpoint",
+        "label": "Apiendpoint",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "refreshInterval",
+        "label": "Refreshinterval",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "dataFormat",
+        "label": "Dataformat",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isExternal",
+        "label": "Isexternal",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isexternal is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_Report",
+        "relationshipName": "bi_report_bi_datasource",
+        "fieldName": "reports",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_KPI",
+        "relationshipName": "bi_kpi_bi_datasource",
+        "fieldName": "kpis",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_Widget",
+        "relationshipName": "bi_widget_bi_datasource",
+        "fieldName": "widgets",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_DataPipeline",
+        "relationshipName": "PipelineSource",
+        "fieldName": "pipelines",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_DataQuality",
+        "relationshipName": "bi_dataquality_bi_datasource",
+        "fieldName": "dataQuality",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_MLModel",
+        "relationshipName": "bi_mlmodel_bi_datasource",
+        "fieldName": "mlModels",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BI_KPI",
+    "label": "BI_KPI",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "expression",
+        "label": "Expression",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Expression is required."
+          }
+        ]
+      },
+      {
+        "name": "targetValue",
+        "label": "Targetvalue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "thresholdWarning",
+        "label": "Thresholdwarning",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "thresholdCritical",
+        "label": "Thresholdcritical",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "unit",
+        "label": "Unit",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "refreshInterval",
+        "label": "Refreshinterval",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "lastCalculatedAt",
+        "label": "Lastcalculatedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "ownerId",
+        "label": "Ownerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ownerid is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "kpiType",
+        "label": "Kpitype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Kpitype is required."
+          }
+        ]
+      },
+      {
+        "name": "aggregationPeriod",
+        "label": "Aggregationperiod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Aggregationperiod is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "color",
+        "label": "Color",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "displayOrder",
+        "label": "Displayorder",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_DataSource",
+        "relationshipName": "bi_kpi_bi_datasource",
+        "fieldName": "dataSource",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting",
+        "key": "dataSourceId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_Widget",
+        "relationshipName": "bi_widget_bi_kpi",
+        "fieldName": "widgets",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_Alert",
+        "relationshipName": "bi_alert_bi_kpi",
+        "fieldName": "alerts",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BI_UserAccess",
+    "label": "BI_UserAccess",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "userId",
+        "label": "Userid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Userid is required."
+          }
+        ]
+      },
+      {
+        "name": "dashboardIds",
+        "label": "Dashboardids",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Dashboardids is required."
+          }
+        ]
+      },
+      {
+        "name": "reportIds",
+        "label": "Reportids",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reportids is required."
+          }
+        ]
+      },
+      {
+        "name": "roles",
+        "label": "Roles",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Roles is required."
+          }
+        ]
+      },
+      {
+        "name": "accessLevel",
+        "label": "Accesslevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accesslevel is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "lastAccessedAt",
+        "label": "Lastaccessedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "favoriteDashboards",
+        "label": "Favoritedashboards",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Favoritedashboards is required."
+          }
+        ]
+      },
+      {
+        "name": "favoriteReports",
+        "label": "Favoritereports",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Favoritereports is required."
+          }
+        ]
+      },
+      {
+        "name": "notificationSettings",
+        "label": "Notificationsettings",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "delegatedTo",
+        "label": "Delegatedto",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Delegatedto is required."
+          }
+        ]
+      },
+      {
+        "name": "expiresAt",
+        "label": "Expiresat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "constraints": []
+  },
+  {
+    "name": "BI_DataWarehouse",
+    "label": "BI_DataWarehouse",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "sourceSystems",
+        "label": "Sourcesystems",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sourcesystems is required."
+          }
+        ]
+      },
+      {
+        "name": "schemaDetails",
+        "label": "Schemadetails",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "refreshSchedule",
+        "label": "Refreshschedule",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "storageType",
+        "label": "Storagetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Storagetype is required."
+          }
+        ]
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "ownerId",
+        "label": "Ownerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ownerid is required."
+          }
+        ]
+      },
+      {
+        "name": "retentionPolicy",
+        "label": "Retentionpolicy",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "encryptionDetails",
+        "label": "Encryptiondetails",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "accessRoles",
+        "label": "Accessroles",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accessroles is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BI_DataPipeline",
+        "relationshipName": "PipelineTarget",
+        "fieldName": "pipelines",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BI_DataPipeline",
+    "label": "BI_DataPipeline",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "scheduleCron",
+        "label": "Schedulecron",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Schedulecron is required."
+          }
+        ]
+      },
+      {
+        "name": "lastRunStatus",
+        "label": "Lastrunstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "lastRunTime",
+        "label": "Lastruntime",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "nextRunTime",
+        "label": "Nextruntime",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "transformationScript",
+        "label": "Transformationscript",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "errorLog",
+        "label": "Errorlog",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "retryCount",
+        "label": "Retrycount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Retrycount is required."
+          }
+        ]
+      },
+      {
+        "name": "maxRetries",
+        "label": "Maxretries",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Maxretries is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_DataSource",
+        "relationshipName": "PipelineSource",
+        "fieldName": "sourceDataSource",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting",
+        "key": "sourceDataSourceId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_DataWarehouse",
+        "relationshipName": "PipelineTarget",
+        "fieldName": "targetDataWarehouse",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting",
+        "key": "targetDataWarehouseId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BI_DataLake",
+    "label": "BI_DataLake",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "storageLocation",
+        "label": "Storagelocation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Storagelocation is required."
+          }
+        ]
+      },
+      {
+        "name": "dataFormat",
+        "label": "Dataformat",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Dataformat is required."
+          }
+        ]
+      },
+      {
+        "name": "retentionPolicy",
+        "label": "Retentionpolicy",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "ownerId",
+        "label": "Ownerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ownerid is required."
+          }
+        ]
+      },
+      {
+        "name": "accessRoles",
+        "label": "Accessroles",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Accessroles is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "encryptionDetails",
+        "label": "Encryptiondetails",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "ingestionMethod",
+        "label": "Ingestionmethod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "refreshInterval",
+        "label": "Refreshinterval",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "constraints": []
+  },
+  {
+    "name": "BI_Alert",
+    "label": "BI_Alert",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "conditionExpression",
+        "label": "Conditionexpression",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Conditionexpression is required."
+          }
+        ]
+      },
+      {
+        "name": "thresholdValue",
+        "label": "Thresholdvalue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "alertType",
+        "label": "Alerttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Alerttype is required."
+          }
+        ]
+      },
+      {
+        "name": "recipients",
+        "label": "Recipients",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Recipients is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "lastTriggeredAt",
+        "label": "Lasttriggeredat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "frequency",
+        "label": "Frequency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Frequency is required."
+          }
+        ]
+      },
+      {
+        "name": "escalationPolicy",
+        "label": "Escalationpolicy",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_KPI",
+        "relationshipName": "bi_alert_bi_kpi",
+        "fieldName": "kpi",
+        "isOptional": true,
+        "feature": "Business Intelligence Reporting",
+        "key": "kpiId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_Report",
+        "relationshipName": "bi_alert_bi_report",
+        "fieldName": "report",
+        "isOptional": true,
+        "feature": "Business Intelligence Reporting",
+        "key": "reportId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BI_DataQuality",
+    "label": "BI_DataQuality",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "ruleDefinition",
+        "label": "Ruledefinition",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ruledefinition is required."
+          }
+        ]
+      },
+      {
+        "name": "lastCheckAt",
+        "label": "Lastcheckat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "issueCount",
+        "label": "Issuecount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Issuecount is required."
+          }
+        ]
+      },
+      {
+        "name": "severityLevel",
+        "label": "Severitylevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Severitylevel is required."
+          }
+        ]
+      },
+      {
+        "name": "ownerId",
+        "label": "Ownerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ownerid is required."
+          }
+        ]
+      },
+      {
+        "name": "remediationSteps",
+        "label": "Remediationsteps",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "notificationSettings",
+        "label": "Notificationsettings",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_DataSource",
+        "relationshipName": "bi_dataquality_bi_datasource",
+        "fieldName": "dataSource",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting",
+        "key": "dataSourceId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BI_Collaboration",
+    "label": "BI_Collaboration",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "objectType",
+        "label": "Objecttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Objecttype is required."
+          }
+        ]
+      },
+      {
+        "name": "objectId",
+        "label": "Objectid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Objectid is required."
+          }
+        ]
+      },
+      {
+        "name": "userId",
+        "label": "Userid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Userid is required."
+          }
+        ]
+      },
+      {
+        "name": "comment",
+        "label": "Comment",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Comment is required."
+          }
+        ]
+      },
+      {
+        "name": "timestamp",
+        "label": "Timestamp",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Timestamp is required."
+          }
+        ]
+      },
+      {
+        "name": "actionType",
+        "label": "Actiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Actiontype is required."
+          }
+        ]
+      },
+      {
+        "name": "parentCommentId",
+        "label": "Parentcommentid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isResolved",
+        "label": "Isresolved",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isresolved is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "constraints": []
+  },
+  {
+    "name": "BI_AccessAudit",
+    "label": "BI_AccessAudit",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "userId",
+        "label": "Userid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Userid is required."
+          }
+        ]
+      },
+      {
+        "name": "objectType",
+        "label": "Objecttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Objecttype is required."
+          }
+        ]
+      },
+      {
+        "name": "objectId",
+        "label": "Objectid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Objectid is required."
+          }
+        ]
+      },
+      {
+        "name": "actionType",
+        "label": "Actiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Actiontype is required."
+          }
+        ]
+      },
+      {
+        "name": "timestamp",
+        "label": "Timestamp",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Timestamp is required."
+          }
+        ]
+      },
+      {
+        "name": "ipAddress",
+        "label": "Ipaddress",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "deviceInfo",
+        "label": "Deviceinfo",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "outcome",
+        "label": "Outcome",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Outcome is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "constraints": []
+  },
+  {
+    "name": "BI_MLModel",
+    "label": "BI_MLModel",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "modelType",
+        "label": "Modeltype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Modeltype is required."
+          }
+        ]
+      },
+      {
+        "name": "modelVersion",
+        "label": "Modelversion",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Modelversion is required."
+          }
+        ]
+      },
+      {
+        "name": "accuracyMetrics",
+        "label": "Accuracymetrics",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "lastTrainedAt",
+        "label": "Lasttrainedat",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "ownerId",
+        "label": "Ownerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ownerid is required."
+          }
+        ]
+      },
+      {
+        "name": "deploymentStatus",
+        "label": "Deploymentstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Deploymentstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      },
+      {
+        "name": "inputFeatures",
+        "label": "Inputfeatures",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "outputMetrics",
+        "label": "Outputmetrics",
+        "type": "json",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BI_DataSource",
+        "relationshipName": "bi_mlmodel_bi_datasource",
+        "fieldName": "trainingDataSource",
+        "isOptional": false,
+        "feature": "Business Intelligence Reporting",
+        "key": "trainingDataSourceId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  }
+]

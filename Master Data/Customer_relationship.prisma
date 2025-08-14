@@ -1,0 +1,81 @@
+
+
+model LeadSource {
+  id          Int      @id @default(autoincrement())
+  sourceName  String   @unique
+  description String
+  status      Status
+
+  leads       Lead[]
+}
+
+model Campaign {
+  id           Int       @id @default(autoincrement())
+  campaignName String
+  startDate    DateTime
+  status       Status
+
+  leads        Lead[]
+  opportunities Opportunity[]
+}
+
+model Contact {
+  id        Int     @id @default(autoincrement())
+  firstName String
+  lastName  String
+  email     String  @unique
+  status    Status
+
+  opportunities Opportunity[]
+  cases         Case[]
+}
+
+model Territory {
+  id            Int     @id @default(autoincrement())
+  territoryCode String  @unique
+  description   String
+  status        Status
+
+  opportunities Opportunity[]
+}
+
+model AccountSegment {
+  id          Int     @id @default(autoincrement())
+  segmentName String  @unique
+  criteria    String
+  status      Status
+
+  // Add relations if any, e.g., pricingRules or marketingAnalysis
+}
+
+// Example models to illustrate relations:
+
+model Lead {
+  id            Int        @id @default(autoincrement())
+  leadSourceId  Int
+  campaignId    Int?
+  status        Status
+
+  leadSource    LeadSource @relation(fields: [leadSourceId], references: [id])
+  campaign      Campaign?  @relation(fields: [campaignId], references: [id])
+}
+
+model Opportunity {
+  id            Int        @id @default(autoincrement())
+  campaignId    Int
+  contactId     Int
+  territoryId   Int
+  status        Status
+
+  campaign      Campaign   @relation(fields: [campaignId], references: [id])
+  contact       Contact    @relation(fields: [contactId], references: [id])
+  territory     Territory  @relation(fields: [territoryId], references: [id])
+}
+
+model Case {
+  id        Int      @id @default(autoincrement())
+  contactId Int
+  status    Status
+
+  contact   Contact  @relation(fields: [contactId], references: [id])
+}

@@ -1,0 +1,6776 @@
+[
+  {
+    "name": "DemandPlan",
+    "label": "DemandPlan",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "forecastPeriod",
+        "label": "Forecastperiod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Forecastperiod is required."
+          }
+        ]
+      },
+      {
+        "name": "forecastQuantity",
+        "label": "Forecastquantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Forecastquantity is required."
+          }
+        ]
+      },
+      {
+        "name": "historicalSales",
+        "label": "Historicalsales",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "seasonalityFactor",
+        "label": "Seasonalityfactor",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "forecastMethod",
+        "label": "Forecastmethod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "confidenceLevel",
+        "label": "Confidencelevel",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "forecastSource",
+        "label": "Forecastsource",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ItemMaster",
+        "relationshipName": "demandplan_itemmaster",
+        "fieldName": "product",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Customer",
+        "relationshipName": "demandplan_customer",
+        "fieldName": "customer",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "customerId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SalesOrder",
+        "relationshipName": "demandplan_salesorder",
+        "fieldName": "salesOrders",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "SupplyPlan",
+    "label": "SupplyPlan",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "planPeriod",
+        "label": "Planperiod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Planperiod is required."
+          }
+        ]
+      },
+      {
+        "name": "plannedQuantity",
+        "label": "Plannedquantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Plannedquantity is required."
+          }
+        ]
+      },
+      {
+        "name": "supplySourceType",
+        "label": "Supplysourcetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Supplysourcetype is required."
+          }
+        ]
+      },
+      {
+        "name": "leadTimeDays",
+        "label": "Leadtimedays",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Leadtimedays is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Priority is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ItemMaster",
+        "relationshipName": "supplyplan_itemmaster",
+        "fieldName": "product",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Vendor",
+        "relationshipName": "supplyplan_vendor",
+        "fieldName": "vendor",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "vendorId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ProductionPlan",
+        "relationshipName": "supplyplan_productionplan",
+        "fieldName": "productionPlan",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productionPlanId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "supplyplan_purchaseorder",
+        "fieldName": "procurementOrders",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "InventoryPlan",
+    "label": "InventoryPlan",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "planPeriod",
+        "label": "Planperiod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Planperiod is required."
+          }
+        ]
+      },
+      {
+        "name": "safetyStock",
+        "label": "Safetystock",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Safetystock is required."
+          }
+        ]
+      },
+      {
+        "name": "reorderPoint",
+        "label": "Reorderpoint",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reorderpoint is required."
+          }
+        ]
+      },
+      {
+        "name": "maxStockLevel",
+        "label": "Maxstocklevel",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Maxstocklevel is required."
+          }
+        ]
+      },
+      {
+        "name": "currentStock",
+        "label": "Currentstock",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currentstock is required."
+          }
+        ]
+      },
+      {
+        "name": "reservedStock",
+        "label": "Reservedstock",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reservedstock is required."
+          }
+        ]
+      },
+      {
+        "name": "valuationMethod",
+        "label": "Valuationmethod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Valuationmethod is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ItemMaster",
+        "relationshipName": "inventoryplan_itemmaster",
+        "fieldName": "product",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "inventoryplan_location",
+        "fieldName": "location",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "locationId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "InventoryTransaction",
+        "relationshipName": "inventoryplan_inventorytransaction",
+        "fieldName": "inventoryTransactions",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ProductionPlan",
+    "label": "ProductionPlan",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "planPeriod",
+        "label": "Planperiod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Planperiod is required."
+          }
+        ]
+      },
+      {
+        "name": "plannedQuantity",
+        "label": "Plannedquantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Plannedquantity is required."
+          }
+        ]
+      },
+      {
+        "name": "capacityUtilization",
+        "label": "Capacityutilization",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "startDate",
+        "label": "Startdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Startdate is required."
+          }
+        ]
+      },
+      {
+        "name": "endDate",
+        "label": "Enddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Enddate is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Priority is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ItemMaster",
+        "relationshipName": "productionplan_itemmaster",
+        "fieldName": "product",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "productionplan_workcenter",
+        "fieldName": "workCenter",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "workCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BOM",
+        "relationshipName": "productionplan_bom",
+        "fieldName": "bom",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "bomId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProductionOrder",
+        "relationshipName": "productionplan_productionorder",
+        "fieldName": "productionOrders",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyPlan",
+        "relationshipName": "supplyplan_productionplan",
+        "fieldName": "supplyPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DigitalTwinSimulation",
+        "relationshipName": "digitaltwinsimulation_productionplan",
+        "fieldName": "digitalTwinSimulations",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "TransportationPlan",
+    "label": "TransportationPlan",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "planDate",
+        "label": "Plandate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Plandate is required."
+          }
+        ]
+      },
+      {
+        "name": "plannedQuantity",
+        "label": "Plannedquantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Plannedquantity is required."
+          }
+        ]
+      },
+      {
+        "name": "transportMode",
+        "label": "Transportmode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Transportmode is required."
+          }
+        ]
+      },
+      {
+        "name": "estimatedCost",
+        "label": "Estimatedcost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Priority is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Shipment",
+        "relationshipName": "transportationplan_shipment",
+        "fieldName": "shipment",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "shipmentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "TransportationPlan_originLocation",
+        "fieldName": "originLocation",
+        "key": "originLocationId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "Destination",
+        "fieldName": "destinationLocation",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "destinationLocationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Carrier",
+        "relationshipName": "transportationplan_carrier",
+        "fieldName": "carrier",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "carrierId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ProcurementPlan",
+    "label": "ProcurementPlan",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "planPeriod",
+        "label": "Planperiod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Planperiod is required."
+          }
+        ]
+      },
+      {
+        "name": "plannedQuantity",
+        "label": "Plannedquantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Plannedquantity is required."
+          }
+        ]
+      },
+      {
+        "name": "contractTerms",
+        "label": "Contractterms",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "leadTimeDays",
+        "label": "Leadtimedays",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Leadtimedays is required."
+          }
+        ]
+      },
+      {
+        "name": "purchaseOrderId",
+        "label": "Purchaseorderid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Priority is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Vendor",
+        "relationshipName": "procurementplan_vendor",
+        "fieldName": "vendor",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "vendorId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ItemMaster",
+        "relationshipName": "procurementplan_itemmaster",
+        "fieldName": "product",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "procurementplan_purchaseorder",
+        "fieldName": "purchaseOrders",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "DistributionPlan",
+    "label": "DistributionPlan",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "planPeriod",
+        "label": "Planperiod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Planperiod is required."
+          }
+        ]
+      },
+      {
+        "name": "deliverySchedule",
+        "label": "Deliveryschedule",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "plannedQuantity",
+        "label": "Plannedquantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Plannedquantity is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Priority is required."
+          }
+        ]
+      },
+      {
+        "name": "routeOptimizationDetails",
+        "label": "Routeoptimizationdetails",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "expectedDeliveryDate",
+        "label": "Expecteddeliverydate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "distributionplan_location",
+        "fieldName": "distributionCenter",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "distributionCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SalesOrder",
+        "relationshipName": "distributionplan_salesorder",
+        "fieldName": "salesOrders",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Shipment",
+        "relationshipName": "distributionplan_shipment",
+        "fieldName": "shipments",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "AIDrivenOptimization",
+    "label": "AIDrivenOptimization",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "modelName",
+        "label": "Modelname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Modelname is required."
+          }
+        ]
+      },
+      {
+        "name": "algorithmType",
+        "label": "Algorithmtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Algorithmtype is required."
+          }
+        ]
+      },
+      {
+        "name": "predictionAccuracy",
+        "label": "Predictionaccuracy",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Predictionaccuracy is required."
+          }
+        ]
+      },
+      {
+        "name": "forecastHorizon",
+        "label": "Forecasthorizon",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Forecasthorizon is required."
+          }
+        ]
+      },
+      {
+        "name": "dataSource",
+        "label": "Datasource",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Datasource is required."
+          }
+        ]
+      },
+      {
+        "name": "integrationApi",
+        "label": "Integrationapi",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Integrationapi is required."
+          }
+        ]
+      },
+      {
+        "name": "lastCalculated",
+        "label": "Lastcalculated",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lastcalculated is required."
+          }
+        ]
+      },
+      {
+        "name": "nextRun",
+        "label": "Nextrun",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Nextrun is required."
+          }
+        ]
+      },
+      {
+        "name": "alertThreshold",
+        "label": "Alertthreshold",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Alertthreshold is required."
+          }
+        ]
+      },
+      {
+        "name": "anomalyDetection",
+        "label": "Anomalydetection",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Anomalydetection is required."
+          }
+        ]
+      },
+      {
+        "name": "retrainingDate",
+        "label": "Retrainingdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Retrainingdate is required."
+          }
+        ]
+      },
+      {
+        "name": "parameterSettings",
+        "label": "Parametersettings",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Parametersettings is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "OptimizationLocation",
+        "fieldName": "location",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "locationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ItemMaster",
+        "relationshipName": "OptimizationProduct",
+        "fieldName": "product",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "DigitalTwinSimulation",
+    "label": "DigitalTwinSimulation",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "simulationName",
+        "label": "Simulationname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Simulationname is required."
+          }
+        ]
+      },
+      {
+        "name": "simulationParameters",
+        "label": "Simulationparameters",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Simulationparameters is required."
+          }
+        ]
+      },
+      {
+        "name": "realTimeSyncFlag",
+        "label": "Realtimesyncflag",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Realtimesyncflag is required."
+          }
+        ]
+      },
+      {
+        "name": "sourceDataReference",
+        "label": "Sourcedatareference",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sourcedatareference is required."
+          }
+        ]
+      },
+      {
+        "name": "digitalReplicaId",
+        "label": "Digitalreplicaid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Digitalreplicaid is required."
+          }
+        ]
+      },
+      {
+        "name": "simulationModel",
+        "label": "Simulationmodel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Simulationmodel is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "lastRun",
+        "label": "Lastrun",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lastrun is required."
+          }
+        ]
+      },
+      {
+        "name": "simulationResults",
+        "label": "Simulationresults",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Simulationresults is required."
+          }
+        ]
+      },
+      {
+        "name": "scenarioDescription",
+        "label": "Scenariodescription",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "riskLevel",
+        "label": "Risklevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Risklevel is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "digitaltwinsimulation_location",
+        "fieldName": "location",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "locationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "digitaltwinsimulation_workcenter",
+        "fieldName": "workCenter",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "workCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ProductionPlan",
+        "relationshipName": "digitaltwinsimulation_productionplan",
+        "fieldName": "productionPlan",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productionPlanId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "SupplyChainTraceability",
+    "label": "SupplyChainTraceability",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "transactionHash",
+        "label": "Transactionhash",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Transactionhash is required."
+          }
+        ]
+      },
+      {
+        "name": "blockNumber",
+        "label": "Blocknumber",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Blocknumber is required."
+          }
+        ]
+      },
+      {
+        "name": "smartContractId",
+        "label": "Smartcontractid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Smartcontractid is required."
+          }
+        ]
+      },
+      {
+        "name": "origin",
+        "label": "Origin",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Origin is required."
+          }
+        ]
+      },
+      {
+        "name": "destination",
+        "label": "Destination",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Destination is required."
+          }
+        ]
+      },
+      {
+        "name": "timestamp",
+        "label": "Timestamp",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Timestamp is required."
+          }
+        ]
+      },
+      {
+        "name": "qualityCheck",
+        "label": "Qualitycheck",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Qualitycheck is required."
+          }
+        ]
+      },
+      {
+        "name": "verificationFlag",
+        "label": "Verificationflag",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Verificationflag is required."
+          }
+        ]
+      },
+      {
+        "name": "chainOfCustody",
+        "label": "Chainofcustody",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Chainofcustody is required."
+          }
+        ]
+      },
+      {
+        "name": "dataHash",
+        "label": "Datahash",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Datahash is required."
+          }
+        ]
+      },
+      {
+        "name": "creationDate",
+        "label": "Creationdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Creationdate is required."
+          }
+        ]
+      },
+      {
+        "name": "updateDate",
+        "label": "Updatedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Updatedate is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ItemMaster",
+        "relationshipName": "supplychaintraceability_itemmaster",
+        "fieldName": "product",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "SustainabilityMetric",
+    "label": "SustainabilityMetric",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "metricName",
+        "label": "Metricname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Metricname is required."
+          }
+        ]
+      },
+      {
+        "name": "carbonEmission",
+        "label": "Carbonemission",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Carbonemission is required."
+          }
+        ]
+      },
+      {
+        "name": "energyConsumption",
+        "label": "Energyconsumption",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Energyconsumption is required."
+          }
+        ]
+      },
+      {
+        "name": "resourceUsage",
+        "label": "Resourceusage",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Resourceusage is required."
+          }
+        ]
+      },
+      {
+        "name": "wasteGenerated",
+        "label": "Wastegenerated",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Wastegenerated is required."
+          }
+        ]
+      },
+      {
+        "name": "regulatoryCompliance",
+        "label": "Regulatorycompliance",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Regulatorycompliance is required."
+          }
+        ]
+      },
+      {
+        "name": "sustainabilityScore",
+        "label": "Sustainabilityscore",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sustainabilityscore is required."
+          }
+        ]
+      },
+      {
+        "name": "targetValue",
+        "label": "Targetvalue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Targetvalue is required."
+          }
+        ]
+      },
+      {
+        "name": "achievedValue",
+        "label": "Achievedvalue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Achievedvalue is required."
+          }
+        ]
+      },
+      {
+        "name": "benchmark",
+        "label": "Benchmark",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Benchmark is required."
+          }
+        ]
+      },
+      {
+        "name": "reportingPeriod",
+        "label": "Reportingperiod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reportingperiod is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ItemMaster",
+        "relationshipName": "sustainabilitymetric_itemmaster",
+        "fieldName": "product",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "SustainabilityLocation",
+        "fieldName": "location",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "locationId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "IoTAssetCondition",
+    "label": "IoTAssetCondition",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "assetId",
+        "label": "Assetid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Assetid is required."
+          }
+        ]
+      },
+      {
+        "name": "sensorId",
+        "label": "Sensorid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sensorid is required."
+          }
+        ]
+      },
+      {
+        "name": "conditionStatus",
+        "label": "Conditionstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Conditionstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "temperature",
+        "label": "Temperature",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Temperature is required."
+          }
+        ]
+      },
+      {
+        "name": "humidity",
+        "label": "Humidity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Humidity is required."
+          }
+        ]
+      },
+      {
+        "name": "vibrationLevel",
+        "label": "Vibrationlevel",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Vibrationlevel is required."
+          }
+        ]
+      },
+      {
+        "name": "batteryStatus",
+        "label": "Batterystatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Batterystatus is required."
+          }
+        ]
+      },
+      {
+        "name": "lastReport",
+        "label": "Lastreport",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lastreport is required."
+          }
+        ]
+      },
+      {
+        "name": "maintenanceFlag",
+        "label": "Maintenanceflag",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Maintenanceflag is required."
+          }
+        ]
+      },
+      {
+        "name": "anomalyFlag",
+        "label": "Anomalyflag",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Anomalyflag is required."
+          }
+        ]
+      },
+      {
+        "name": "signalStrength",
+        "label": "Signalstrength",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Signalstrength is required."
+          }
+        ]
+      },
+      {
+        "name": "sensorType",
+        "label": "Sensortype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sensortype is required."
+          }
+        ]
+      },
+      {
+        "name": "updateTimestamp",
+        "label": "Updatetimestamp",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Updatetimestamp is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "AssetLocation",
+        "fieldName": "location",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "assetLocationId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "SupplyChainRisk",
+    "label": "SupplyChainRisk",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "riskId",
+        "label": "Riskid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Riskid is required."
+          }
+        ]
+      },
+      {
+        "name": "riskType",
+        "label": "Risktype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Risktype is required."
+          }
+        ]
+      },
+      {
+        "name": "severity",
+        "label": "Severity",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Severity is required."
+          }
+        ]
+      },
+      {
+        "name": "likelihood",
+        "label": "Likelihood",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Likelihood is required."
+          }
+        ]
+      },
+      {
+        "name": "mitigationStrategy",
+        "label": "Mitigationstrategy",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Mitigationstrategy is required."
+          }
+        ]
+      },
+      {
+        "name": "impactScore",
+        "label": "Impactscore",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Impactscore is required."
+          }
+        ]
+      },
+      {
+        "name": "riskOwner",
+        "label": "Riskowner",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Riskowner is required."
+          }
+        ]
+      },
+      {
+        "name": "reviewDate",
+        "label": "Reviewdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reviewdate is required."
+          }
+        ]
+      },
+      {
+        "name": "contingencyPlan",
+        "label": "Contingencyplan",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Contingencyplan is required."
+          }
+        ]
+      },
+      {
+        "name": "monitoringFlag",
+        "label": "Monitoringflag",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Monitoringflag is required."
+          }
+        ]
+      },
+      {
+        "name": "alertThreshold",
+        "label": "Alertthreshold",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Alertthreshold is required."
+          }
+        ]
+      },
+      {
+        "name": "incidentReference",
+        "label": "Incidentreference",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Incidentreference is required."
+          }
+        ]
+      },
+      {
+        "name": "resolutionDate",
+        "label": "Resolutiondate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Resolutiondate is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "RiskLocation",
+        "fieldName": "location",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "locationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Vendor",
+        "relationshipName": "RiskVendor",
+        "fieldName": "vendor",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "vendorId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "CPFR",
+    "label": "CPFR",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "forecastValue",
+        "label": "Forecastvalue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Forecastvalue is required."
+          }
+        ]
+      },
+      {
+        "name": "actualDemand",
+        "label": "Actualdemand",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Actualdemand is required."
+          }
+        ]
+      },
+      {
+        "name": "variance",
+        "label": "Variance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Variance is required."
+          }
+        ]
+      },
+      {
+        "name": "collaborationLevel",
+        "label": "Collaborationlevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Collaborationlevel is required."
+          }
+        ]
+      },
+      {
+        "name": "meetingDate",
+        "label": "Meetingdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Meetingdate is required."
+          }
+        ]
+      },
+      {
+        "name": "agreementStatus",
+        "label": "Agreementstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Agreementstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "communicationLogs",
+        "label": "Communicationlogs",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Communicationlogs is required."
+          }
+        ]
+      },
+      {
+        "name": "dataSyncStatus",
+        "label": "Datasyncstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Datasyncstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "updateFrequency",
+        "label": "Updatefrequency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Updatefrequency is required."
+          }
+        ]
+      },
+      {
+        "name": "negotiationResults",
+        "label": "Negotiationresults",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Negotiationresults is required."
+          }
+        ]
+      },
+      {
+        "name": "approvalWorkflow",
+        "label": "Approvalworkflow",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Approvalworkflow is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Vendor",
+        "relationshipName": "cpfr_vendor",
+        "fieldName": "partner",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "partnerId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "SupplyChainEvent",
+    "label": "SupplyChainEvent",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "eventId",
+        "label": "Eventid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Eventid is required."
+          }
+        ]
+      },
+      {
+        "name": "eventType",
+        "label": "Eventtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Eventtype is required."
+          }
+        ]
+      },
+      {
+        "name": "eventTimestamp",
+        "label": "Eventtimestamp",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Eventtimestamp is required."
+          }
+        ]
+      },
+      {
+        "name": "eventLocation",
+        "label": "Eventlocation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Eventlocation is required."
+          }
+        ]
+      },
+      {
+        "name": "severityLevel",
+        "label": "Severitylevel",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Severitylevel is required."
+          }
+        ]
+      },
+      {
+        "name": "impactedModule",
+        "label": "Impactedmodule",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Impactedmodule is required."
+          }
+        ]
+      },
+      {
+        "name": "resolutionStatus",
+        "label": "Resolutionstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Resolutionstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "ownerId",
+        "label": "Ownerid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ownerid is required."
+          }
+        ]
+      },
+      {
+        "name": "remediationAction",
+        "label": "Remediationaction",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Remediationaction is required."
+          }
+        ]
+      },
+      {
+        "name": "duration",
+        "label": "Duration",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Duration is required."
+          }
+        ]
+      },
+      {
+        "name": "eventDescription",
+        "label": "Eventdescription",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Eventdescription is required."
+          }
+        ]
+      },
+      {
+        "name": "notificationSent",
+        "label": "Notificationsent",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Notificationsent is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "EventLocation",
+        "fieldName": "location",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "locationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "EventWorkCenter",
+        "fieldName": "workCenter",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "workCenterId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "SupplyChainAnalytics",
+    "label": "SupplyChainAnalytics",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "kpiId",
+        "label": "Kpiid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Kpiid is required."
+          }
+        ]
+      },
+      {
+        "name": "kpiName",
+        "label": "Kpiname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Kpiname is required."
+          }
+        ]
+      },
+      {
+        "name": "currentValue",
+        "label": "Currentvalue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currentvalue is required."
+          }
+        ]
+      },
+      {
+        "name": "targetValue",
+        "label": "Targetvalue",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Targetvalue is required."
+          }
+        ]
+      },
+      {
+        "name": "variancePercentage",
+        "label": "Variancepercentage",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Variancepercentage is required."
+          }
+        ]
+      },
+      {
+        "name": "dataSource",
+        "label": "Datasource",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Datasource is required."
+          }
+        ]
+      },
+      {
+        "name": "refreshInterval",
+        "label": "Refreshinterval",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Refreshinterval is required."
+          }
+        ]
+      },
+      {
+        "name": "dashboardLink",
+        "label": "Dashboardlink",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Dashboardlink is required."
+          }
+        ]
+      },
+      {
+        "name": "alertStatus",
+        "label": "Alertstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Alertstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "displayPosition",
+        "label": "Displayposition",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Displayposition is required."
+          }
+        ]
+      },
+      {
+        "name": "visualizationType",
+        "label": "Visualizationtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Visualizationtype is required."
+          }
+        ]
+      },
+      {
+        "name": "dateRange",
+        "label": "Daterange",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Daterange is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "AnalyticsLocation",
+        "fieldName": "location",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "locationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ItemMaster",
+        "relationshipName": "AnalyticsProduct",
+        "fieldName": "product",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "productId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "CybersecurityEvent",
+    "label": "CybersecurityEvent",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "securityEventId",
+        "label": "Securityeventid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Securityeventid is required."
+          }
+        ]
+      },
+      {
+        "name": "eventType",
+        "label": "Eventtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Eventtype is required."
+          }
+        ]
+      },
+      {
+        "name": "incidentSeverity",
+        "label": "Incidentseverity",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Incidentseverity is required."
+          }
+        ]
+      },
+      {
+        "name": "affectedModule",
+        "label": "Affectedmodule",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Affectedmodule is required."
+          }
+        ]
+      },
+      {
+        "name": "remediationStatus",
+        "label": "Remediationstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Remediationstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "complianceStandard",
+        "label": "Compliancestandard",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Compliancestandard is required."
+          }
+        ]
+      },
+      {
+        "name": "evidenceFile",
+        "label": "Evidencefile",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Evidencefile is required."
+          }
+        ]
+      },
+      {
+        "name": "auditLog",
+        "label": "Auditlog",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Auditlog is required."
+          }
+        ]
+      },
+      {
+        "name": "detectedTimestamp",
+        "label": "Detectedtimestamp",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Detectedtimestamp is required."
+          }
+        ]
+      },
+      {
+        "name": "resolvedTimestamp",
+        "label": "Resolvedtimestamp",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Resolvedtimestamp is required."
+          }
+        ]
+      },
+      {
+        "name": "riskScore",
+        "label": "Riskscore",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Riskscore is required."
+          }
+        ]
+      },
+      {
+        "name": "userId",
+        "label": "Userid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Userid is required."
+          }
+        ]
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "updateTimestamp",
+        "label": "Updatetimestamp",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Updatetimestamp is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "SecurityEventLocation",
+        "fieldName": "location",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "locationId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "APIIntegration",
+    "label": "APIIntegration",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "integrationId",
+        "label": "Integrationid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Integrationid is required."
+          }
+        ]
+      },
+      {
+        "name": "apiEndpoint",
+        "label": "Apiendpoint",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Apiendpoint is required."
+          }
+        ]
+      },
+      {
+        "name": "authenticationKey",
+        "label": "Authenticationkey",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Authenticationkey is required."
+          }
+        ]
+      },
+      {
+        "name": "dataFormat",
+        "label": "Dataformat",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Dataformat is required."
+          }
+        ]
+      },
+      {
+        "name": "protocol",
+        "label": "Protocol",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Protocol is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "lastSync",
+        "label": "Lastsync",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lastsync is required."
+          }
+        ]
+      },
+      {
+        "name": "nextSync",
+        "label": "Nextsync",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Nextsync is required."
+          }
+        ]
+      },
+      {
+        "name": "errorLog",
+        "label": "Errorlog",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "integrationType",
+        "label": "Integrationtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Integrationtype is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Vendor",
+        "relationshipName": "apiintegration_vendor",
+        "fieldName": "vendor",
+        "isOptional": true,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "vendorRef",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "AutonomousLogistics",
+    "label": "AutonomousLogistics",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "vehicleId",
+        "label": "Vehicleid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Vehicleid is required."
+          }
+        ]
+      },
+      {
+        "name": "robotId",
+        "label": "Robotid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Robotid is required."
+          }
+        ]
+      },
+      {
+        "name": "operationalStatus",
+        "label": "Operationalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Operationalstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "routeAssigned",
+        "label": "Routeassigned",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Routeassigned is required."
+          }
+        ]
+      },
+      {
+        "name": "currentLocation",
+        "label": "Currentlocation",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currentlocation is required."
+          }
+        ]
+      },
+      {
+        "name": "batteryLevel",
+        "label": "Batterylevel",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Batterylevel is required."
+          }
+        ]
+      },
+      {
+        "name": "maintenanceStatus",
+        "label": "Maintenancestatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Maintenancestatus is required."
+          }
+        ]
+      },
+      {
+        "name": "lastMaintenance",
+        "label": "Lastmaintenance",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lastmaintenance is required."
+          }
+        ]
+      },
+      {
+        "name": "safetyChecks",
+        "label": "Safetychecks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Safetychecks is required."
+          }
+        ]
+      },
+      {
+        "name": "realTimeFeed",
+        "label": "Realtimefeed",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Realtimefeed is required."
+          }
+        ]
+      },
+      {
+        "name": "integrationFlag",
+        "label": "Integrationflag",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Integrationflag is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Location",
+        "relationshipName": "ControlCenter",
+        "fieldName": "controlCenter",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "controlCenterId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ItemMaster",
+    "label": "ItemMaster",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "sku"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "sku",
+        "label": "Sku",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sku is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "category",
+        "label": "Category",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "unitOfMeasure",
+        "label": "Unitofmeasure",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Unitofmeasure is required."
+          }
+        ]
+      },
+      {
+        "name": "weight",
+        "label": "Weight",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "dimensions",
+        "label": "Dimensions",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DemandPlan",
+        "relationshipName": "demandplan_itemmaster",
+        "fieldName": "demandPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyPlan",
+        "relationshipName": "supplyplan_itemmaster",
+        "fieldName": "supplyPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "InventoryPlan",
+        "relationshipName": "inventoryplan_itemmaster",
+        "fieldName": "inventoryPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProductionPlan",
+        "relationshipName": "productionplan_itemmaster",
+        "fieldName": "productionPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProcurementPlan",
+        "relationshipName": "procurementplan_itemmaster",
+        "fieldName": "procurementPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyChainTraceability",
+        "relationshipName": "supplychaintraceability_itemmaster",
+        "fieldName": "traceabilityRecords",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SustainabilityMetric",
+        "relationshipName": "sustainabilitymetric_itemmaster",
+        "fieldName": "sustainabilityMetrics",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "AIDrivenOptimization",
+        "relationshipName": "OptimizationProduct",
+        "fieldName": "optimizations",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyChainAnalytics",
+        "relationshipName": "AnalyticsProduct",
+        "fieldName": "analytics",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "sku"
+        ],
+        "description": "sku must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Customer",
+    "label": "Customer",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "errorMessage": "Enter a valid email format like name@example.com"
+          }
+        ]
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "customerType",
+        "label": "Customertype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DemandPlan",
+        "relationshipName": "demandplan_customer",
+        "fieldName": "demandPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SalesOrder",
+        "relationshipName": "salesorder_customer",
+        "fieldName": "salesOrders",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Vendor",
+    "label": "Vendor",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "errorMessage": "Enter a valid email format like name@example.com"
+          }
+        ]
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "contactPerson",
+        "label": "Contactperson",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "paymentTerms",
+        "label": "Paymentterms",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "leadTime",
+        "label": "Leadtime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "rating",
+        "label": "Rating",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyPlan",
+        "relationshipName": "supplyplan_vendor",
+        "fieldName": "supplyPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProcurementPlan",
+        "relationshipName": "procurementplan_vendor",
+        "fieldName": "procurementPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "purchaseorder_vendor",
+        "fieldName": "purchaseOrders",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CPFR",
+        "relationshipName": "cpfr_vendor",
+        "fieldName": "cpfrCollaborations",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "APIIntegration",
+        "relationshipName": "apiintegration_vendor",
+        "fieldName": "apiIntegrations",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyChainRisk",
+        "relationshipName": "RiskVendor",
+        "fieldName": "risks",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Location",
+    "label": "Location",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "code"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "code",
+        "label": "Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "city",
+        "label": "City",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "state",
+        "label": "State",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "country",
+        "label": "Country",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "postalCode",
+        "label": "Postalcode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "locationType",
+        "label": "Locationtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Locationtype is required."
+          }
+        ]
+      },
+      {
+        "name": "capacity",
+        "label": "Capacity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "InventoryPlan",
+        "relationshipName": "inventoryplan_location",
+        "fieldName": "inventoryPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TransportationPlan",
+        "relationshipName": "TransportationPlan_originLocation",
+        "fieldName": "originTransportPlans",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TransportationPlan",
+        "relationshipName": "Destination",
+        "fieldName": "destTransportPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DistributionPlan",
+        "relationshipName": "distributionplan_location",
+        "fieldName": "distributionPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DigitalTwinSimulation",
+        "relationshipName": "digitaltwinsimulation_location",
+        "fieldName": "digitalTwinSimulations",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "AutonomousLogistics",
+        "relationshipName": "ControlCenter",
+        "fieldName": "autonomousVehicles",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "IoTAssetCondition",
+        "relationshipName": "AssetLocation",
+        "fieldName": "iotAssets",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SustainabilityMetric",
+        "relationshipName": "SustainabilityLocation",
+        "fieldName": "sustainabilityMetrics",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "AIDrivenOptimization",
+        "relationshipName": "OptimizationLocation",
+        "fieldName": "optimizations",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyChainRisk",
+        "relationshipName": "RiskLocation",
+        "fieldName": "risks",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyChainEvent",
+        "relationshipName": "EventLocation",
+        "fieldName": "events",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyChainAnalytics",
+        "relationshipName": "AnalyticsLocation",
+        "fieldName": "analytics",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CybersecurityEvent",
+        "relationshipName": "SecurityEventLocation",
+        "fieldName": "securityEvents",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "code"
+        ],
+        "description": "code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "WorkCenter",
+    "label": "WorkCenter",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "code"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "code",
+        "label": "Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "capacity",
+        "label": "Capacity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "workCenterType",
+        "label": "Workcentertype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProductionPlan",
+        "relationshipName": "productionplan_workcenter",
+        "fieldName": "productionPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DigitalTwinSimulation",
+        "relationshipName": "digitaltwinsimulation_workcenter",
+        "fieldName": "digitalTwinSimulations",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyChainEvent",
+        "relationshipName": "EventWorkCenter",
+        "fieldName": "events",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "code"
+        ],
+        "description": "code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "BOM",
+    "label": "BOM",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "bomNumber"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "bomNumber",
+        "label": "Bomnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Bomnumber is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "effectiveDate",
+        "label": "Effectivedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Effectivedate is required."
+          }
+        ]
+      },
+      {
+        "name": "expirationDate",
+        "label": "Expirationdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProductionPlan",
+        "relationshipName": "productionplan_bom",
+        "fieldName": "productionPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "bomNumber"
+        ],
+        "description": "bomNumber must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Shipment",
+    "label": "Shipment",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "shipmentNumber"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "shipmentNumber",
+        "label": "Shipmentnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Shipmentnumber is required."
+          }
+        ]
+      },
+      {
+        "name": "shipmentDate",
+        "label": "Shipmentdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "deliveryDate",
+        "label": "Deliverydate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "trackingNumber",
+        "label": "Trackingnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "totalWeight",
+        "label": "Totalweight",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "totalVolume",
+        "label": "Totalvolume",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TransportationPlan",
+        "relationshipName": "transportationplan_shipment",
+        "fieldName": "transportationPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DistributionPlan",
+        "relationshipName": "distributionplan_shipment",
+        "fieldName": "distributionPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "shipmentNumber"
+        ],
+        "description": "shipmentNumber must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Carrier",
+    "label": "Carrier",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "contactInfo",
+        "label": "Contactinfo",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "transportModes",
+        "label": "Transportmodes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Transportmodes is required."
+          }
+        ]
+      },
+      {
+        "name": "rating",
+        "label": "Rating",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "TransportationPlan",
+        "relationshipName": "transportationplan_carrier",
+        "fieldName": "transportationPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "PurchaseOrder",
+    "label": "PurchaseOrder",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "poNumber"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "poNumber",
+        "label": "Ponumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ponumber is required."
+          }
+        ]
+      },
+      {
+        "name": "orderDate",
+        "label": "Orderdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Orderdate is required."
+          }
+        ]
+      },
+      {
+        "name": "expectedDeliveryDate",
+        "label": "Expecteddeliverydate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "totalAmount",
+        "label": "Totalamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Vendor",
+        "relationshipName": "purchaseorder_vendor",
+        "fieldName": "vendor",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "vendorId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupplyPlan",
+        "relationshipName": "supplyplan_purchaseorder",
+        "fieldName": "supplyPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProcurementPlan",
+        "relationshipName": "procurementplan_purchaseorder",
+        "fieldName": "procurementPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "poNumber"
+        ],
+        "description": "poNumber must be unique"
+      }
+    ]
+  },
+  {
+    "name": "ProductionOrder",
+    "label": "ProductionOrder",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "orderNumber"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "orderNumber",
+        "label": "Ordernumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ordernumber is required."
+          }
+        ]
+      },
+      {
+        "name": "scheduledStartDate",
+        "label": "Scheduledstartdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Scheduledstartdate is required."
+          }
+        ]
+      },
+      {
+        "name": "scheduledEndDate",
+        "label": "Scheduledenddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "actualStartDate",
+        "label": "Actualstartdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "actualEndDate",
+        "label": "Actualenddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProductionPlan",
+        "relationshipName": "productionplan_productionorder",
+        "fieldName": "productionPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "orderNumber"
+        ],
+        "description": "orderNumber must be unique"
+      }
+    ]
+  },
+  {
+    "name": "SalesOrder",
+    "label": "SalesOrder",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "orderNumber"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "orderNumber",
+        "label": "Ordernumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ordernumber is required."
+          }
+        ]
+      },
+      {
+        "name": "orderDate",
+        "label": "Orderdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Orderdate is required."
+          }
+        ]
+      },
+      {
+        "name": "requestedDeliveryDate",
+        "label": "Requesteddeliverydate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "totalAmount",
+        "label": "Totalamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Totalamount is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Customer",
+        "relationshipName": "salesorder_customer",
+        "fieldName": "customer",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization",
+        "key": "customerId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DemandPlan",
+        "relationshipName": "demandplan_salesorder",
+        "fieldName": "demandPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "DistributionPlan",
+        "relationshipName": "distributionplan_salesorder",
+        "fieldName": "distributionPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "orderNumber"
+        ],
+        "description": "orderNumber must be unique"
+      }
+    ]
+  },
+  {
+    "name": "InventoryTransaction",
+    "label": "InventoryTransaction",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "tenantId",
+        "label": "Tenantid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tenantid is required."
+          }
+        ]
+      },
+      {
+        "name": "transactionType",
+        "label": "Transactiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Transactiontype is required."
+          }
+        ]
+      },
+      {
+        "name": "transactionDate",
+        "label": "Transactiondate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Transactiondate is required."
+          }
+        ]
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          }
+        ]
+      },
+      {
+        "name": "unitCost",
+        "label": "Unitcost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "totalCost",
+        "label": "Totalcost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "referenceNumber",
+        "label": "Referencenumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "InventoryPlan",
+        "relationshipName": "inventoryplan_inventorytransaction",
+        "fieldName": "inventoryPlans",
+        "isOptional": false,
+        "feature": "Supply Chain Planning Optimization"
+      }
+    ],
+    "constraints": []
+  }
+]

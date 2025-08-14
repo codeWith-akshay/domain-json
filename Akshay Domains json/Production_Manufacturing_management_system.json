@@ -1,0 +1,4752 @@
+[
+  {
+    "name": "Item",
+    "label": "Item",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "sku"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "sku",
+        "label": "Sku",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sku is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "uom",
+        "label": "Uom",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Uom is required."
+          }
+        ]
+      },
+      {
+        "name": "brand",
+        "label": "Brand",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "weight",
+        "label": "Weight",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "dimensions",
+        "label": "Dimensions",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "hazardousMaterialFlag",
+        "label": "Hazardousmaterialflag",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Hazardousmaterialflag is required."
+          }
+        ]
+      },
+      {
+        "name": "shelfLife",
+        "label": "Shelflife",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "costPrice",
+        "label": "Costprice",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "salesPrice",
+        "label": "Salesprice",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "barcode",
+        "label": "Barcode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "tags",
+        "label": "Tags",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Tags is required."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Category",
+        "relationshipName": "item_category",
+        "fieldName": "category",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "categoryId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BOMItem",
+        "relationshipName": "bomitem_item",
+        "fieldName": "bomItems",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProductionOrder",
+        "relationshipName": "productionorder_item",
+        "fieldName": "productionOrders",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "InventoryItem",
+        "relationshipName": "inventoryitem_item",
+        "fieldName": "inventoryItems",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "sku"
+        ],
+        "description": "sku must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Category",
+    "label": "Category",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Item",
+        "relationshipName": "item_category",
+        "fieldName": "items",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BillOfMaterial",
+    "label": "BillOfMaterial",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Version is required."
+          }
+        ]
+      },
+      {
+        "name": "effectiveDate",
+        "label": "Effectivedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Effectivedate is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "revisionNotes",
+        "label": "Revisionnotes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "multiLevelFlag",
+        "label": "Multilevelflag",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Multilevelflag is required."
+          }
+        ]
+      },
+      {
+        "name": "unitOfMeasure",
+        "label": "Unitofmeasure",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Unitofmeasure is required."
+          }
+        ]
+      },
+      {
+        "name": "cost",
+        "label": "Cost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BillOfMaterial",
+        "relationshipName": "BOMHierarchy",
+        "fieldName": "parentBOM",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "parentBOMId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BillOfMaterial",
+        "relationshipName": "BOMHierarchy",
+        "fieldName": "childBOMs",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BOMItem",
+        "relationshipName": "bomitem_billofmaterial",
+        "fieldName": "bomItems",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Routing",
+        "relationshipName": "routing_billofmaterial",
+        "fieldName": "routings",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ProductionOrder",
+        "relationshipName": "productionorder_billofmaterial",
+        "fieldName": "productionOrders",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "BOMItem",
+    "label": "BOMItem",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          }
+        ]
+      },
+      {
+        "name": "unitOfMeasure",
+        "label": "Unitofmeasure",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Unitofmeasure is required."
+          }
+        ]
+      },
+      {
+        "name": "sequence",
+        "label": "Sequence",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sequence is required."
+          }
+        ]
+      },
+      {
+        "name": "scrapPercentage",
+        "label": "Scrappercentage",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "effectiveDate",
+        "label": "Effectivedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Effectivedate is required."
+          }
+        ]
+      },
+      {
+        "name": "expirationDate",
+        "label": "Expirationdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "cost",
+        "label": "Cost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "batchRequired",
+        "label": "Batchrequired",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Batchrequired is required."
+          }
+        ]
+      },
+      {
+        "name": "lotNumber",
+        "label": "Lotnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "leadTime",
+        "label": "Leadtime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BillOfMaterial",
+        "relationshipName": "bomitem_billofmaterial",
+        "fieldName": "bom",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "bomId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Item",
+        "relationshipName": "bomitem_item",
+        "fieldName": "item",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "itemId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Supplier",
+        "relationshipName": "bomitem_supplier",
+        "fieldName": "supplier",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "supplierId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Warehouse",
+        "relationshipName": "bomitem_warehouse",
+        "fieldName": "warehouse",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "warehouseId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "WorkCenter",
+    "label": "WorkCenter",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "code"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "code",
+        "label": "Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "type",
+        "label": "Type",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Type is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "capacity",
+        "label": "Capacity",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "operatingHours",
+        "label": "Operatinghours",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Routing",
+        "relationshipName": "routing_workcenter",
+        "fieldName": "routings",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Machine",
+        "relationshipName": "machine_workcenter",
+        "fieldName": "machines",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ShopFloorControl",
+        "relationshipName": "shopfloorcontrol_workcenter",
+        "fieldName": "shopFloorControls",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "MaintenanceSchedule",
+        "relationshipName": "WorkCenterMaintenanceSchedule",
+        "fieldName": "maintenanceSchedule",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "maintenanceScheduleId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "workcenter_costcenter",
+        "fieldName": "costCenter",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "costCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "WorkCenterSupervisor",
+        "fieldName": "supervisor",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "supervisorId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Shift",
+        "relationshipName": "WorkCenterShifts",
+        "fieldName": "shift",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "shiftId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "workcenter_department",
+        "fieldName": "department",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "departmentId",
+        "fields": "id"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "code"
+        ],
+        "description": "code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Routing",
+    "label": "Routing",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "sequence",
+        "label": "Sequence",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Sequence is required."
+          }
+        ]
+      },
+      {
+        "name": "setupTime",
+        "label": "Setuptime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "runTime",
+        "label": "Runtime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "queueTime",
+        "label": "Queuetime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "moveTime",
+        "label": "Movetime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "operationCode",
+        "label": "Operationcode",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "resourceRequirements",
+        "label": "Resourcerequirements",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "cost",
+        "label": "Cost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BillOfMaterial",
+        "relationshipName": "routing_billofmaterial",
+        "fieldName": "bom",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "bomId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "routing_workcenter",
+        "fieldName": "workCenter",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "workCenterId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "ProductionOrder",
+    "label": "ProductionOrder",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "orderNumber"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "orderNumber",
+        "label": "Ordernumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ordernumber is required."
+          }
+        ]
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "scheduledStartDate",
+        "label": "Scheduledstartdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Scheduledstartdate is required."
+          }
+        ]
+      },
+      {
+        "name": "scheduledEndDate",
+        "label": "Scheduledenddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Scheduledenddate is required."
+          }
+        ]
+      },
+      {
+        "name": "actualStartDate",
+        "label": "Actualstartdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "actualEndDate",
+        "label": "Actualenddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "cost",
+        "label": "Cost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "productionType",
+        "label": "Productiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Item",
+        "relationshipName": "productionorder_item",
+        "fieldName": "item",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "itemId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "BillOfMaterial",
+        "relationshipName": "productionorder_billofmaterial",
+        "fieldName": "bom",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "bomId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ShopFloorControl",
+        "relationshipName": "shopfloorcontrol_productionorder",
+        "fieldName": "shopFloorControls",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "QualityInspection",
+        "relationshipName": "qualityinspection_productionorder",
+        "fieldName": "qualityInspections",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Costing",
+        "relationshipName": "costing_productionorder",
+        "fieldName": "costings",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "orderNumber"
+        ],
+        "description": "orderNumber must be unique"
+      }
+    ]
+  },
+  {
+    "name": "ShopFloorControl",
+    "label": "ShopFloorControl",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "operationSequence",
+        "label": "Operationsequence",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Operationsequence is required."
+          }
+        ]
+      },
+      {
+        "name": "startTime",
+        "label": "Starttime",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Starttime is required."
+          }
+        ]
+      },
+      {
+        "name": "endTime",
+        "label": "Endtime",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "quantityProduced",
+        "label": "Quantityproduced",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantityproduced is required."
+          }
+        ]
+      },
+      {
+        "name": "quantityRejected",
+        "label": "Quantityrejected",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantityrejected is required."
+          }
+        ]
+      },
+      {
+        "name": "downtimeMinutes",
+        "label": "Downtimeminutes",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "qualityStatus",
+        "label": "Qualitystatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ProductionOrder",
+        "relationshipName": "shopfloorcontrol_productionorder",
+        "fieldName": "productionOrder",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "productionOrderId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "shopfloorcontrol_workcenter",
+        "fieldName": "workCenter",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "workCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "shopfloorcontrol_employee",
+        "fieldName": "operator",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "operatorId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Machine",
+        "relationshipName": "shopfloorcontrol_machine",
+        "fieldName": "machine",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "machineId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Shift",
+        "relationshipName": "shopfloorcontrol_shift",
+        "fieldName": "shift",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "shiftId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "QualityInspection",
+    "label": "QualityInspection",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "inspectionDate",
+        "label": "Inspectiondate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Inspectiondate is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "defectCount",
+        "label": "Defectcount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Defectcount is required."
+          }
+        ]
+      },
+      {
+        "name": "defectTypes",
+        "label": "Defecttypes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Defecttypes is required."
+          }
+        ]
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "sampleSize",
+        "label": "Samplesize",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Samplesize is required."
+          }
+        ]
+      },
+      {
+        "name": "inspectionType",
+        "label": "Inspectiontype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Inspectiontype is required."
+          }
+        ]
+      },
+      {
+        "name": "correctiveAction",
+        "label": "Correctiveaction",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Approvalstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "inspectionMethod",
+        "label": "Inspectionmethod",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ProductionOrder",
+        "relationshipName": "qualityinspection_productionorder",
+        "fieldName": "productionOrder",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "productionOrderId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "qualityinspection_employee",
+        "fieldName": "inspector",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "inspectorId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Document",
+        "relationshipName": "qualityinspection_document",
+        "fieldName": "document",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "documentId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Machine",
+    "label": "Machine",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "code"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "code",
+        "label": "Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "installationDate",
+        "label": "Installationdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Installationdate is required."
+          }
+        ]
+      },
+      {
+        "name": "lastMaintenanceDate",
+        "label": "Lastmaintenancedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "nextMaintenanceDate",
+        "label": "Nextmaintenancedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "operatingHours",
+        "label": "Operatinghours",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "manufacturer",
+        "label": "Manufacturer",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "model",
+        "label": "Model",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "serialNumber",
+        "label": "Serialnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "warrantyExpiry",
+        "label": "Warrantyexpiry",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "machine_workcenter",
+        "fieldName": "workCenter",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "workCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "MaintenanceSchedule",
+        "relationshipName": "maintenanceschedule_machine",
+        "fieldName": "maintenanceSchedules",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ShopFloorControl",
+        "relationshipName": "shopfloorcontrol_machine",
+        "fieldName": "shopFloorControls",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "code"
+        ],
+        "description": "code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "MaintenanceSchedule",
+    "label": "MaintenanceSchedule",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "scheduleType",
+        "label": "Scheduletype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Scheduletype is required."
+          }
+        ]
+      },
+      {
+        "name": "frequencyDays",
+        "label": "Frequencydays",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Frequencydays is required."
+          }
+        ]
+      },
+      {
+        "name": "lastPerformedDate",
+        "label": "Lastperformeddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "nextDueDate",
+        "label": "Nextduedate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "priority",
+        "label": "Priority",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "costEstimate",
+        "label": "Costestimate",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "partsRequired",
+        "label": "Partsrequired",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalStatus",
+        "label": "Approvalstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Machine",
+        "relationshipName": "maintenanceschedule_machine",
+        "fieldName": "machine",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "machineId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "maintenanceschedule_employee",
+        "fieldName": "technician",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "technicianId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "WorkCenterMaintenanceSchedule",
+        "fieldName": "workCenters",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Costing",
+    "label": "Costing",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "materialCost",
+        "label": "Materialcost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Materialcost is required."
+          }
+        ]
+      },
+      {
+        "name": "laborCost",
+        "label": "Laborcost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Laborcost is required."
+          }
+        ]
+      },
+      {
+        "name": "overheadCost",
+        "label": "Overheadcost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Overheadcost is required."
+          }
+        ]
+      },
+      {
+        "name": "totalCost",
+        "label": "Totalcost",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Totalcost is required."
+          }
+        ]
+      },
+      {
+        "name": "costDate",
+        "label": "Costdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Costdate is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "variance",
+        "label": "Variance",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalDate",
+        "label": "Approvaldate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "costCategory",
+        "label": "Costcategory",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "ProductionOrder",
+        "relationshipName": "costing_productionorder",
+        "fieldName": "productionOrder",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "productionOrderId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "costing_costcenter",
+        "fieldName": "costCenter",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "costCenterId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "CostingApprover",
+        "fieldName": "approvedBy",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "approvedById",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "InventoryItem",
+    "label": "InventoryItem",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "batchNumber",
+        "label": "Batchnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "serialNumber",
+        "label": "Serialnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "quantityOnHand",
+        "label": "Quantityonhand",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantityonhand is required."
+          }
+        ]
+      },
+      {
+        "name": "quantityReserved",
+        "label": "Quantityreserved",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantityreserved is required."
+          }
+        ]
+      },
+      {
+        "name": "quantityAvailable",
+        "label": "Quantityavailable",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantityavailable is required."
+          }
+        ]
+      },
+      {
+        "name": "reorderLevel",
+        "label": "Reorderlevel",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reorderlevel is required."
+          }
+        ]
+      },
+      {
+        "name": "reorderQuantity",
+        "label": "Reorderquantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Reorderquantity is required."
+          }
+        ]
+      },
+      {
+        "name": "expirationDate",
+        "label": "Expirationdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "lotNumber",
+        "label": "Lotnumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "locationId",
+        "label": "Locationid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Item",
+        "relationshipName": "inventoryitem_item",
+        "fieldName": "item",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "itemId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Warehouse",
+        "relationshipName": "inventoryitem_warehouse",
+        "fieldName": "warehouse",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "warehouseId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StockMovement",
+        "relationshipName": "stockmovement_inventoryitem",
+        "fieldName": "stockMovements",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "StockMovement",
+    "label": "StockMovement",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "movementType",
+        "label": "Movementtype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Movementtype is required."
+          }
+        ]
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          }
+        ]
+      },
+      {
+        "name": "transactionDate",
+        "label": "Transactiondate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Transactiondate is required."
+          }
+        ]
+      },
+      {
+        "name": "referenceNumber",
+        "label": "Referencenumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "reason",
+        "label": "Reason",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalDate",
+        "label": "Approvaldate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "InventoryItem",
+        "relationshipName": "stockmovement_inventoryitem",
+        "fieldName": "inventoryItem",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "inventoryItemId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Warehouse",
+        "relationshipName": "warehouse_stockMovementsSource",
+        "fieldName": "sourceLocation",
+        "key": "sourceLocationId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Warehouse",
+        "relationshipName": "DestinationLocation",
+        "fieldName": "destinationLocation",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "destinationLocationId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "StockMovementApprover",
+        "fieldName": "approvedBy",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "approvedById",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Document",
+        "relationshipName": "stockmovement_document",
+        "fieldName": "document",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "documentId",
+        "fields": "id"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Supplier",
+    "label": "Supplier",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "contactName",
+        "label": "Contactname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "contactEmail",
+        "label": "Contactemail",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "contactPhone",
+        "label": "Contactphone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "paymentTerms",
+        "label": "Paymentterms",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "deliveryLeadTime",
+        "label": "Deliveryleadtime",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "rating",
+        "label": "Rating",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "taxId",
+        "label": "Taxid",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "bankDetails",
+        "label": "Bankdetails",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "notes",
+        "label": "Notes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "supplierType",
+        "label": "Suppliertype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BOMItem",
+        "relationshipName": "bomitem_supplier",
+        "fieldName": "bomItems",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "purchaseorder_supplier",
+        "fieldName": "purchaseOrders",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "PurchaseOrder",
+    "label": "PurchaseOrder",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "poNumber"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "poNumber",
+        "label": "Ponumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Ponumber is required."
+          }
+        ]
+      },
+      {
+        "name": "orderDate",
+        "label": "Orderdate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Orderdate is required."
+          }
+        ]
+      },
+      {
+        "name": "expectedDate",
+        "label": "Expecteddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Expecteddate is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "totalAmount",
+        "label": "Totalamount",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Totalamount is required."
+          }
+        ]
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "paymentStatus",
+        "label": "Paymentstatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Paymentstatus is required."
+          }
+        ]
+      },
+      {
+        "name": "deliveryStatus",
+        "label": "Deliverystatus",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Deliverystatus is required."
+          }
+        ]
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "approvalDate",
+        "label": "Approvaldate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "termsAndConditions",
+        "label": "Termsandconditions",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Supplier",
+        "relationshipName": "purchaseorder_supplier",
+        "fieldName": "supplier",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "supplierId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "PurchaseOrderApprover",
+        "fieldName": "approvedBy",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "approvedById",
+        "fields": "id"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "poNumber"
+        ],
+        "description": "poNumber must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Employee",
+    "label": "Employee",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "employeeNumber",
+      "email"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "employeeNumber",
+        "label": "Employeenumber",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Employeenumber is required."
+          }
+        ]
+      },
+      {
+        "name": "firstName",
+        "label": "Firstname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Firstname is required."
+          }
+        ]
+      },
+      {
+        "name": "lastName",
+        "label": "Lastname",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Lastname is required."
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Email is required."
+          },
+          {
+            "rule": "regex",
+            "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "errorMessage": "Enter a valid email format like name@example.com"
+          }
+        ]
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "hireDate",
+        "label": "Hiredate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Hiredate is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "skills",
+        "label": "Skills",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Skills is required."
+          }
+        ]
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "emergencyContact",
+        "label": "Emergencycontact",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "DepartmentEmployees",
+        "fieldName": "department",
+        "key": "departmentId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Role",
+        "relationshipName": "employee_role",
+        "fieldName": "role",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "roleId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "EmployeeManager",
+        "fieldName": "manager",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "managerId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Employee",
+        "relationshipName": "EmployeeManager",
+        "fieldName": "subordinates",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Shift",
+        "relationshipName": "employees_shift",
+        "fieldName": "shift",
+        "key": "shiftId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ShopFloorControl",
+        "relationshipName": "shopfloorcontrol_employee",
+        "fieldName": "shopFloorControls",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "QualityInspection",
+        "relationshipName": "qualityinspection_employee",
+        "fieldName": "qualityInspections",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "MaintenanceSchedule",
+        "relationshipName": "maintenanceschedule_employee",
+        "fieldName": "maintenanceSchedules",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Costing",
+        "relationshipName": "CostingApprover",
+        "fieldName": "approvedCostings",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "PurchaseOrderApprover",
+        "fieldName": "approvedPurchaseOrders",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StockMovement",
+        "relationshipName": "StockMovementApprover",
+        "fieldName": "approvedStockMovements",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "WorkCenterSupervisor",
+        "fieldName": "supervisedWorkCenters",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Shift",
+        "relationshipName": "ShiftSupervisor",
+        "fieldName": "shiftsSupervisedBy",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Department",
+        "relationshipName": "employees_managedDepartments",
+        "fieldName": "managedDepartments",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Document",
+        "relationshipName": "DocumentUploader",
+        "fieldName": "uploadedDocuments",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "CostCenterManager",
+        "fieldName": "managedCostCenters",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Warehouse",
+        "relationshipName": "WarehouseManager",
+        "fieldName": "managedWarehouses",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "employeeNumber"
+        ],
+        "description": "employeeNumber must be unique"
+      },
+      {
+        "type": "unique",
+        "fields": [
+          "email"
+        ],
+        "description": "email must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Shift",
+    "label": "Shift",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "code"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "code",
+        "label": "Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "startTime",
+        "label": "Starttime",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Starttime is required."
+          }
+        ]
+      },
+      {
+        "name": "endTime",
+        "label": "Endtime",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Endtime is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "isActive",
+        "label": "Isactive",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Isactive is required."
+          }
+        ]
+      },
+      {
+        "name": "breakTimes",
+        "label": "Breaktimes",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "maxHours",
+        "label": "Maxhours",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "overtimeAllowed",
+        "label": "Overtimeallowed",
+        "type": "boolean",
+        "componentType": "CheckboxField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Overtimeallowed is required."
+          }
+        ]
+      },
+      {
+        "name": "locationId",
+        "label": "Locationid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "shiftType",
+        "label": "Shifttype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "ShiftSupervisor",
+        "fieldName": "shiftSupervisor",
+        "key": "shiftSupervisorId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Employee",
+        "relationshipName": "employees_shift",
+        "fieldName": "employees",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "WorkCenterShifts",
+        "fieldName": "workCenters",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "ShopFloorControl",
+        "relationshipName": "shopfloorcontrol_shift",
+        "fieldName": "shopFloorControls",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "code"
+        ],
+        "description": "code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Document",
+    "label": "Document",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "title",
+        "label": "Title",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Title is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "fileName",
+        "label": "Filename",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filename is required."
+          }
+        ]
+      },
+      {
+        "name": "filePath",
+        "label": "Filepath",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Filepath is required."
+          }
+        ]
+      },
+      {
+        "name": "mimeType",
+        "label": "Mimetype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Mimetype is required."
+          }
+        ]
+      },
+      {
+        "name": "size",
+        "label": "Size",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Size is required."
+          }
+        ]
+      },
+      {
+        "name": "uploadDate",
+        "label": "Uploaddate",
+        "type": "datetime",
+        "componentType": "DateTimeField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Uploaddate is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "version",
+        "label": "Version",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "relatedEntityType",
+        "label": "Relatedentitytype",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Relatedentitytype is required."
+          }
+        ]
+      },
+      {
+        "name": "relatedEntityId",
+        "label": "Relatedentityid",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Relatedentityid is required."
+          }
+        ]
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "DocumentUploader",
+        "fieldName": "uploadedBy",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management",
+        "key": "uploadedById",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "QualityInspection",
+        "relationshipName": "qualityinspection_document",
+        "fieldName": "qualityInspections",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StockMovement",
+        "relationshipName": "stockmovement_document",
+        "fieldName": "stockMovements",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "CostCenter",
+    "label": "CostCenter",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "code"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "code",
+        "label": "Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "budget",
+        "label": "Budget",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "currency",
+        "label": "Currency",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Currency is required."
+          }
+        ]
+      },
+      {
+        "name": "fiscalYear",
+        "label": "Fiscalyear",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Department",
+        "relationshipName": "costcenter_department",
+        "fieldName": "department",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "departmentId",
+        "fields": "id"
+      },
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "CostCenterManager",
+        "fieldName": "manager",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "managerId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Costing",
+        "relationshipName": "costing_costcenter",
+        "fieldName": "costings",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "workcenter_costcenter",
+        "fieldName": "workCenters",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "code"
+        ],
+        "description": "code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Department",
+    "label": "Department",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "budget",
+        "label": "Budget",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "headcount",
+        "label": "Headcount",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+            "errorMessage": "Enter a valid email format like name@example.com"
+          }
+        ]
+      },
+      {
+        "name": "fax",
+        "label": "Fax",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Employee",
+        "relationshipName": "employees_managedDepartments",
+        "fieldName": "manager",
+        "key": "managerId",
+        "fields": "id",
+        "labelFields": [],
+        "isOptional": true,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Employee",
+        "relationshipName": "DepartmentEmployees",
+        "fieldName": "employees",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "CostCenter",
+        "relationshipName": "costcenter_department",
+        "fieldName": "costCenters",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "WorkCenter",
+        "relationshipName": "workcenter_department",
+        "fieldName": "workCenters",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Warehouse",
+    "label": "Warehouse",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "code"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "code",
+        "label": "Code",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Code is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "location",
+        "label": "Location",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Location is required."
+          }
+        ]
+      },
+      {
+        "name": "capacity",
+        "label": "Capacity",
+        "type": "integer",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "contactPhone",
+        "label": "Contactphone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "contactEmail",
+        "label": "Contactemail",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "regex",
+            "value": "^(\\+91)?[6-9]\\d{9}$",
+            "errorMessage": "Enter a valid phone number (e.g., +919876543210 or 9876543210)"
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Status is required."
+          }
+        ]
+      },
+      {
+        "name": "operatingHours",
+        "label": "Operatinghours",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "safetyStockLevel",
+        "label": "Safetystocklevel",
+        "type": "float",
+        "componentType": "NumberField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "remarks",
+        "label": "Remarks",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "type",
+        "label": "Type",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Employee",
+        "relationshipName": "WarehouseManager",
+        "fieldName": "manager",
+        "isOptional": true,
+        "feature": "Production Manufacturing Management",
+        "key": "managerId",
+        "fields": "id"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "InventoryItem",
+        "relationshipName": "inventoryitem_warehouse",
+        "fieldName": "inventoryItems",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "BOMItem",
+        "relationshipName": "bomitem_warehouse",
+        "fieldName": "bomItems",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StockMovement",
+        "relationshipName": "warehouse_stockMovementsSource",
+        "fieldName": "stockMovementsSource",
+        "labelFields": [],
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "StockMovement",
+        "relationshipName": "DestinationLocation",
+        "fieldName": "stockMovementsDest",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "code"
+        ],
+        "description": "code must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Role",
+    "label": "Role",
+    "description": "",
+    "type": "entity",
+    "uniqueFields": [
+      "name"
+    ],
+    "isHistory": true,
+    "publish": false,
+    "publishSettings": {
+      "domain": false,
+      "action": false,
+      "model": false,
+      "page": {
+        "component": [],
+        "isCreate": false,
+        "isUpdate": false,
+        "isDetail": false,
+        "isDelete": false,
+        "isSearch": false,
+        "views": []
+      }
+    },
+    "isRecommendationEnabled": false,
+    "fields": [
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "description",
+        "label": "Description",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "",
+        "isVisible": true,
+        "validations": []
+      },
+      {
+        "name": "permissions",
+        "label": "Permissions",
+        "type": "array<string>",
+        "componentType": "TagField",
+        "isOptional": false,
+        "description": "",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Permissions is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "StatusField",
+        "isOptional": false,
+        "defaultValue": "ACTIVE",
+        "description": "Current status of the entity",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "ACTIVE"
+              },
+              {
+                "label": "Inactive",
+                "value": "INACTIVE"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Employee",
+        "relationshipName": "employee_role",
+        "fieldName": "employees",
+        "isOptional": false,
+        "feature": "Production Manufacturing Management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "name"
+        ],
+        "description": "name must be unique"
+      }
+    ]
+  }
+]

@@ -1,0 +1,656 @@
+[
+  {
+    "name": "PurchaseRequisition",
+    "label": "Purchase Requisition",
+    "description": "Internal requests for purchase of goods or services",
+    "type": "entity",
+    "uniqueFields": [
+      "requisition_number"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the purchase requisition",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "requisition_number",
+        "label": "Requisition Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reference number for the requisition",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Requisition number is required."
+          }
+        ]
+      },
+      {
+        "name": "department_id",
+        "label": "Department ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the requesting department",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Department ID is required."
+          }
+        ]
+      },
+      {
+        "name": "date_requested",
+        "label": "Date Requested",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date when the requisition was made",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Request date is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Draft",
+        "description": "Current status of the requisition",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Draft",
+                "value": "Draft"
+              },
+              {
+                "label": "Submitted",
+                "value": "Submitted"
+              },
+              {
+                "label": "Approved",
+                "value": "Approved"
+              },
+              {
+                "label": "Rejected",
+                "value": "Rejected"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "requisition_number"
+        ],
+        "description": "Requisition number must be unique"
+      }
+    ],
+    "relationships": []
+  },
+  {
+    "name": "Supplier",
+    "label": "Supplier",
+    "description": "Vendors and suppliers of goods or services",
+    "type": "entity",
+    "uniqueFields": [
+      "email"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the supplier",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Supplier company name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Supplier name is required."
+          }
+        ]
+      },
+      {
+        "name": "contact_name",
+        "label": "Contact Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Name of primary contact person",
+        "isVisible": true
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Email address of the supplier",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Email is required."
+          },
+          {
+            "rule": "email",
+            "errorMessage": "Must be a valid email address."
+          }
+        ]
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Phone number of the supplier",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current status of the supplier",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "supplier_purchaseOrders",
+        "fieldName": "purchaseOrders",
+        "key": "supplier_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "procurement_and_sourcing"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "email"
+        ],
+        "description": "Email address must be unique"
+      }
+    ]
+  },
+  {
+    "name": "PurchaseOrder",
+    "label": "Purchase Order",
+    "description": "Orders placed with suppliers for goods or services",
+    "type": "entity",
+    "uniqueFields": [
+      "order_number"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the purchase order",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "order_number",
+        "label": "Order Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reference number for the order",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Order number is required."
+          }
+        ]
+      },
+      {
+        "name": "order_date",
+        "label": "Order Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date when the order was placed",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Order date is required."
+          }
+        ]
+      },
+      {
+        "name": "total_amount",
+        "label": "Total Amount",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": false,
+        "description": "Total order amount",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Total amount is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Draft",
+        "description": "Current status of the purchase order",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Draft",
+                "value": "Draft"
+              },
+              {
+                "label": "Confirmed",
+                "value": "Confirmed"
+              },
+              {
+                "label": "Received",
+                "value": "Received"
+              },
+              {
+                "label": "Closed",
+                "value": "Closed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Supplier",
+        "relationshipName": "supplier_purchaseOrders",
+        "fieldName": "supplier",
+        "key": "supplier_id",
+        "fields": "id",
+        "labelFields": [
+          "name"
+        ],
+        "isOptional": false,
+        "feature": "procurement_and_sourcing"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "GoodsReceipt",
+        "relationshipName": "purchaseOrder_goodsreceipt",
+        "fieldName": "goodsReceipts",
+        "key": "purchase_order_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "procurement_and_sourcing"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "order_number"
+        ],
+        "description": "Order number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Contract",
+    "label": "Contract",
+    "description": "Legal agreements with suppliers",
+    "type": "entity",
+    "uniqueFields": [
+      "contract_number"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the contract",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "contract_number",
+        "label": "Contract Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reference number for the contract",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Contract number is required."
+          }
+        ]
+      },
+      {
+        "name": "supplier_id",
+        "label": "Supplier ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the supplier",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Supplier ID is required."
+          }
+        ]
+      },
+      {
+        "name": "start_date",
+        "label": "Start Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Contract start date",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Start date is required."
+          }
+        ]
+      },
+      {
+        "name": "end_date",
+        "label": "End Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Contract end date",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "End date is required."
+          }
+        ]
+      },
+      {
+        "name": "terms",
+        "label": "Terms",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Contract terms and conditions",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Draft",
+        "description": "Current status of the contract",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Draft",
+                "value": "Draft"
+              },
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Expired",
+                "value": "Expired"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "contract_number"
+        ],
+        "description": "Contract number must be unique"
+      }
+    ],
+    "relationships": []
+  },
+  {
+    "name": "GoodsReceipt",
+    "label": "Goods Receipt",
+    "description": "Records of goods received against purchase orders",
+    "type": "entity",
+    "uniqueFields": [
+      "receipt_number"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the goods receipt",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "receipt_number",
+        "label": "Receipt Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reference number for the receipt",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Receipt number is required."
+          }
+        ]
+      },
+      {
+        "name": "receipt_date",
+        "label": "Receipt Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date when goods were received",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Receipt date is required."
+          }
+        ]
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Quantity of goods received",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          },
+          {
+            "rule": "min",
+            "value": 0,
+            "errorMessage": "Quantity must be greater than or equal to 0."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Pending",
+        "description": "Current status of the goods receipt",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "Pending"
+              },
+              {
+                "label": "Received",
+                "value": "Received"
+              },
+              {
+                "label": "Inspected",
+                "value": "Inspected"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "PurchaseOrder",
+        "relationshipName": "purchaseOrder_goodsreceipt",
+        "fieldName": "purchaseOrder",
+        "key": "purchase_order_id",
+        "fields": "id",
+        "labelFields": [
+          "order_number"
+        ],
+        "isOptional": false,
+        "feature": "procurement_and_sourcing"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "receipt_number"
+        ],
+        "description": "Receipt number must be unique"
+      }
+    ]
+  }
+]

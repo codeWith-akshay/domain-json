@@ -1,0 +1,95 @@
+{
+  "domain": "Product",
+  "description": "Product domain",
+  "queries": [
+    {
+      "title": "Product List",
+      "sql": "SELECT * FROM Product",
+      "dto": {
+        "name": "ProductDTO",
+        "fields": [
+          { "name": "id", "type": "string" },
+          { "name": "name", "type": "string" },
+          { "name": "sku", "type": "string" },
+          { "name": "price", "type": "number" },
+          { "name": "description", "type": "string" },
+          { "name": "category", "type": "string" },
+          { "name": "status", "type": "string" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/products",
+      "roles": ["admin", "user"],
+      "refreshRate": 60,
+      "visualizations": {
+        "recommendedCharts": ["table", "list"],
+        "functionalSuggestions": ["filter", "sort"]
+      }
+    },
+    {
+      "title": "Active Products",
+      "sql": "SELECT * FROM Product WHERE status = 'ACTIVE'",
+      "dto": {
+        "name": "ProductDTO",
+        "fields": [
+          { "name": "id", "type": "string" },
+          { "name": "name", "type": "string" },
+          { "name": "sku", "type": "string" },
+          { "name": "price", "type": "number" },
+          { "name": "description", "type": "string" },
+          { "name": "category", "type": "string" },
+          { "name": "status", "type": "string" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/active-products",
+      "roles": ["admin", "user"],
+      "refreshRate": 60,
+      "visualizations": {
+        "recommendedCharts": ["table", "list"],
+        "functionalSuggestions": ["filter", "sort"]
+      }
+    },
+    {
+      "title": "Product Count by Category",
+      "sql": "SELECT category, COUNT(*) as count FROM Product GROUP BY category",
+      "dto": {
+        "name": "CategoryCountDTO",
+        "fields": [
+          { "name": "category", "type": "string" },
+          { "name": "count", "type": "number" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "list",
+      "endpoint": "/product-count-by-category",
+      "roles": ["admin"],
+      "refreshRate": 300,
+      "visualizations": {
+        "recommendedCharts": ["bar", "pie"],
+        "functionalSuggestions": ["filter"]
+      }
+    },
+    {
+      "title": "Total Product Value",
+      "sql": "SELECT SUM(price) as totalValue FROM Product",
+      "dto": {
+        "name": "TotalValueDTO",
+        "fields": [
+          { "name": "totalValue", "type": "number" }
+        ]
+      },
+      "inputParams": [],
+      "outputType": "single",
+      "endpoint": "/total-product-value",
+      "roles": ["admin"],
+      "refreshRate": 300,
+      "visualizations": {
+        "recommendedCharts": ["gauge"],
+        "functionalSuggestions": []
+      }
+    }
+  ]
+}

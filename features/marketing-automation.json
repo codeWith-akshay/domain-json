@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "marketing-automation/domains.json",
+  "dashboardFilePath": "marketing-automation/dashboard.json",
+  "pagesFilePath": "marketing-automation/pages.json",
+  "workflowsFilePath": "marketing-automation/workflows.json"
+}

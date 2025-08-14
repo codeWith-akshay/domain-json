@@ -1,0 +1,685 @@
+[
+  {
+    "name": "Customer",
+    "label": "Customer",
+    "description": "Customers and potential clients",
+    "type": "entity",
+    "uniqueFields": [
+      "email"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the customer",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Customer name",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Name is required."
+          }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Customer email address",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Email is required."
+          },
+          {
+            "rule": "email",
+            "errorMessage": "Must be a valid email address."
+          }
+        ]
+      },
+      {
+        "name": "phone",
+        "label": "Phone",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": true,
+        "description": "Customer phone number",
+        "isVisible": true
+      },
+      {
+        "name": "address",
+        "label": "Address",
+        "type": "string",
+        "componentType": "TextArea",
+        "isOptional": true,
+        "description": "Customer address",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Active",
+        "description": "Current customer status",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Active",
+                "value": "Active"
+              },
+              {
+                "label": "Inactive",
+                "value": "Inactive"
+              },
+              {
+                "label": "Prospective",
+                "value": "Prospective"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Quote",
+        "relationshipName": "customer_quotes",
+        "fieldName": "quotes",
+        "key": "customer_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "sales_order_management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SalesOrder",
+        "relationshipName": "customer_salesOrders",
+        "fieldName": "salesOrders",
+        "key": "customer_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "sales_order_management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "email"
+        ],
+        "description": "Email address must be unique"
+      }
+    ]
+  },
+  {
+    "name": "Quote",
+    "label": "Quote",
+    "description": "Price quotes for customers",
+    "type": "entity",
+    "uniqueFields": [
+      "quote_number"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the quote",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "quote_number",
+        "label": "Quote Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reference number for the quote",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quote number is required."
+          }
+        ]
+      },
+      {
+        "name": "date",
+        "label": "Quote Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date the quote was issued",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quote date is required."
+          }
+        ]
+      },
+      {
+        "name": "expiry_date",
+        "label": "Expiry Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date the quote expires",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Expiry date is required."
+          }
+        ]
+      },
+      {
+        "name": "total_amount",
+        "label": "Total Amount",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": false,
+        "description": "Total amount of the quote",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Total amount is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Draft",
+        "description": "Current status of the quote",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Draft",
+                "value": "Draft"
+              },
+              {
+                "label": "Sent",
+                "value": "Sent"
+              },
+              {
+                "label": "Accepted",
+                "value": "Accepted"
+              },
+              {
+                "label": "Rejected",
+                "value": "Rejected"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Customer",
+        "relationshipName": "customer_quotes",
+        "fieldName": "customer",
+        "key": "customer_id",
+        "fields": "id",
+        "labelFields": [
+          "name"
+        ],
+        "isOptional": false,
+        "feature": "sales_order_management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "quote_number"
+        ],
+        "description": "Quote number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "SalesOrder",
+    "label": "Sales Order",
+    "description": "Customer orders for products or services",
+    "type": "entity",
+    "uniqueFields": [
+      "order_number"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the sales order",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "order_number",
+        "label": "Order Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reference number for the order",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Order number is required."
+          }
+        ]
+      },
+      {
+        "name": "order_date",
+        "label": "Order Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": false,
+        "description": "Date the order was placed",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Order date is required."
+          }
+        ]
+      },
+      {
+        "name": "total_amount",
+        "label": "Total Amount",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": false,
+        "description": "Total amount of the order",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Total amount is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Draft",
+        "description": "Current status of the sales order",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Draft",
+                "value": "Draft"
+              },
+              {
+                "label": "Confirmed",
+                "value": "Confirmed"
+              },
+              {
+                "label": "Shipped",
+                "value": "Shipped"
+              },
+              {
+                "label": "Invoiced",
+                "value": "Invoiced"
+              },
+              {
+                "label": "Closed",
+                "value": "Closed"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "Customer",
+        "relationshipName": "customer_salesOrders",
+        "fieldName": "customer",
+        "key": "customer_id",
+        "fields": "id",
+        "labelFields": [
+          "name"
+        ],
+        "isOptional": false,
+        "feature": "sales_order_management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "OrderLine",
+        "relationshipName": "salesOrders_orderLines",
+        "fieldName": "orderLines",
+        "key": "sales_order_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "sales_order_management"
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Shipment",
+        "relationshipName": "salesOrders_shipments",
+        "fieldName": "shipments",
+        "key": "sales_order_id",
+        "fields": "id",
+        "isOptional": true,
+        "feature": "sales_order_management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "order_number"
+        ],
+        "description": "Order number must be unique"
+      }
+    ]
+  },
+  {
+    "name": "OrderLine",
+    "label": "Order Line",
+    "description": "Individual line items in a sales order",
+    "type": "entity",
+    "uniqueFields": [],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the order line",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "stock_item_id",
+        "label": "Stock Item ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "ID of the stock item ordered",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Stock item ID is required."
+          }
+        ]
+      },
+      {
+        "name": "quantity",
+        "label": "Quantity",
+        "type": "number",
+        "componentType": "NumberField",
+        "isOptional": false,
+        "description": "Quantity ordered",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Quantity is required."
+          },
+          {
+            "rule": "min",
+            "value": 1,
+            "errorMessage": "Quantity must be at least 1."
+          }
+        ]
+      },
+      {
+        "name": "unit_price",
+        "label": "Unit Price",
+        "type": "decimal",
+        "componentType": "CurrencyField",
+        "isOptional": false,
+        "description": "Price per unit",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Unit price is required."
+          }
+        ]
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Open",
+        "description": "Current status of the order line",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Open",
+                "value": "Open"
+              },
+              {
+                "label": "Fulfilled",
+                "value": "Fulfilled"
+              },
+              {
+                "label": "Cancelled",
+                "value": "Cancelled"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "SalesOrder",
+        "relationshipName": "salesOrders_orderLines",
+        "fieldName": "salesOrder",
+        "key": "sales_order_id",
+        "fields": "id",
+        "labelFields": [
+          "order_number"
+        ],
+        "isOptional": false,
+        "feature": "sales_order_management"
+      }
+    ],
+    "constraints": []
+  },
+  {
+    "name": "Shipment",
+    "label": "Shipment",
+    "description": "Shipment of orders to customers",
+    "type": "entity",
+    "uniqueFields": [
+      "shipment_number"
+    ],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "description": "Unique identifier for the shipment",
+        "isVisible": false,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "ID is required."
+          }
+        ]
+      },
+      {
+        "name": "shipment_number",
+        "label": "Shipment Number",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Unique reference number for the shipment",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "required",
+            "errorMessage": "Shipment number is required."
+          }
+        ]
+      },
+      {
+        "name": "shipped_date",
+        "label": "Shipped Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": true,
+        "description": "Date the order was shipped",
+        "isVisible": true
+      },
+      {
+        "name": "delivery_date",
+        "label": "Delivery Date",
+        "type": "date",
+        "componentType": "DateField",
+        "isOptional": true,
+        "description": "Date the order was delivered",
+        "isVisible": true
+      },
+      {
+        "name": "status",
+        "label": "Status",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "Pending",
+        "description": "Current status of the shipment",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              {
+                "label": "Pending",
+                "value": "Pending"
+              },
+              {
+                "label": "Shipped",
+                "value": "Shipped"
+              },
+              {
+                "label": "Delivered",
+                "value": "Delivered"
+              },
+              {
+                "label": "Returned",
+                "value": "Returned"
+              }
+            ],
+            "errorMessage": "Please select a valid status."
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "type": "many-to-one",
+        "relatedEntity": "SalesOrder",
+        "relationshipName": "salesOrders_shipments",
+        "fieldName": "salesOrder",
+        "key": "sales_order_id",
+        "fields": "id",
+        "labelFields": [
+          "order_number"
+        ],
+        "isOptional": false,
+        "feature": "sales_order_management"
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": [
+          "shipment_number"
+        ],
+        "description": "Shipment number must be unique"
+      }
+    ]
+  }
+]

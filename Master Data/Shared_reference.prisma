@@ -1,0 +1,238 @@
+
+
+
+
+// Your main models
+model Country {
+  id     Int      @id @default(autoincrement())
+  name   String
+  code   String   @unique
+  status Status
+
+  regions         Region[]
+  addresses       Address[]
+  taxCalculations TaxCalculation[]
+}
+
+model Region {
+  id         Int     @id @default(autoincrement())
+  regionName String
+  countryId  Int
+  status     Status
+
+  country    Country @relation(fields: [countryId], references: [id])
+  salesAnalyses SalesAnalysis[]
+  shippings  Shipping[]
+}
+
+model Language {
+  id           Int     @id @default(autoincrement())
+  languageCode String  @unique
+  name         String
+  status       Status
+
+  localizations UISettings[]
+}
+
+model BusinessUnit {
+  id       Int     @id @default(autoincrement())
+  unitCode String  @unique
+  name     String
+  status   Status
+
+  reports       Reporting[]
+  accessControls AccessControl[]
+}
+
+model Timezone {
+  id           Int     @id @default(autoincrement())
+  timezoneName String  @unique
+  utcOffset    String
+  status       Status
+
+  schedulings   Scheduling[]
+  eventLoggings EventLogging[]
+}
+
+model HolidayCalendar {
+  id           Int      @id @default(autoincrement())
+  calendarName String
+  holidayDate  DateTime
+  description  String
+  status       Status
+
+  schedulings Scheduling[]
+  payrolls    Payroll[]
+}
+
+model AddressType {
+  id          Int     @id @default(autoincrement())
+  typeCode    String  @unique
+  description String
+  status      Status
+
+  formAddresses FormAddress[]
+  contactInfos  ContactInfo[]
+}
+
+model ContactType {
+  id          Int     @id @default(autoincrement())
+  typeCode    String  @unique
+  description String
+  status      Status
+
+  formContacts       FormContact[]
+  notificationConfigs NotificationConfig[]
+}
+
+model Industry {
+  id           Int     @id @default(autoincrement())
+  industryCode String  @unique
+  description  String
+  status       Status
+
+  customers  Customer[]
+  marketings Marketing[]
+}
+
+model DocumentType {
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
+  description String
+  status      Status
+
+  formDocuments   FormDocument[]
+  complianceDocs  ComplianceDoc[]
+}
+
+// ————— Placeholders for referenced models —————
+
+// These are minimal models to fix relations; expand as needed
+model Address {
+  id        Int      @id @default(autoincrement())
+  countryId Int
+  country   Country  @relation(fields: [countryId], references: [id])
+  // other fields...
+}
+
+model TaxCalculation {
+  id        Int      @id @default(autoincrement())
+  countryId Int
+  country   Country  @relation(fields: [countryId], references: [id])
+  // other fields...
+}
+
+model SalesAnalysis {
+  id       Int     @id @default(autoincrement())
+  regionId Int
+  region   Region  @relation(fields: [regionId], references: [id])
+  // other fields...
+}
+
+model Shipping {
+  id       Int     @id @default(autoincrement())
+  regionId Int
+  region   Region  @relation(fields: [regionId], references: [id])
+  // other fields...
+}
+
+model UISettings {
+  id         Int      @id @default(autoincrement())
+  languageId Int
+  language   Language @relation(fields: [languageId], references: [id])
+  // other fields...
+}
+
+model Reporting {
+  id            Int          @id @default(autoincrement())
+  businessUnitId Int
+  businessUnit  BusinessUnit @relation(fields: [businessUnitId], references: [id])
+  // other fields...
+}
+
+model AccessControl {
+  id            Int          @id @default(autoincrement())
+  businessUnitId Int
+  businessUnit  BusinessUnit @relation(fields: [businessUnitId], references: [id])
+  // other fields...
+}
+
+model Scheduling {
+  id         Int      @id @default(autoincrement())
+  timezoneId Int
+  timezone   Timezone @relation(fields: [timezoneId], references: [id])
+
+  holidayCalendarId Int?
+  holidayCalendar   HolidayCalendar? @relation(fields: [holidayCalendarId], references: [id])
+  // other fields...
+}
+
+model EventLogging {
+  id         Int      @id @default(autoincrement())
+  timezoneId Int
+  timezone   Timezone @relation(fields: [timezoneId], references: [id])
+  // other fields...
+}
+
+model Payroll {
+  id                Int             @id @default(autoincrement())
+  holidayCalendarId  Int
+  holidayCalendar    HolidayCalendar @relation(fields: [holidayCalendarId], references: [id])
+  // other fields...
+}
+
+model FormAddress {
+  id            Int         @id @default(autoincrement())
+  addressTypeId Int
+  addressType   AddressType @relation(fields: [addressTypeId], references: [id])
+  // other fields...
+}
+
+model ContactInfo {
+  id            Int         @id @default(autoincrement())
+  addressTypeId Int
+  addressType   AddressType @relation(fields: [addressTypeId], references: [id])
+  // other fields...
+}
+
+model FormContact {
+  id            Int         @id @default(autoincrement())
+  contactTypeId Int
+  contactType   ContactType @relation(fields: [contactTypeId], references: [id])
+  // other fields...
+}
+
+model NotificationConfig {
+  id            Int         @id @default(autoincrement())
+  contactTypeId Int
+  contactType   ContactType @relation(fields: [contactTypeId], references: [id])
+  // other fields...
+}
+
+model Customer {
+  id         Int      @id @default(autoincrement())
+  industryId Int
+  industry   Industry @relation(fields: [industryId], references: [id])
+  // other fields...
+}
+
+model Marketing {
+  id         Int      @id @default(autoincrement())
+  industryId Int
+  industry   Industry @relation(fields: [industryId], references: [id])
+  // other fields...
+}
+
+model FormDocument {
+  id             Int          @id @default(autoincrement())
+  documentTypeId Int
+  documentType   DocumentType @relation(fields: [documentTypeId], references: [id])
+  // other fields...
+}
+
+model ComplianceDoc {
+  id             Int          @id @default(autoincrement())
+  documentTypeId Int
+  documentType   DocumentType @relation(fields: [documentTypeId], references: [id])
+  // other fields...
+}

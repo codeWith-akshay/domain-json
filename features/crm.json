@@ -1,0 +1,6 @@
+{
+  "domainFilePath": "crm/domains.json",
+  "dashboardFilePath": "crm/dashboard.json",
+  "pagesFilePath": "crm/pages.json",
+  "workflowsFilePath": "crm/workflows.json"
+}

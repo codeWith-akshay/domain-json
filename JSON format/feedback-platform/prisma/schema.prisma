@@ -1,0 +1,169 @@
+// schema.prisma
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+
+
+
+
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+model User {
+  id        Int        @id @default(autoincrement())
+  email     String     @unique
+  password  String
+  role      UserRole   @default(USER)
+  surveys   Survey[]   @relation("UserSurveys")
+  feedbacks Feedback[] @relation("UserFeedbacks")
+}
+
+model Customer {
+  id         Int                 @id @default(autoincrement())
+  firstName  String
+  lastName   String
+  email      String              @unique
+  surveys    Survey[]            @relation("CustomerSurveys")
+  responses  Response[]          @relation("CustomerResponses")
+  logs       SurveyResponseLog[] @relation("CustomerLogs")
+  feedbacks  Feedback[]          @relation("CustomerFeedbacks")
+}
+
+model Category {
+  id       Int      @id @default(autoincrement())
+  name     String
+  surveys  Survey[] @relation("CategorySurveys")
+}
+
+model Survey {
+  id           Int                   @id @default(autoincrement())
+  title        String
+  description  String
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+
+  // Relations
+  userId       Int?                  
+  user         User?                 @relation("UserSurveys", fields: [userId], references: [id])
+
+  categoryId   Int?                  
+  category     Category?             @relation("CategorySurveys", fields: [categoryId], references: [id])
+
+  customers    Customer[]            @relation("CustomerSurveys")
+  questions    Question[]            @relation("SurveyQuestions")
+  responses    Response[]            @relation("SurveyResponses")
+  logs         SurveyResponseLog[]   @relation("SurveyLogs")
+  invitations  SurveyInvitation[]    @relation("SurveyInvitations")
+  notifications EmailNotification[]  @relation("SurveyNotifications")
+  reports      Report[]              @relation("SurveyReports")
+}
+
+model Question {
+  id         Int      @id @default(autoincrement())
+  question   String
+
+  surveyId   Int
+  survey     Survey   @relation("SurveyQuestions", fields: [surveyId], references: [id])
+
+  options    Option[] @relation("QuestionOptions")
+}
+
+model Option {
+  id          Int      @id @default(autoincrement())
+  optionText  String
+
+  questionId  Int
+  question    Question @relation("QuestionOptions", fields: [questionId], references: [id])
+}
+
+model Response {
+  id           Int       @id @default(autoincrement())
+  responseText String
+
+  customerId   Int
+  customer     Customer  @relation("CustomerResponses", fields: [customerId], references: [id])
+
+  surveyId     Int
+  survey       Survey    @relation("SurveyResponses", fields: [surveyId], references: [id])
+}
+
+model Feedback {
+  id          Int       @id @default(autoincrement())
+  rating      Int
+  comments    String?
+
+  customerId  Int
+  customer    Customer  @relation("CustomerFeedbacks", fields: [customerId], references: [id])
+  
+  createdAt   DateTime  @default(now())
+
+  userId      Int?
+  user        User?     @relation("UserFeedbacks", fields: [userId], references: [id])
+}
+
+enum InvitationStatus {
+  PENDING
+  SENT
+  COMPLETED
+}
+
+model SurveyInvitation {
+  id          Int              @id @default(autoincrement())
+  email       String
+  sentAt      DateTime         @default(now())
+  status      InvitationStatus @default(PENDING)
+
+  surveyId    Int
+  survey      Survey           @relation("SurveyInvitations", fields: [surveyId], references: [id])
+}
+
+model SurveyResponseLog {
+  id            Int      @id @default(autoincrement())
+  responseData  Json
+  createdAt     DateTime @default(now())
+
+  customerId    Int
+  customer      Customer @relation("CustomerLogs", fields: [customerId], references: [id])
+
+  surveyId      Int
+  survey        Survey   @relation("SurveyLogs", fields: [surveyId], references: [id])
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model EmailNotification {
+  id        Int                @id @default(autoincrement())
+  subject   String
+  body      String
+  to        String
+  sentAt    DateTime           @default(now())
+  status    NotificationStatus @default(PENDING)
+
+  surveyId  Int
+  survey    Survey             @relation("SurveyNotifications", fields: [surveyId], references: [id])
+}
+
+model Report {
+  id         Int      @id @default(autoincrement())
+  insights   Json
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  surveyId   Int
+  survey     Survey   @relation("SurveyReports", fields: [surveyId], references: [id])
+}

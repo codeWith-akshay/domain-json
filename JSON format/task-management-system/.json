@@ -1,0 +1,660 @@
+[
+{
+  "name": "User",
+  "label": "User",
+  "description": "User information and associated data",
+  "type": "entity",
+  "uniqueFields": [
+    "email"
+  ],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "User ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the user",
+      "isVisible": false,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "User ID is required."
+        }
+      ]
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "The user's full name",
+      "isVisible": true
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isUnique": true,
+      "description": "The user's email address",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Email is required."
+        },
+        {
+          "rule": "email",
+          "errorMessage": "Invalid email format."
+        }
+      ]
+    },
+    {
+      "name": "emailVerified",
+      "label": "Email Verified",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "Timestamp when the user's email was verified",
+      "isVisible": false
+    },
+    {
+      "name": "image",
+      "label": "Profile Image",
+      "type": "string",
+      "componentType": "ImageField",
+      "isOptional": true,
+      "description": "URL of the user's profile image",
+      "isVisible": true
+    }
+  ],
+  "relationships": [
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Account",
+      "relationshipName": "accounts",
+      "fieldName": "id",
+      "key": "userId",
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Session",
+      "relationshipName": "sessions",
+      "fieldName": "id",
+      "key": "userId",
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Project",
+      "relationshipName": "projects",
+      "fieldName": "id",
+      "key": "ownerId",
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProjectMember",
+      "relationshipName": "projectMembers",
+      "fieldName": "id",
+      "key": "userId",
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "TaskAssignment",
+      "relationshipName": "tasksAssigned",
+      "fieldName": "id",
+      "key": "userId",
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Comment",
+      "relationshipName": "comments",
+      "fieldName": "id",
+      "key": "userId",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Account",
+  "label": "Account",
+  "description": "User accounts linked to various providers and session details",
+  "type": "entity",
+  "uniqueFields": [
+    "providerAccountId"
+  ],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Account ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the account",
+      "isVisible": false
+    },
+    {
+      "name": "type",
+      "label": "Account Type",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The type of account (e.g., Google, Facebook)",
+      "isVisible": true
+    },
+    {
+      "name": "provider",
+      "label": "Provider",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The provider of the account",
+      "isVisible": true
+    },
+    
+    {
+      "name": "refresh_token",
+      "label": "Refresh Token",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Token used to refresh access",
+      "isVisible": false
+    },
+    {
+      "name": "access_token",
+      "label": "Access Token",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Token used to access the account",
+      "isVisible": false
+    },
+    {
+      "name": "expires_at",
+      "label": "Expires At",
+      "type": "integer",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Expiration time of the access token",
+      "isVisible": false
+    },
+    {
+      "name": "token_type",
+      "label": "Token Type",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Type of the token (e.g., Bearer)",
+      "isVisible": false
+    },
+    {
+      "name": "scope",
+      "label": "Scope",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "The scope of the token permissions",
+      "isVisible": false
+    },
+    {
+      "name": "id_token",
+      "label": "ID Token",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Token containing user identity details",
+      "isVisible": false
+    },
+    {
+      "name": "session_state",
+      "label": "Session State",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "State of the session",
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Session",
+  "label": "Session",
+  "description": "Session information for user authentication",
+  "type": "entity",
+  "uniqueFields": [
+    "sessionToken"
+  ],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "Session ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the session",
+      "isVisible": false
+    },
+    {
+      "name": "sessionToken",
+      "label": "Session Token",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique token for session identification",
+      "isVisible": true
+    },
+    
+    {
+      "name": "expires",
+      "label": "Expires At",
+      "type": "datetime",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "Expiration date and time of the session",
+      "isVisible": true
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Project",
+  "label": "Project",
+  "description": "Details of the project and its related tasks, members, etc.",
+  "type": "entity",
+  "fields": [
+    {
+      "name": "id",
+      "label": "Project ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the project",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Project Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The name of the project",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Project name is required."
+        }
+      ]
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": true,
+      "description": "A detailed description of the project",
+      "isVisible": true
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "one-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "owner",
+      "fieldName": "ownerId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "ProjectMember",
+      "relationshipName": "members",
+      "fieldName": "projectId",
+      "key": "id",
+      "labelFields": ["role"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "ProjectMember",
+  "label": "Project Member",
+  "description": "A user who is part of a project and their role",
+  "type": "entity",
+  "fields": [
+    {
+      "name": "id",
+      "label": "Member ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the project member",
+      "isVisible": false
+    },
+    
+    {
+      "name": "role",
+      "label": "Role",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The role of the member in the project",
+      "isVisible": true
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Project",
+      "relationshipName": "project",
+      "fieldName": "projectId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "user",
+      "fieldName": "userId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": false
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Task",
+  "label": "Task",
+  "description": "Task information for projects, including subtasks and comments",
+  "type": "entity",
+  "fields": [
+    {
+      "name": "id",
+      "label": "Task ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the task",
+      "isVisible": false
+    },
+    {
+      "name": "title",
+      "label": "Title",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The title of the task",
+      "isVisible": true
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": true,
+      "description": "Detailed description of the task",
+      "isVisible": true
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "Dropdown",
+      "isOptional": false,
+      "description": "Status of the task",
+      "isVisible": true,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            { "label": "TODO", "value": "TODO" },
+            { "label": "IN_PROGRESS", "value": "IN_PROGRESS" },
+            { "label": "REVIEW", "value": "REVIEW" },
+            { "label": "DONE", "value": "DONE" }
+          ],
+          "errorMessage": "Invalid task status."
+        }
+      ]
+    },
+    {
+      "name": "dueDate",
+      "label": "Due Date",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": true,
+      "description": "The due date of the task",
+      "isVisible": true
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Project",
+      "relationshipName": "project",
+      "fieldName": "projectId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Sprint",
+      "relationshipName": "sprint",
+      "fieldName": "sprintId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "BoardColumn",
+      "relationshipName": "boardColumn",
+      "fieldName": "boardColumnId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "Sprint",
+  "label": "Sprint",
+  "description": "A Sprint in the project management system, including its goal, start and end dates, and tasks.",
+  "type": "entity",
+  "fields": [
+    {
+      "name": "id",
+      "label": "Sprint ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the sprint",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Sprint Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The name of the sprint",
+      "isVisible": true
+    },
+    {
+      "name": "goal",
+      "label": "Goal",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": true,
+      "description": "The goal of the sprint",
+      "isVisible": true
+    },
+    {
+      "name": "startDate",
+      "label": "Start Date",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "The start date of the sprint",
+      "isVisible": true
+    },
+    {
+      "name": "endDate",
+      "label": "End Date",
+      "type": "date",
+      "componentType": "DateTimeField",
+      "isOptional": false,
+      "description": "The end date of the sprint",
+      "isVisible": true
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Project",
+      "relationshipName": "project",
+      "fieldName": "projectId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Task",
+      "relationshipName": "tasks",
+      "fieldName": "sprintId",
+      "key": "id",
+      "labelFields": ["title"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+},
+{
+  "name": "BoardColumn",
+  "label": "Board Column",
+  "description": "Column on the project board representing the stages of tasks.",
+  "type": "entity",
+  "fields": [
+    {
+      "name": "id",
+      "label": "Board Column ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique identifier for the board column",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Column Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "The name of the column",
+      "isVisible": true
+    },
+    {
+      "name": "order",
+      "label": "Order",
+      "type": "int",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "The order of the column on the board",
+      "isVisible": true
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Project",
+      "relationshipName": "project",
+      "fieldName": "projectId",
+      "key": "id",
+      "labelFields": ["name"],
+      "fields": "id",
+      "isOptional": false
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Task",
+      "relationshipName": "tasks",
+      "fieldName": "boardColumnId",
+      "key": "id",
+      "labelFields": ["title"],
+      "fields": "id",
+      "isOptional": true
+    }
+  ],
+  "constraints": []
+}
+
+]

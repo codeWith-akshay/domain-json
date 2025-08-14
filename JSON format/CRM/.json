@@ -1,0 +1,690 @@
+[
+  {
+    "name": "User",
+    "label": "User",
+    "description": "Application user with role and credentials",
+    "type": "entity",
+    "uniqueFields": ["email"],
+    "isHistory": true,
+    "fields": [
+      {
+        "name": "id",
+        "label": "ID",
+        "type": "string",
+        "componentType": "TextField",
+        "isPrimaryKey": true,
+        "isOptional": false,
+        "isUnique": true,
+        "description": "Unique identifier for the user",
+        "isVisible": false,
+        "validations": [
+          { "rule": "required", "errorMessage": "ID is required." }
+        ]
+      },
+      {
+        "name": "name",
+        "label": "Name",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "description": "Full name of the user",
+        "isVisible": true,
+        "validations": [
+          { "rule": "required", "errorMessage": "Name is required." }
+        ]
+      },
+      {
+        "name": "email",
+        "label": "Email",
+        "type": "string",
+        "componentType": "TextField",
+        "isOptional": false,
+        "isUnique": true,
+        "description": "User email address",
+        "isVisible": true,
+        "validations": [
+          { "rule": "required", "errorMessage": "Email is required." },
+          {
+            "rule": "pattern",
+            "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+            "errorMessage": "Invalid email format."
+          }
+        ]
+      },
+      {
+        "name": "password",
+        "label": "Password",
+        "type": "string",
+        "componentType": "PasswordField",
+        "isOptional": false,
+        "description": "Hashed user password",
+        "isVisible": false,
+        "validations": [
+          { "rule": "required", "errorMessage": "Password is required." }
+        ]
+      },
+      {
+        "name": "role",
+        "label": "Role",
+        "type": "string",
+        "componentType": "Dropdown",
+        "isOptional": false,
+        "defaultValue": "SALES_REP",
+        "description": "User role in the system",
+        "isVisible": true,
+        "validations": [
+          {
+            "rule": "enum",
+            "items": [
+              { "label": "Admin", "value": "ADMIN" },
+              { "label": "Sales Rep", "value": "SALES_REP" },
+              { "label": "Support Agent", "value": "SUPPORT_AGENT" }
+            ],
+            "errorMessage": "Invalid user role selection."
+          }
+        ]
+      }
+      
+    ],
+    "relationships": [
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Deal",
+        "relationshipName": "deals",
+        "fieldName": "deals",
+        "key": "assignedToId",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "Lead",
+        "relationshipName": "leads",
+        "fieldName": "leads",
+        "key": "assignedToId",
+        "isOptional": true
+      },
+      {
+        "type": "one-to-many",
+        "relatedEntity": "SupportTicket",
+        "relationshipName": "tickets",
+        "fieldName": "tickets",
+        "key": "assignedToId",
+        "isOptional": true
+      }
+    ],
+    "constraints": [
+      {
+        "type": "unique",
+        "fields": ["email"],
+        "description": "Email must be unique."
+      }
+    ]
+  },
+  {
+  "name": "Customer",
+  "label": "Customer",
+  "description": "Customer information with linked deals, leads, and support tickets",
+  "type": "entity",
+  "uniqueFields": ["email"],
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Unique customer identifier",
+      "isVisible": false,
+      "validations": [{ "rule": "required", "errorMessage": "ID is required." }]
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Full name of the customer",
+      "isVisible": true,
+      "validations": [{ "rule": "required", "errorMessage": "Name is required." }]
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Customer email address",
+      "isVisible": true,
+      "validations": [
+        { "rule": "required", "errorMessage": "Email is required." },
+        {
+          "rule": "pattern",
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "errorMessage": "Invalid email format."
+        }
+      ]
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Customer phone number",
+      "isVisible": true
+    },
+    {
+      "name": "company",
+      "label": "Company",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true,
+      "description": "Associated company name",
+      "isVisible": true
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "componentType": "Textarea",
+      "isOptional": true,
+      "description": "Additional notes",
+      "isVisible": true
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Deal",
+      "relationshipName": "deals",
+      "fieldName": "deals",
+      "key": "customerId",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Lead",
+      "relationshipName": "leads",
+      "fieldName": "leads",
+      "key": "customerId",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "SupportTicket",
+      "relationshipName": "tickets",
+      "fieldName": "tickets",
+      "key": "customerId",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "Tag",
+      "relationshipName": "CustomerToTag",
+      "fieldName": "tags"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": ["email"],
+      "description": "Email must be unique."
+    }
+  ]
+},
+{
+  "name": "Lead",
+  "label": "Lead",
+  "description": "Potential customer lead with status, source, and priority",
+  "type": "entity",
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isUnique": true,
+      "isOptional": false,
+      "description": "Unique identifier",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Lead's name"
+    },
+    {
+      "name": "email",
+      "label": "Email",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Lead's email address"
+    },
+    {
+      "name": "phone",
+      "label": "Phone",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true
+    },
+    {
+      "name": "company",
+      "label": "Company",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": true
+    },
+    {
+      "name": "source",
+      "label": "Source",
+      "type": "string",
+      "componentType": "Dropdown",
+      "defaultValue": "WEBSITE",
+      "isOptional": false,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": ["WEBSITE", "REFERRAL", "SOCIAL_MEDIA", "EMAIL", "PHONE", "OTHER"]
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "Dropdown",
+      "defaultValue": "NEW",
+      "isOptional": false,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": ["NEW", "CONTACTED", "QUALIFIED", "PROPOSAL_SENT", "NEGOTIATION", "WON", "LOST"]
+        }
+      ]
+    },
+    {
+      "name": "priority",
+      "label": "Priority",
+      "type": "string",
+      "componentType": "Dropdown",
+      "defaultValue": "MEDIUM",
+      "isOptional": false,
+      "validations": [
+        {
+          "rule": "enum",
+          "items": ["LOW", "MEDIUM", "HIGH", "URGENT"]
+        }
+      ]
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": true
+    },
+    
+    {
+      "name": "assignedToId",
+      "label": "Assigned To ID",
+      "type": "string",
+      "componentType": "Select",
+      "isOptional": true,
+      "isVisible": false
+    }
+   
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "assignedTo",
+      "fieldName": "assignedToId",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Customer",
+      "relationshipName": "customer",
+      "fieldName": "customerId",
+      "isOptional": true
+    },
+    {
+      "type": "one-to-many",
+      "relatedEntity": "Deal",
+      "relationshipName": "deals",
+      "fieldName": "deals",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "Tag",
+      "relationshipName": "LeadToTag",
+      "fieldName": "tags"
+    }
+  ]
+},
+{
+  "name": "Deal",
+  "label": "Deal",
+  "description": "Business opportunity linked to a lead or customer",
+  "type": "entity",
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isUnique": true,
+      "isOptional": false,
+      "description": "Unique identifier for the deal",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Title or label of the deal"
+    },
+    {
+      "name": "amount",
+      "label": "Amount",
+      "type": "number",
+      "componentType": "NumberField",
+      "isOptional": false,
+      "description": "Estimated value of the deal"
+    },
+    {
+      "name": "stage",
+      "label": "Stage",
+      "type": "string",
+      "componentType": "Dropdown",
+      "defaultValue": "QUALIFICATION",
+      "isOptional": false,
+      "description": "Current stage of the deal",
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            "QUALIFICATION",
+            "MEETING_SCHEDULED",
+            "PROPOSAL_SENT",
+            "NEGOTIATION",
+            "CLOSED_WON",
+            "CLOSED_LOST"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "expectedClose",
+      "label": "Expected Close Date",
+      "type": "date",
+      "componentType": "DateField",
+      "isOptional": true,
+      "description": "Expected close date of the deal"
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": true,
+      "description": "Extra info about the deal"
+    },
+    {
+      "name": "assignedToId",
+      "label": "Assigned To ID",
+      "type": "string",
+      "componentType": "Select",
+      "isOptional": true,
+      "isVisible": false
+    },
+    {
+      "name": "customerId",
+      "label": "Customer ID",
+      "type": "string",
+      "componentType": "Select",
+      "isOptional": true,
+      "isVisible": false
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "assignedTo",
+      "fieldName": "assignedToId",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Customer",
+      "relationshipName": "customer",
+      "fieldName": "customerId",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Lead",
+      "relationshipName": "lead",
+      "fieldName": "leadId",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "Tag",
+      "relationshipName": "DealToTag",
+      "fieldName": "tags"
+    }
+  ]
+},
+{
+  "name": "SupportTicket",
+  "label": "Support Ticket",
+  "description": "Support ticket submitted by a customer for assistance",
+  "type": "entity",
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isUnique": true,
+      "isOptional": false,
+      "description": "Unique identifier for the support ticket",
+      "isVisible": false
+    },
+    {
+      "name": "subject",
+      "label": "Subject",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "description": "Short summary of the issue"
+    },
+    {
+      "name": "description",
+      "label": "Description",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": false,
+      "description": "Detailed explanation of the support issue"
+    },
+    {
+      "name": "priority",
+      "label": "Priority",
+      "type": "string",
+      "componentType": "Dropdown",
+      "defaultValue": "MEDIUM",
+      "isOptional": false,
+      "description": "Urgency level of the support ticket",
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            "LOW",
+            "MEDIUM",
+            "HIGH",
+            "URGENT"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "status",
+      "label": "Status",
+      "type": "string",
+      "componentType": "Dropdown",
+      "defaultValue": "OPEN",
+      "isOptional": false,
+      "description": "Current status of the ticket",
+      "validations": [
+        {
+          "rule": "enum",
+          "items": [
+            "OPEN",
+            "IN_PROGRESS",
+            "WAITING_ON_CUSTOMER",
+            "RESOLVED",
+            "CLOSED"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "notes",
+      "label": "Notes",
+      "type": "string",
+      "componentType": "TextArea",
+      "isOptional": true,
+      "description": "Internal notes regarding the ticket"
+    },
+    {
+      "name": "assignedToId",
+      "label": "Assigned To ID",
+      "type": "string",
+      "componentType": "Select",
+      "isOptional": true,
+      "isVisible": false
+    }
+    
+  ],
+  "relationships": [
+    {
+      "type": "many-to-one",
+      "relatedEntity": "User",
+      "relationshipName": "assignedTo",
+      "fieldName": "assignedToId",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-one",
+      "relatedEntity": "Customer",
+      "relationshipName": "customer",
+      "fieldName": "customerId",
+      "isOptional": true
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "Tag",
+      "relationshipName": "SupportTicketToTag",
+      "fieldName": "tags"
+    }
+  ]
+},
+{
+  "name": "Tag",
+  "label": "Tag",
+  "description": "Reusable label that can be attached to customers, leads, deals, and tickets",
+  "type": "entity",
+  "isHistory": true,
+  "fields": [
+    {
+      "name": "id",
+      "label": "ID",
+      "type": "string",
+      "componentType": "TextField",
+      "isPrimaryKey": true,
+      "isUnique": true,
+      "isOptional": false,
+      "description": "Unique identifier for the tag",
+      "isVisible": false
+    },
+    {
+      "name": "name",
+      "label": "Name",
+      "type": "string",
+      "componentType": "TextField",
+      "isOptional": false,
+      "isUnique": true,
+      "description": "Name of the tag",
+      "validations": [
+        {
+          "rule": "required",
+          "errorMessage": "Tag name is required."
+        }
+      ]
+    },
+    {
+      "name": "color",
+      "label": "Color",
+      "type": "string",
+      "componentType": "ColorPicker",
+      "defaultValue": "#000000",
+      "isOptional": false,
+      "description": "Hex color code representing the tag color"
+    }
+  ],
+  "relationships": [
+    {
+      "type": "many-to-many",
+      "relatedEntity": "Customer",
+      "relationshipName": "CustomerToTag",
+      "fieldName": "customers"
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "Deal",
+      "relationshipName": "DealToTag",
+      "fieldName": "deals"
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "Lead",
+      "relationshipName": "LeadToTag",
+      "fieldName": "leads"
+    },
+    {
+      "type": "many-to-many",
+      "relatedEntity": "SupportTicket",
+      "relationshipName": "SupportTicketToTag",
+      "fieldName": "tickets"
+    }
+  ],
+  "constraints": [
+    {
+      "type": "unique",
+      "fields": ["name"],
+      "description": "Tag name must be unique."
+    }
+  ]
+}
+]
